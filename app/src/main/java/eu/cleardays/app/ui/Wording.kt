@@ -1,0 +1,59 @@
+package eu.cleardays.app.ui
+
+import android.content.res.Resources
+import android.text.format.DateFormat
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import eu.cleardays.app.R
+import eu.cleardays.app.core.DueReminder
+import eu.cleardays.app.core.EventType
+import eu.cleardays.app.core.Span
+import eu.cleardays.app.core.yearsAt
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+val Resources.locale: Locale get() = configuration.locales[0]
+
+/** The parts that are not zero, the largest first; empty for nothing. */
+fun spanParts(res: Resources, span: Span): List<String> = listOf(
+    R.plurals.years to span.years,
+    R.plurals.months to span.months,
+    R.plurals.weeks to span.weeks,
+    R.plurals.days to span.days,
+).filter { (_, count) -> count != 0 }.map { (text, count) -> res.getQuantityString(text, count, count) }
+
+fun spanText(res: Resources, span: Span): String =
+    if (span.isZero) res.getString(R.string.today) else spanParts(res, span).joinToString(", ")
+
+/** With the weekday, and with the year when it is not this one. */
+fun dateText(res: Resources, date: LocalDate, today: LocalDate, alwaysYear: Boolean): String {
+    val skeleton = if (alwaysYear || date.year != today.year) "EEEdMy" else "EEEdM"
+    val pattern = DateFormat.getBestDateTimePattern(res.locale, skeleton)
+    return DateTimeFormatter.ofPattern(pattern, res.locale).format(date)
+}
+
+fun reminderText(res: Resources, due: DueReminder, today: LocalDate): String {
+    val event = due.event
+    val days = due.daysBefore
+    val years = event.yearsAt(today.plusDays(days.toLong()))
+
+    fun text(@StringRes onTheDay: Int, @StringRes tomorrow: Int, @PluralsRes inDays: Int, vararg args: Any) =
+        when (days) {
+            0 -> res.getString(onTheDay, event.name, *args)
+            1 -> res.getString(tomorrow, event.name, *args)
+            else -> res.getQuantityString(inDays, days, days, event.name, *args)
+        }
+
+    return when {
+        event.type == EventType.BIRTHDAY && years != null ->
+            text(R.string.turns_today, R.string.turns_tomorrow, R.plurals.turns_in_days, years)
+        event.type == EventType.BIRTHDAY ->
+            text(R.string.birthday_today, R.string.birthday_tomorrow, R.plurals.birthday_in_days)
+        years != null -> text(
+            R.string.years_today, R.string.years_tomorrow, R.plurals.years_in_days,
+            res.getQuantityString(R.plurals.years, years, years),
+        )
+        else -> text(R.string.due_today, R.string.due_tomorrow, R.plurals.due_in_days)
+    }
+}

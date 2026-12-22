@@ -1,3 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Counts -->
+    <string name="today">Heute</string>
+    <plurals name="years">
+        <item quantity="one">%d Jahr</item>
+        <item quantity="other">%d Jahre</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d Monat</item>
+        <item quantity="other">%d Monate</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d Woche</item>
+        <item quantity="other">%d Wochen</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">%1$s ist heute</string>
+    <string name="due_tomorrow">%1$s ist morgen</string>
+    <plurals name="due_in_days">
+        <item quantity="one">%2$s ist in %1$d Tag</item>
+        <item quantity="other">%2$s ist in %1$d Tagen</item>
+    </plurals>
+    <string name="turns_today">%1$s wird heute %2$d</string>
+    <string name="turns_tomorrow">%1$s wird morgen %2$d</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s wird in %1$d Tag %3$d</item>
+        <item quantity="other">%2$s wird in %1$d Tagen %3$d</item>
+    </plurals>
+    <string name="birthday_today">%1$s hat heute Geburtstag</string>
+    <string name="birthday_tomorrow">%1$s hat morgen Geburtstag</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">%2$s hat in %1$d Tag Geburtstag</item>
+        <item quantity="other">%2$s hat in %1$d Tagen Geburtstag</item>
+    </plurals>
+    <string name="years_today">%1$s: heute %2$s</string>
+    <string name="years_tomorrow">%1$s: morgen %2$s</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: in %1$d Tag %3$s</item>
+        <item quantity="other">%2$s: in %1$d Tagen %3$s</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Blau</string>
+    <string name="color_teal">Türkis</string>
+    <string name="color_green">Grün</string>
+    <string name="color_olive">Oliv</string>
+    <string name="color_amber">Ocker</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Rot</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Lila</string>
+    <string name="color_gray">Grau</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Stern</string>
+    <string name="symbol_favorite">Herz</string>
+    <string name="symbol_cake">Kuchen</string>
+    <string name="symbol_celebration">Feier</string>
+    <string name="symbol_redeem">Geschenk</string>
+    <string name="symbol_flight">Flugzeug</string>
+    <string name="symbol_beach_access">Strand</string>
+    <string name="symbol_luggage">Koffer</string>
+    <string name="symbol_directions_car">Auto</string>
+    <string name="symbol_train">Zug</string>
+    <string name="symbol_home">Zuhause</string>
+    <string name="symbol_key">Schlüssel</string>
+    <string name="symbol_work">Arbeit</string>
+    <string name="symbol_school">Schule</string>
+    <string name="symbol_menu_book">Buch</string>
+    <string name="symbol_music_note">Musik</string>
+    <string name="symbol_theater_comedy">Theater</string>
+    <string name="symbol_sports_soccer">Fußball</string>
+    <string name="symbol_fitness_center">Training</string>
+    <string name="symbol_directions_run">Laufen</string>
+    <string name="symbol_smoke_free">Rauchfrei</string>
+    <string name="symbol_local_bar">Getränk</string>
+    <string name="symbol_medical_services">Medizin</string>
+    <string name="symbol_child_care">Baby</string>
+    <string name="symbol_pets">Haustier</string>
+    <string name="symbol_park">Natur</string>
+    <string name="symbol_sunny">Sonne</string>
+    <string name="symbol_ac_unit">Schnee</string>
+    <string name="symbol_church">Kirche</string>
+    <string name="symbol_flag">Flagge</string>
 </resources>

@@ -1,4 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">cleardays</string>
+
+    <!-- Counts -->
+    <string name="today">Today</string>
+    <plurals name="years">
+        <item quantity="one">%d year</item>
+        <item quantity="other">%d years</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d month</item>
+        <item quantity="other">%d months</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">%1$s is today</string>
+    <string name="due_tomorrow">%1$s is tomorrow</string>
+    <plurals name="due_in_days">
+        <item quantity="one">%2$s is in %1$d day</item>
+        <item quantity="other">%2$s is in %1$d days</item>
+    </plurals>
+    <string name="turns_today">%1$s turns %2$d today</string>
+    <string name="turns_tomorrow">%1$s turns %2$d tomorrow</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s turns %3$d in %1$d day</item>
+        <item quantity="other">%2$s turns %3$d in %1$d days</item>
+    </plurals>
+    <string name="birthday_today">It\'s %1$s\'s birthday today</string>
+    <string name="birthday_tomorrow">It\'s %1$s\'s birthday tomorrow</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">It\'s %2$s\'s birthday in %1$d day</item>
+        <item quantity="other">It\'s %2$s\'s birthday in %1$d days</item>
+    </plurals>
+    <string name="years_today">%1$s: %2$s today</string>
+    <string name="years_tomorrow">%1$s: %2$s tomorrow</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: %3$s in %1$d day</item>
+        <item quantity="other">%2$s: %3$s in %1$d days</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Blue</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_green">Green</string>
+    <string name="color_olive">Olive</string>
+    <string name="color_amber">Amber</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_red">Red</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_gray">Gray</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Star</string>
+    <string name="symbol_favorite">Heart</string>
+    <string name="symbol_cake">Cake</string>
+    <string name="symbol_celebration">Party</string>
+    <string name="symbol_redeem">Gift</string>
+    <string name="symbol_flight">Plane</string>
+    <string name="symbol_beach_access">Beach</string>
+    <string name="symbol_luggage">Suitcase</string>
+    <string name="symbol_directions_car">Car</string>
+    <string name="symbol_train">Train</string>
+    <string name="symbol_home">Home</string>
+    <string name="symbol_key">Key</string>
+    <string name="symbol_work">Work</string>
+    <string name="symbol_school">School</string>
+    <string name="symbol_menu_book">Book</string>
+    <string name="symbol_music_note">Music</string>
+    <string name="symbol_theater_comedy">Theater</string>
+    <string name="symbol_sports_soccer">Soccer</string>
+    <string name="symbol_fitness_center">Workout</string>
+    <string name="symbol_directions_run">Running</string>
+    <string name="symbol_smoke_free">No smoking</string>
+    <string name="symbol_local_bar">Drink</string>
+    <string name="symbol_medical_services">Medical</string>
+    <string name="symbol_child_care">Baby</string>
+    <string name="symbol_pets">Pet</string>
+    <string name="symbol_park">Nature</string>
+    <string name="symbol_sunny">Sun</string>
+    <string name="symbol_ac_unit">Snow</string>
+    <string name="symbol_church">Church</string>
+    <string name="symbol_flag">Flag</string>
 </resources>
