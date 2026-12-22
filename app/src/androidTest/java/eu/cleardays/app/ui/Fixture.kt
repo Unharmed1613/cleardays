@@ -8,11 +8,15 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.Services
+import eu.cleardays.app.core.DueReminder
 import eu.cleardays.app.data.EventRepository
 import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
 import eu.cleardays.app.data.Today
+import eu.cleardays.app.reminders.Notifier
+import eu.cleardays.app.reminders.Reminders
 import java.io.File
+import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -31,8 +35,18 @@ class Fixture : Services, AutoCloseable {
     private val file = File(context.cacheDir, "test-${UUID.randomUUID()}.preferences_pb")
     private val db = Room.inMemoryDatabaseBuilder(context, EventsDb::class.java).build()
     override val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file })
-    override val repository = EventRepository(db, onChanged = {})
+    override val repository: EventRepository = EventRepository(db, onChanged = { reminders.refresh() })
     override val today = Today { now }
+
+    /** The last alarm that was set. */
+    @Volatile
+    var alarm: Instant? = null
+        private set
+
+    private val silent = object : Notifier(context) {
+        override fun show(due: DueReminder, now: ZonedDateTime) {}
+    }
+    override val reminders = Reminders(repository, settings, silent, { alarm = it }, { now })
 
     override fun close() {
         db.close()

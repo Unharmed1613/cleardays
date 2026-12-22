@@ -9,10 +9,14 @@ import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
 import eu.cleardays.app.data.Today
 import eu.cleardays.app.data.replaceDamagedSettings
+import eu.cleardays.app.reminders.Notifier
+import eu.cleardays.app.reminders.ReminderAlarm
+import eu.cleardays.app.reminders.Reminders
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 private val Context.settingsStore by preferencesDataStore("settings", corruptionHandler = replaceDamagedSettings)
 
@@ -21,6 +25,7 @@ interface Services {
     val repository: EventRepository
     val settings: Settings
     val today: Today
+    val reminders: Reminders
 }
 
 class App : Application(), Services {
@@ -29,12 +34,21 @@ class App : Application(), Services {
 
     override val settings by lazy { Settings(settingsStore) }
 
-    override val repository by lazy {
+    override val repository: EventRepository by lazy {
         val db = Room.databaseBuilder(this, EventsDb::class.java, "events.db").build()
-        EventRepository(db, onChanged = {})
+        EventRepository(db, onChanged = { reminders.refresh() })
     }
 
     override val today by lazy { Today(::now) }
+
+    override val reminders: Reminders by lazy {
+        Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now)
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        scope.launch { reminders.refresh() }
+    }
 
     // Read anew each time, so that a new time zone counts at once.
     fun now(): ZonedDateTime = ZonedDateTime.now()

@@ -34,9 +34,7 @@ fun planReminders(
     val planned = last.plannedAt?.takeIf { it.toLocalDate() == today && it <= now }
         ?.let { last.plannedIds - last.shownIdsOn(today) }
         .orEmpty()
-    val show = reminding.filter { it.id in planned }.mapNotNull { event ->
-        event.daysBeforeOn(today)?.let { DueReminder(event, it) }
-    }
+    val show = reminding.filter { it.id in planned }.mapNotNull { it.reminderOn(today) }
     val shown = when {
         show.isNotEmpty() ->
             last.copy(shownOn = today, shownIds = last.shownIdsOn(today) + show.map { it.event.id })
@@ -65,9 +63,10 @@ fun planReminders(
 
 private fun ReminderState.shownIdsOn(day: LocalDate): Set<Long> = if (shownOn == day) shownIds else emptySet()
 
-/** Which of its reminders falls on [day]; null when none does. */
-private fun Event.daysBeforeOn(day: LocalDate): Int? =
-    reminders.sorted().firstOrNull { before -> day.plusDays(before.toLong()).let { nextDate(it) == it } }
+/** The reminder that falls on [day], whether it has been shown or not. */
+fun Event.reminderOn(day: LocalDate): DueReminder? = reminders.sorted()
+    .firstOrNull { before -> day.plusDays(before.toLong()).let { nextDate(it) == it } }
+    ?.let { DueReminder(this, it) }
 
 /** The first day from [from] on with a reminder. */
 private fun Event.nextReminder(from: LocalDate): LocalDate? =

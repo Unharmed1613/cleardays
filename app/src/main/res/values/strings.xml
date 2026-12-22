@@ -90,4 +90,8 @@
     <string name="symbol_ac_unit">Snow</string>
     <string name="symbol_church">Church</string>
     <string name="symbol_flag">Flag</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Reminders</string>
+    <string name="reminder_hidden">Reminder of an event</string>
 </resources>
