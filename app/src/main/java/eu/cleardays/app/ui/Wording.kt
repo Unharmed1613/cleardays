@@ -74,3 +74,18 @@ fun eventDateText(res: Resources, event: Event, today: LocalDate): String {
     if (next != null) return dateText(res, next, today, alwaysYear = false)
     return res.getString(R.string.since_date, dateText(res, event.originalDate!!, today, alwaysYear = true))
 }
+
+/** The number in the largest part of a count, and its unit: "296" and "Tage". */
+fun numberAndUnit(part: String): Pair<String, String> {
+    val number = Regex("\\p{Nd}+").find(part)?.value ?: return part to ""
+    return number to part.replaceFirst(number, "").trim()
+}
+
+/** When a reminder comes: "On the day", "3 days before". */
+fun reminderChoiceText(res: Resources, daysBefore: Int): String =
+    if (daysBefore == 0) res.getString(R.string.on_the_day)
+    else res.getQuantityString(R.plurals.days_before, daysBefore, daysBefore)
+
+/** For an archived countdown. */
+fun expiredText(res: Resources, event: Event, today: LocalDate): String =
+    res.getString(R.string.expired_on, dateText(res, event.originalDate!!, today, alwaysYear = false))

@@ -24,17 +24,30 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import eu.cleardays.app.R
 import eu.cleardays.app.Services
 import eu.cleardays.app.data.Today
+import eu.cleardays.app.ui.archive.ArchiveScreen
+import eu.cleardays.app.ui.archive.ArchiveViewModel
+import eu.cleardays.app.ui.detail.DetailScreen
+import eu.cleardays.app.ui.detail.DetailViewModel
 import eu.cleardays.app.ui.list.ListScreen
 import eu.cleardays.app.ui.list.ListViewModel
+import kotlinx.coroutines.flow.first
 
 private const val LIST = "list"
+private const val DETAIL = "detail"
+private const val ARCHIVE = "archive"
+private const val EDIT = "edit"
+private const val ID = "id"
 
 /** The app's screens and the ways between them. [openEventId] is what a tapped notification asks for. */
 @Composable
@@ -46,11 +59,36 @@ fun AppNavigation(
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
     KeepCurrent(services.today)
+    LaunchedEffect(openEventId) {
+        if (openEventId != null) {
+            val exists = services.repository.event(openEventId).first() != null
+            // A form may hold unsaved input, so it stays below.
+            if (nav.currentDestination?.route?.startsWith(EDIT) != true) nav.popBackStack(LIST, inclusive = false)
+            if (exists) nav.navigate("$DETAIL/$openEventId")
+            onEventOpened()
+        }
+    }
     Box(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = LIST) {
-            composable(LIST) {
+            composable(LIST) { entry ->
                 val model = viewModel { ListViewModel(services.repository, services.today) }
-                ListScreen(model, onAdd = {}, onOpen = {}, onArchive = {}, onSettings = {})
+                ListScreen(
+                    model,
+                    onAdd = {},
+                    onOpen = { nav.open(entry, "$DETAIL/$it") },
+                    onArchive = { nav.open(entry, ARCHIVE) },
+                    onSettings = {},
+                )
+            }
+            composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
+                val model = viewModel {
+                    DetailViewModel(services.repository, services.today, services.undo, entry.eventId)
+                }
+                DetailScreen(model, onBack = { nav.close(entry) }, onEdit = {})
+            }
+            composable(ARCHIVE) { entry ->
+                val model = viewModel { ArchiveViewModel(services.repository, services.today) }
+                ArchiveScreen(model, onBack = { nav.close(entry) }, onOpen = { nav.open(entry, "$DETAIL/$it") })
             }
         }
         UndoBar(
@@ -62,6 +100,18 @@ fun AppNavigation(
                 .padding(bottom = if (current?.destination?.route == LIST) 80.dp else 0.dp),
         )
     }
+}
+
+private val NavBackStackEntry.eventId: Long get() = arguments?.getLong(ID) ?: 0
+
+// Only from the screen on top: a second tap while it is leaving would open or close another one.
+
+private fun NavController.open(from: NavBackStackEntry, route: String) {
+    if (from.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) navigate(route)
+}
+
+private fun NavController.close(screen: NavBackStackEntry) {
+    if (currentBackStackEntry == screen) popBackStack()
 }
 
 /** Follows the clock for as long as the app shows. */

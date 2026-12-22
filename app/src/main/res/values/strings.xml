@@ -113,4 +113,17 @@
     <string name="undo">Undo</string>
     <string name="event_deleted">“%1$s” deleted</string>
     <string name="carried_on">“%1$s” now counts as days since</string>
+
+    <!-- Event and archive -->
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="note">Note</string>
+    <string name="on_the_day">On the day</string>
+    <plurals name="days_before">
+        <item quantity="one">%d day before</item>
+        <item quantity="other">%d days before</item>
+    </plurals>
+    <string name="expired_on">Expired on %1$s</string>
+    <string name="carry_on">Carry on as days since</string>
+    <string name="archive_empty">Countdowns move here the day after their date.</string>
 </resources>
