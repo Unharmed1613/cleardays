@@ -1,0 +1,84 @@
+# cleardays
+
+A plain Android app that keeps important days in view: how long until, how long since, and whose birthday is next. It works offline and only ever reads contacts and calendars.
+
+## Events
+
+**Event**:
+One important day the user keeps in cleardays. It is exactly one of **Countdown**, **Days since**, **Birthday** or **Anniversary**.
+_Avoid_: entry, item, Termin (in code)
+
+**Countdown**:
+An **Event** that counts down to one date in the future.
+_Avoid_: timer, deadline
+
+**Days since**:
+An **Event** that counts up from one date in the past.
+_Avoid_: counter, streak, count-up
+
+**Birthday**:
+A yearly **Event** for a person, with the age they turn when the birth year is known.
+
+**Anniversary**:
+A yearly **Event** that is not a person's **Birthday**, with the number of years since the original date.
+_Avoid_: Jahrestag (in code), recurring event
+
+**Archive**:
+Where a **Countdown** goes the day after its date, unless it carries on as **Days since**. Nothing leaves it on its own.
+_Avoid_: trash, history
+
+## Counting
+
+**Original date**:
+The date the user entered for an **Event**. Every count and every repeat is computed from it, never from the previous repeat.
+_Avoid_: base date
+
+**Occurrence**:
+One dated repeat of a yearly **Event**.
+_Avoid_: instance
+
+**Unit**:
+What an **Event** is counted in: days, weeks, months or years, always shown with the remainder.
+_Avoid_: format, scale
+
+**Count the first day**:
+The choice, per **Days since**, to call the **Original date** day 1 instead of day 0.
+_Avoid_: inclusive mode
+
+**Milestone**:
+A round number of days or years the user picked for an **Event** to be told about, such as 1,000 days.
+_Avoid_: goal, achievement
+
+## Showing
+
+**Section**:
+A heading in the list that groups **Events** by how near they are: today, this week, later.
+_Avoid_: category
+
+**Category**:
+A label the user gives an **Event**, such as family, travel or work.
+_Avoid_: section, tag, folder
+
+**Reminder**:
+A notification for an **Event**, on the day itself or a chosen number of days before.
+_Avoid_: alarm, alert
+
+## Coming from the phone
+
+**Contact birthday**:
+A **Birthday** read from the phone's contacts that keeps following its contact.
+_Avoid_: imported birthday (an import comes from an **Export** or **Backup**)
+
+**Linked countdown**:
+A **Countdown** the user picked from the phone's calendar that keeps following that appointment.
+_Avoid_: imported event, synced event
+
+## Data
+
+**Backup**:
+The ZIP file cleardays writes on its own into a folder the user picked, keeping the last three.
+_Avoid_: export
+
+**Export**:
+A ZIP file the user saves once by hand, with the same content as a **Backup**.
+_Avoid_: backup
