@@ -94,4 +94,23 @@
     <!-- Notifications -->
     <string name="reminders">Reminders</string>
     <string name="reminder_hidden">Reminder of an event</string>
+
+    <!-- List -->
+    <string name="this_week">This week</string>
+    <string name="later">Later</string>
+    <string name="days_since">Days since</string>
+    <string name="add_event">Add event</string>
+    <string name="no_events">No events yet. Add the first day that matters to you.</string>
+    <string name="nothing_ahead">Nothing is coming up right now.</string>
+    <string name="archive">Archive</string>
+    <string name="settings">Settings</string>
+    <string name="more_options">More options</string>
+    <string name="back">Back</string>
+    <string name="since_date">since %1$s</string>
+    <string name="turns">turns %1$d</string>
+
+    <!-- Undo -->
+    <string name="undo">Undo</string>
+    <string name="event_deleted">“%1$s” deleted</string>
+    <string name="carried_on">“%1$s” now counts as days since</string>
 </resources>

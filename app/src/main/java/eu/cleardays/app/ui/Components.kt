@@ -1,0 +1,133 @@
+package eu.cleardays.app.ui
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import eu.cleardays.app.R
+import eu.cleardays.app.core.Event
+import eu.cleardays.app.ui.theme.clearColors
+
+/** A screen reached from the list: a title with a way back, on the page's colour. */
+@Composable
+fun Subscreen(
+    title: String,
+    onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            // Opaque, because the content scrolls on behind it.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(clearColors.page)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                    )
+                    .padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconAction(R.drawable.ic_back, stringResource(R.string.back), onBack)
+                Text(
+                    text = title,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(horizontal = 4.dp)
+                        .heightIn(min = 48.dp)
+                        .wrapContentHeight()
+                        .semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = clearColors.heading,
+                )
+                actions()
+            }
+        },
+        containerColor = clearColors.page,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        content = content,
+    )
+}
+
+@Composable
+fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(painterResource(icon), contentDescription = label, tint = clearColors.heading)
+    }
+}
+
+@Composable
+fun SectionHeading(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        modifier = modifier
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 4.dp)
+            .semantics { heading() },
+        style = MaterialTheme.typography.titleSmall,
+        color = clearColors.mark,
+    )
+}
+
+/** The event's symbol in its colour. Only decoration: the name always stands beside it. */
+@Composable
+fun EventBadge(event: Event, modifier: Modifier = Modifier, size: Dp = 28.dp) {
+    Icon(
+        painter = painterResource(eventSymbol(event.symbolKey).icon),
+        contentDescription = null,
+        modifier = modifier.size(size),
+        tint = eventColor(event.colorKey).shade,
+    )
+}
+
+/** The three dots and what they open: each entry a label and what it does. */
+@Composable
+fun MoreMenu(entries: List<Pair<String, () -> Unit>>) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconAction(R.drawable.ic_more, stringResource(R.string.more_options)) { open = true }
+        DropdownMenu(open, onDismissRequest = { open = false }) {
+            for ((label, action) in entries) {
+                DropdownMenuItem(
+                    text = { Text(label) },
+                    onClick = {
+                        open = false
+                        action()
+                    },
+                )
+            }
+        }
+    }
+}

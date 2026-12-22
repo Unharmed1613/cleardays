@@ -6,8 +6,11 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import eu.cleardays.app.R
 import eu.cleardays.app.core.DueReminder
+import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.core.Span
+import eu.cleardays.app.core.nextDate
+import eu.cleardays.app.core.originalDate
 import eu.cleardays.app.core.yearsAt
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -56,4 +59,18 @@ fun reminderText(res: Resources, due: DueReminder, today: LocalDate): String {
         )
         else -> text(R.string.due_today, R.string.due_tomorrow, R.plurals.due_in_days)
     }
+}
+
+/** What the birthday or anniversary on [date] is: "turns 60" or "8 years"; null when there is nothing to say. */
+fun yearsText(res: Resources, event: Event, date: LocalDate): String? {
+    val years = event.yearsAt(date) ?: return null
+    return if (event.type == EventType.BIRTHDAY) res.getString(R.string.turns, years)
+    else res.getQuantityString(R.plurals.years, years, years)
+}
+
+/** The date an event counts to or from, with the weekday. */
+fun eventDateText(res: Resources, event: Event, today: LocalDate): String {
+    val next = event.nextDate(today)
+    if (next != null) return dateText(res, next, today, alwaysYear = false)
+    return res.getString(R.string.since_date, dateText(res, event.originalDate!!, today, alwaysYear = true))
 }

@@ -12,6 +12,7 @@ import eu.cleardays.app.data.replaceDamagedSettings
 import eu.cleardays.app.reminders.Notifier
 import eu.cleardays.app.reminders.ReminderAlarm
 import eu.cleardays.app.reminders.Reminders
+import eu.cleardays.app.ui.Undo
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +27,7 @@ interface Services {
     val settings: Settings
     val today: Today
     val reminders: Reminders
+    val undo: Undo
 }
 
 class App : Application(), Services {
@@ -44,6 +46,8 @@ class App : Application(), Services {
     override val reminders: Reminders by lazy {
         Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now)
     }
+
+    override val undo by lazy { Undo(repository) }
 
     override fun onCreate() {
         super.onCreate()

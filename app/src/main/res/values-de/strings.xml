@@ -92,4 +92,23 @@
     <!-- Notifications -->
     <string name="reminders">Erinnerungen</string>
     <string name="reminder_hidden">Erinnerung an ein Ereignis</string>
+
+    <!-- List -->
+    <string name="this_week">Diese Woche</string>
+    <string name="later">Später</string>
+    <string name="days_since">Tage seit</string>
+    <string name="add_event">Ereignis anlegen</string>
+    <string name="no_events">Noch keine Ereignisse. Lege den ersten Tag an, der dir wichtig ist.</string>
+    <string name="nothing_ahead">Gerade steht nichts an.</string>
+    <string name="archive">Archiv</string>
+    <string name="settings">Einstellungen</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="back">Zurück</string>
+    <string name="since_date">seit %1$s</string>
+    <string name="turns">wird %1$d</string>
+
+    <!-- Undo -->
+    <string name="undo">Rückgängig</string>
+    <string name="event_deleted">„%1$s“ gelöscht</string>
+    <string name="carried_on">„%1$s“ zählt jetzt als Tage seit</string>
 </resources>
