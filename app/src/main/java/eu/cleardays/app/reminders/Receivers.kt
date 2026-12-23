@@ -9,24 +9,26 @@ import kotlinx.coroutines.launch
 
 /** The alarm has gone off. */
 class ReminderReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = refreshReminders(context)
+    override fun onReceive(context: Context, intent: Intent) = refreshAll(context)
 }
 
-/** The alarm is gone or wrong: after a restart or an app update, or when time or time zone changed. */
+/**
+ * The alarms are gone or wrong: after a restart or an app update, or when time or time zone changed.
+ * Or the widgets speak the old language.
+ */
 // Not exported, so nobody but the system can send it anything.
 @SuppressLint("UnsafeProtectedBroadcastReceiver")
 class RescheduleReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) = refreshReminders(context)
+    override fun onReceive(context: Context, intent: Intent) = refreshAll(context)
 }
 
-/** Keeps the process alive until the reminders are planned. */
-private fun BroadcastReceiver.refreshReminders(context: Context) {
+/** Keeps the process alive until reminders and widgets are up to date. */
+fun BroadcastReceiver.refreshAll(context: Context) {
     val app = context.applicationContext as App
     val pending = goAsync()
     app.scope.launch {
         try {
-            app.today.refresh()
-            app.reminders.refresh()
+            app.refreshAll()
         } finally {
             pending.finish()
         }

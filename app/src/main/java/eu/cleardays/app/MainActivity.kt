@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         val app = application as App
         app.today.refresh()
-        app.scope.launch { app.reminders.refresh() }
+        app.scope.launch { app.refreshAll() }
     }
 
     private fun Intent.eventId(): Long? =

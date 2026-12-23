@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import eu.cleardays.app.core.Event
 import eu.cleardays.app.data.EventRepository
 import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
@@ -14,6 +15,9 @@ import eu.cleardays.app.reminders.Notifier
 import eu.cleardays.app.reminders.ReminderAlarm
 import eu.cleardays.app.reminders.Reminders
 import eu.cleardays.app.ui.Undo
+import eu.cleardays.app.widget.WidgetHost
+import eu.cleardays.app.widget.Widgets
+import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +33,7 @@ interface Services {
     val today: Today
     val reminders: Reminders
     val undo: Undo
+    val widgets: Widgets
 
     /** Read anew each time, as Android's settings can change it at any moment. */
     val notificationsAllowed: Boolean
@@ -45,7 +50,7 @@ class App : Application(), Services {
 
     override val repository: EventRepository by lazy {
         val db = Room.databaseBuilder(this, EventsDb::class.java, "events.db").build()
-        EventRepository(db, onChanged = { reminders.refresh() })
+        EventRepository(db, onChanged = ::refreshRemindersAndWidgets)
     }
 
     override val today by lazy { Today(::now) }
@@ -54,13 +59,37 @@ class App : Application(), Services {
         Reminders(repository, settings, Notifier(this), ReminderAlarm(this), ::now)
     }
 
+    override val widgets: Widgets by lazy {
+        val none = object : WidgetHost {
+            override fun widgetIds() = emptySet<Int>()
+
+            override fun show(widgetId: Int, event: Event?, today: LocalDate) {}
+        }
+        Widgets(repository, settings, none, {}, ::now)
+    }
+
     override val undo by lazy { Undo(repository) }
 
     override val notificationsAllowed: Boolean get() = NotificationAccess.allowed(this)
 
     override fun onCreate() {
         super.onCreate()
-        scope.launch { reminders.refresh() }
+        scope.launch { refreshAll() }
+    }
+
+    /** For every moment at which the day, an event or a widget may have changed unnoticed. */
+    suspend fun refreshAll() {
+        today.refresh()
+        refreshRemindersAndWidgets()
+    }
+
+    private suspend fun refreshRemindersAndWidgets() {
+        // One failing does not keep the other from its turn.
+        try {
+            reminders.refresh()
+        } finally {
+            widgets.refresh()
+        }
     }
 
     // Read anew each time, so that a new time zone counts at once.

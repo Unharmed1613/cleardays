@@ -18,12 +18,17 @@ import eu.cleardays.app.data.Settings
 import eu.cleardays.app.data.Today
 import eu.cleardays.app.reminders.Notifier
 import eu.cleardays.app.reminders.Reminders
+import eu.cleardays.app.widget.WidgetHost
+import eu.cleardays.app.widget.Widgets
 import java.io.File
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
+import java.util.Optional
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -39,7 +44,10 @@ class Fixture(welcomeDone: Boolean = true) : Services, AutoCloseable {
     private val file = File(context.cacheDir, "test-${UUID.randomUUID()}.preferences_pb")
     private val db = Room.inMemoryDatabaseBuilder(context, EventsDb::class.java).build()
     override val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file })
-    override val repository: EventRepository = EventRepository(db, onChanged = { reminders.refresh() })
+    override val repository: EventRepository = EventRepository(db, onChanged = {
+        reminders.refresh()
+        widgets.refresh()
+    })
     override val today = Today { now }
 
     /** The last alarm that was set. */
@@ -52,6 +60,24 @@ class Fixture(welcomeDone: Boolean = true) : Services, AutoCloseable {
     }
     override val reminders = Reminders(repository, settings, silent, { alarm = it }, { now })
     override val undo = Undo(repository)
+
+    /** The widgets on the home screen, and what each of them shows. */
+    val widgetIds = mutableSetOf<Int>()
+    val shownInWidgets = ConcurrentHashMap<Int, Pair<Optional<Event>, LocalDate>>()
+
+    /** The last alarm for the next day. */
+    @Volatile
+    var nextDay: Instant? = null
+        private set
+
+    private val host = object : WidgetHost {
+        override fun widgetIds(): Set<Int> = widgetIds.toSet()
+
+        override fun show(widgetId: Int, event: Event?, today: LocalDate) {
+            shownInWidgets[widgetId] = Optional.ofNullable(event) to today
+        }
+    }
+    override val widgets = Widgets(repository, settings, host, { nextDay = it }, { now })
 
     @Volatile
     override var notificationsAllowed = true
