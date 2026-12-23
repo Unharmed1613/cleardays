@@ -3,10 +3,13 @@ package eu.cleardays.app.widget
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.os.Bundle
 import android.os.LocaleList
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -196,6 +199,47 @@ class WidgetViewsTest {
         assertEquals(places[0], places[1])
     }
 
+    /** What launchers report on a phone: the least height is that in landscape, the greatest that in portrait. */
+    @Test
+    fun beforeAndroid12EachOrientationHasItsHeight() {
+        fun layouts(options: Bundle) = listOf(Configuration.ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_PORTRAIT).map {
+            val config = Configuration(context().resources.configuration).apply { orientation = it }
+            val turned = instrumentation.targetContext.createConfigurationContext(config)
+            val views = viewsBeforeAndroid12(options) { large ->
+                widgetView(turned, 1, widgetContent(turned.resources, mama, today), mama.id, large)
+            }
+            lateinit var view: View
+            instrumentation.runOnMainSync { view = views.apply(turned, FrameLayout(turned)) }
+            if (view.findViewById<View>(R.id.widget_symbol) != null) "large" else "small"
+        }
+        fun heights(least: Int, greatest: Int) = Bundle().apply {
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, least)
+            putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, greatest)
+        }
+        assertEquals(listOf("small", "large"), layouts(heights(100, 190)))
+        assertEquals(listOf("small", "small"), layouts(heights(48, 90)))
+        assertEquals(listOf("large", "large"), layouts(heights(120, 190)))
+        assertEquals(listOf("large", "large"), layouts(Bundle()))
+    }
+
+    /** What stands there after a restart, until the app has drawn the widget. */
+    @Test
+    fun theEmptyLayoutsFollowTheTheme() {
+        for ((night, colors) in listOf(false to LightColors, true to DarkColors)) {
+            for (layout in listOf(R.layout.widget_large, R.layout.widget_small)) {
+                val bitmap = Bitmap.createBitmap(200, 200, Bitmap.Config.ARGB_8888)
+                instrumentation.runOnMainSync {
+                    val view = LayoutInflater.from(context(night)).inflate(layout, null)
+                    val exactly = View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY)
+                    view.measure(exactly, exactly)
+                    view.layout(0, 0, 200, 200)
+                    view.draw(Canvas(bitmap))
+                }
+                assertEquals(colors.raised.toArgb(), bitmap.getPixel(100, 100))
+            }
+        }
+    }
+
     @Test
     fun isMirroredFromRightToLeft() {
         val config = Configuration(context().resources.configuration).apply { setLocales(LocaleList(Locale.forLanguageTag("ar"))) }
@@ -210,9 +254,7 @@ class WidgetViewsTest {
     /** Before Android 12, where the launcher cannot choose. */
     @Test
     fun theHeightDecides() {
-        fun options(height: Int) = Bundle().apply { putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, height) }
-        assertEquals(listOf(false, false, true, true), listOf(48, 109, 110, 200).map { isLarge(options(it)) })
-        assertTrue(isLarge(Bundle()))
-        assertTrue(isLarge(options(0)))
+        assertEquals(listOf(false, false, true, true), listOf(48, 109, 110, 200).map { isLarge(it) })
+        assertTrue(isLarge(0))
     }
 }

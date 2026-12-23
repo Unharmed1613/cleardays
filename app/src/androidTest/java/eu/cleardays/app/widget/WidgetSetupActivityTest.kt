@@ -120,6 +120,26 @@ class WidgetSetupActivityTest {
         assertEquals(NO_EVENT, chosen(id))
     }
 
+    /** Home screens keep a placeholder in its place until the widget says that it is restored. */
+    @Test
+    fun aRestoredWidgetIsReadyAgain() {
+        val (known, unknown) = placeWidget() to placeWidget()
+        val (old, oldUnknown) = 900_001 to 900_002
+        runBlocking { app.settings.setWidgetEvent(old, event.id) }
+        fun ready(id: Int) = AppWidgetManager.getInstance(app).getAppWidgetOptions(id)
+            .getBoolean(AppWidgetManager.OPTION_APPWIDGET_RESTORE_COMPLETED)
+
+        instrumentation.runOnMainSync {
+            EventWidget().onRestored(app, intArrayOf(old, oldUnknown), intArrayOf(known, unknown))
+        }
+
+        compose.waitUntil(10_000) { chosen(known) == event.id }
+        assertNull(chosen(old))
+        compose.waitUntil(10_000) { ready(known) }
+        // Without an event the home screen is right to ask for one.
+        assertEquals(false, ready(unknown))
+    }
+
     @Test
     fun aRemovedWidgetIsForgotten() {
         val id = placeWidget()

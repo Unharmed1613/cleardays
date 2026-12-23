@@ -15,6 +15,7 @@ import eu.cleardays.app.reminders.refreshAll
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
+import kotlinx.coroutines.flow.first
 
 /** The widget that shows one event. What it shows comes from [Widgets]. */
 class EventWidget : AppWidgetProvider() {
@@ -27,7 +28,14 @@ class EventWidget : AppWidgetProvider() {
         refreshAll(context) { settings.removeWidgets(ids.toSet()) }
 
     override fun onRestored(context: Context, oldIds: IntArray, newIds: IntArray) =
-        refreshAll(context) { settings.renumberWidgets(oldIds, newIds) }
+        refreshAll(context) {
+            settings.renumberWidgets(oldIds, newIds)
+            // Until told so, the home screen shows a placeholder and asks to set up the widget again.
+            // Without an event it is right to ask.
+            val restored = Bundle().apply { putBoolean(AppWidgetManager.OPTION_APPWIDGET_RESTORE_COMPLETED, true) }
+            val manager = AppWidgetManager.getInstance(context)
+            for (id in newIds.toSet() intersect settings.widgetEvents.first().keys) manager.updateAppWidgetOptions(id, restored)
+        }
 }
 
 /** A new day has begun. */

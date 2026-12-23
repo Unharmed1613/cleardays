@@ -19,7 +19,7 @@ import eu.cleardays.app.ui.theme.LightColors
 /** From this height in dp on, the large layout fits. */
 private const val LARGE_HEIGHT = 110
 
-/** From Android 12 on, the launcher picks the layout that fits; before, the height in [options] decides. */
+/** From Android 12 on, the launcher picks the layout that fits; before, the heights in [options] decide. */
 fun widgetViews(
     context: Context, widgetId: Int, content: WidgetContent?, eventId: Long?, options: Bundle,
 ): RemoteViews {
@@ -27,15 +27,21 @@ fun widgetViews(
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         RemoteViews(mapOf(SizeF(110f, 48f) to view(large = false), SizeF(110f, LARGE_HEIGHT.toFloat()) to view(large = true)))
     } else {
-        view(isLarge(options))
+        viewsBeforeAndroid12(options, ::view)
     }
 }
 
-/** Launchers that say nothing about the size get the layout for the size the widget starts with. */
-internal fun isLarge(options: Bundle): Boolean {
-    val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
-    return height == 0 || height >= LARGE_HEIGHT
+/** On a phone, launchers report the height in landscape as the least and the one in portrait as the greatest. */
+internal fun viewsBeforeAndroid12(options: Bundle, view: (large: Boolean) -> RemoteViews): RemoteViews {
+    fun viewFor(height: String) = view(isLarge(options.getInt(height)))
+    return RemoteViews(
+        viewFor(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT), // landscape
+        viewFor(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT), // portrait
+    )
 }
+
+/** Launchers that say nothing about the size get the layout for the size the widget starts with. */
+internal fun isLarge(height: Int): Boolean = height == 0 || height >= LARGE_HEIGHT
 
 /** One of the two layouts. */
 internal fun widgetView(
