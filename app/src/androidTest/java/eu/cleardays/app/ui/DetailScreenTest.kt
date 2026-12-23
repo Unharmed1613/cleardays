@@ -126,4 +126,22 @@ class DetailScreenTest {
         compose.waitFor(fixture.text(R.string.edit))
         compose.onNodeWithText("53", useUnmergedTree = true).assertIsDisplayed()
     }
+
+    @Test
+    fun aRowCanBeTappedSoonAfterComingBack() {
+        fixture.addExamples()
+        show()
+        compose.waitFor("Mama")
+        compose.onNodeWithText("Mama").performClick()
+        compose.waitFor(hasText(fixture.text(R.string.edit)))
+        compose.waitForIdle()
+
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithContentDescription(fixture.text(R.string.back)).performClick()
+        compose.mainClock.advanceTimeBy(350)
+        compose.onNodeWithText("Heiligabend").performClick()
+        compose.mainClock.autoAdvance = true
+
+        compose.waitFor(hasText(fixture.text(R.string.edit)))
+    }
 }

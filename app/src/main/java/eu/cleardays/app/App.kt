@@ -38,7 +38,10 @@ class App : Application(), Services {
     /** For work that no screen and no receiver owns. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    override val settings by lazy { Settings(settingsStore) }
+    override val settings by lazy {
+        // Stays the same over updates.
+        Settings(settingsStore, installedAt = packageManager.getPackageInfo(packageName, 0).firstInstallTime)
+    }
 
     override val repository: EventRepository by lazy {
         val db = Room.databaseBuilder(this, EventsDb::class.java, "events.db").build()

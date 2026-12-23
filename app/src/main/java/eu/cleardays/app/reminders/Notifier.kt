@@ -18,7 +18,7 @@ import java.time.ZonedDateTime
 const val ACTION_OPEN_EVENT = "eu.cleardays.app.OPEN_EVENT"
 const val EXTRA_EVENT_ID = "eu.cleardays.app.EVENT_ID"
 
-private const val CHANNEL = "reminders"
+const val CHANNEL = "reminders"
 private const val TAG = "event"
 
 /** Shows and removes notifications; does nothing while they are not allowed. */

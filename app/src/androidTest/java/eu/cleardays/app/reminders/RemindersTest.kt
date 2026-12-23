@@ -2,6 +2,7 @@ package eu.cleardays.app.reminders
 
 import android.Manifest
 import android.app.Notification
+import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
@@ -220,5 +221,18 @@ class RemindersTest {
         )
         repository.save(birthday)
         assertEquals(null, alarms.last())
+    }
+
+    @Test
+    fun aChannelThatIsSwitchedOffCountsAsNotAllowed() {
+        assertTrue(NotificationAccess.allowed(context))
+        // A channel of its own: the user's choice for the real one must stay untouched.
+        val channel = NotificationChannel("test-off", "Test", NotificationManager.IMPORTANCE_NONE)
+        manager.createNotificationChannel(channel)
+        try {
+            assertFalse(NotificationAccess.allowed(context, channel.id))
+        } finally {
+            manager.deleteNotificationChannel(channel.id)
+        }
     }
 }

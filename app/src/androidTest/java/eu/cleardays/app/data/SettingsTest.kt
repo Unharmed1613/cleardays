@@ -79,4 +79,18 @@ class SettingsTest {
         settings.setBirthdayReminders(false)
         assertEquals(false, settings.birthdayReminders.first())
     }
+
+    @Test
+    fun aRestoredInstallationIsWelcomedAgain() = runBlocking {
+        val store = PreferenceDataStoreFactory.create(scope = scope) { file }
+        val old = Settings(store, installedAt = 1)
+        old.setWelcomeDone()
+        old.setBirthdayReminders(false)
+
+        val restored = Settings(store, installedAt = 2)
+        assertEquals(false, restored.welcomeDone.first())
+        assertEquals(false, restored.birthdayReminders.first())
+        restored.setWelcomeDone()
+        assertEquals(true, restored.welcomeDone.first())
+    }
 }

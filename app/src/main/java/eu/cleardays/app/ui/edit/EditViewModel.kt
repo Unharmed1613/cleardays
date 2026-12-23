@@ -39,6 +39,10 @@ class EditViewModel(
     /** Save was tapped while something was missing: from now on the form says what. */
     var showsProblems by mutableStateOf(false)
         private set
+
+    /** The form still has to bring what is missing into view. */
+    var pointsOutProblem by mutableStateOf(false)
+        private set
     var notificationsOff by mutableStateOf(!notificationsAllowed())
         private set
 
@@ -78,12 +82,17 @@ class EditViewModel(
         notificationsOff = !notificationsAllowed()
     }
 
+    fun onProblemPointedOut() {
+        pointsOutProblem = false
+    }
+
     /** Once only, however often it is tapped. */
     fun save() {
         if (saving || loading) return
         val today = day.value
         if (!draft.canSave(today)) {
             showsProblems = true
+            pointsOutProblem = true
             return
         }
         saving = true

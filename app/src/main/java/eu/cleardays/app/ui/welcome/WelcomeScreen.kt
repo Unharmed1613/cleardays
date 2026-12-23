@@ -56,7 +56,7 @@ fun WelcomeScreen(notificationsAllowed: () -> Boolean, onDone: () -> Unit) {
         allowed = notificationsAllowed()
         onPauseOrDispose {}
     }
-    val ask = rememberNotificationQuestion(onAnswered = { allowed = notificationsAllowed() })
+    val ask = rememberNotificationQuestion(notificationsAllowed, onAnswered = { allowed = notificationsAllowed() })
 
     Surface(Modifier.fillMaxSize(), color = clearColors.page) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -128,7 +128,7 @@ private fun PermissionRow(title: Int, purpose: Int, allowed: Boolean, onAllow: (
 
 /** Asks for the permission, or opens Android's settings where a dialog no longer comes. */
 @Composable
-private fun rememberNotificationQuestion(onAnswered: () -> Unit): () -> Unit {
+private fun rememberNotificationQuestion(isAllowed: () -> Boolean, onAnswered: () -> Unit): () -> Unit {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var askedAt by remember { mutableLongStateOf(0) }
@@ -136,9 +136,9 @@ private fun rememberNotificationQuestion(onAnswered: () -> Unit): () -> Unit {
     fun mayExplain() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
 
-    val question = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    val question = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         val withoutDialog = SystemClock.elapsedRealtime() - askedAt < NO_DIALOG_MILLIS
-        if (!granted && withoutDialog && !mayExplain()) openNotificationSettings(context)
+        if (!isAllowed() && withoutDialog && !mayExplain()) openNotificationSettings(context)
         onAnswered()
     }
     return {

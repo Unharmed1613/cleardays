@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -30,8 +32,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -116,9 +120,18 @@ fun EditScreen(viewModel: EditViewModel, onClose: () -> Unit) {
 @Composable
 private fun Fields(viewModel: EditViewModel, today: LocalDate) {
     val draft = viewModel.draft
+    val nameSpot = remember { BringIntoViewRequester() }
+    val dateSpot = remember { BringIntoViewRequester() }
+    LaunchedEffect(viewModel.pointsOutProblem) {
+        if (!viewModel.pointsOutProblem) return@LaunchedEffect
+        // The hint takes its room first.
+        withFrameNanos {}
+        (if (draft.nameMissing) nameSpot else dateSpot).bringIntoView()
+        viewModel.onProblemPointedOut()
+    }
     OneOf(EventType.entries, draft.type, { it.label }) { viewModel.edit { withType(it) } }
-    NameField(viewModel)
-    DateSection(viewModel, today)
+    Column(Modifier.bringIntoViewRequester(nameSpot)) { NameField(viewModel) }
+    Column(Modifier.bringIntoViewRequester(dateSpot)) { DateSection(viewModel, today) }
     if (draft.type == EventType.COUNTDOWN) {
         SwitchRow(
             label = stringResource(R.string.carry_on_later),

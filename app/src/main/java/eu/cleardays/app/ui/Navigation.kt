@@ -1,5 +1,8 @@
 package eu.cleardays.app.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,6 +64,9 @@ private const val ABOUT = "about"
 private const val WELCOME = "welcome"
 private const val EDIT = "edit"
 private const val ID = "id"
+private const val FORM = "$EDIT?$ID={$ID}"
+
+private const val FADE_MILLIS = 200
 
 /** The app's screens and the ways between them. [openEventId] is what a tapped notification asks for. */
 @Composable
@@ -82,13 +88,21 @@ fun AppNavigation(
         if (openEventId != null) {
             val exists = services.repository.event(openEventId).first() != null
             // A form may hold unsaved input, so it stays below.
-            if (nav.currentDestination?.route?.startsWith(EDIT) != true) nav.popBackStack(LIST, inclusive = false)
+            if (nav.currentDestination?.route != FORM && !nav.popBackStack(FORM, inclusive = false)) {
+                nav.popBackStack(LIST, inclusive = false)
+            }
             if (exists) nav.navigate("$DETAIL/$openEventId")
             onEventOpened()
         }
     }
     Box(Modifier.fillMaxSize()) {
-        NavHost(nav, startDestination = start) {
+        // Short, because a screen takes no taps before it has fully come in.
+        NavHost(
+            nav,
+            startDestination = start,
+            enterTransition = { fadeIn(tween(FADE_MILLIS)) },
+            exitTransition = { fadeOut(tween(FADE_MILLIS)) },
+        ) {
             composable(LIST) { entry ->
                 val model = viewModel { ListViewModel(services.repository, services.today) }
                 ListScreen(
@@ -106,13 +120,17 @@ fun AppNavigation(
                 DetailScreen(model, onBack = { nav.close(entry) }, onEdit = { nav.open(entry, "$EDIT?$ID=${entry.eventId}") })
             }
             composable(
-                "$EDIT?$ID={$ID}",
+                FORM,
                 listOf(navArgument(ID) { type = NavType.LongType; defaultValue = 0L }),
             ) { entry ->
                 val model = viewModel {
                     EditViewModel(services.repository, services.today, createSavedStateHandle(), entry.eventId) {
                         services.notificationsAllowed
                     }
+                }
+                // Undo would write the event back as it was before the changes made here.
+                LaunchedEffect(Unit) {
+                    if (services.undo.offer.value?.before?.id == entry.eventId) services.undo.dismiss()
                 }
                 EditScreen(model, onClose = { nav.close(entry) })
             }

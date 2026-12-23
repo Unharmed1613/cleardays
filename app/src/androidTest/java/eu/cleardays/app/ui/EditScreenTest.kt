@@ -1,15 +1,21 @@
 package eu.cleardays.app.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -54,8 +60,13 @@ class EditScreenTest {
 
     private fun stored() = runBlocking { fixture.repository.events.first() }
 
-    private fun openNew() {
-        compose.setContent { ClearDaysTheme { AppNavigation(null, {}, fixture) } }
+    private fun openNew(fontScale: Float? = null) {
+        compose.setContent {
+            val scale = fontScale ?: LocalDensity.current.fontScale
+            DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(scale)) {
+                ClearDaysTheme { AppNavigation(null, {}, fixture) }
+            }
+        }
         compose.waitFor(text(R.string.add_event))
         compose.onNodeWithText(text(R.string.add_event)).performClick()
         compose.waitFor(text(R.string.new_event))
@@ -182,7 +193,8 @@ class EditScreenTest {
 
     @Test
     fun aDateIsPickedAndSaved() {
-        openNew()
+        // Large text on the device would bring a field to type in instead of the calendar.
+        openNew(fontScale = 1f)
         field(R.string.name).performTextInput("Heute")
         compose.onNodeWithText(text(R.string.choose_date)).performScrollTo().performClick()
         compose.waitFor(text(R.string.ok))
@@ -249,17 +261,57 @@ class EditScreenTest {
 
     @Test
     fun largeTextHasTheBirthdayFieldsBelowEachOther() {
-        compose.setContent {
-            DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(2f)) {
-                ClearDaysTheme { AppNavigation(null, {}, fixture) }
-            }
-        }
-        compose.waitFor(text(R.string.add_event))
-        compose.onNodeWithText(text(R.string.add_event)).performClick()
-        compose.waitFor(text(R.string.new_event))
+        openNew(fontScale = 2f)
         choose(R.string.birthday)
         val fields = listOf(R.string.day, R.string.month, R.string.year_optional)
             .map { field(it).getUnclippedBoundsInRoot() }.sortedBy { it.top }
         assertTrue("$fields", fields[1].top >= fields[0].bottom && fields[2].top >= fields[1].bottom)
+    }
+
+    @Test
+    fun savingShowsWhatIsMissingEvenFromBelow() {
+        openNew()
+        compose.onNode(hasText(text(R.string.note)) and hasSetTextAction()).performScrollTo()
+        compose.onNode(hasSetTextAction() and hasText(text(R.string.name))).assertIsNotDisplayed()
+        save()
+        compose.waitUntil(5_000) {
+            compose.onNodeWithText(text(R.string.name_missing), useUnmergedTree = true).isDisplayed()
+        }
+    }
+
+    @Test
+    fun twoTappedNotificationsLeaveTheFormBelow() {
+        val first = fixture.add(EventType.COUNTDOWN, "Heiligabend", christmasEve)
+        val second = fixture.add(EventType.COUNTDOWN, "Silvester", EventDate(31, 12, 2026))
+        var tapped by mutableStateOf<Long?>(null)
+        compose.setContent { ClearDaysTheme { AppNavigation(tapped, { tapped = null }, fixture) } }
+        val add = hasContentDescription(text(R.string.add_event))
+        compose.waitFor(add)
+        compose.onNode(add).performClick()
+        compose.waitFor(text(R.string.new_event))
+        field(R.string.name).performTextInput("Umzug")
+
+        for (event in listOf(first, second)) {
+            tapped = event.id
+            compose.waitFor(hasText(event.name))
+            compose.waitFor(text(R.string.edit))
+            compose.waitForIdle()
+        }
+
+        compose.onNodeWithContentDescription(text(R.string.back)).performClick()
+        compose.waitFor(text(R.string.new_event))
+        compose.onNode(hasText("Umzug") and hasSetTextAction()).assertExists()
+    }
+
+    @Test
+    fun theFormTakesBackTheOfferToUndo() {
+        val event = fixture.add(EventType.COUNTDOWN, "Heiligabend", christmasEve)
+        fixture.undo.offer(UndoKind.CARRIED_ON, event)
+        openStored(event)
+        compose.waitUntil(5_000) { fixture.undo.offer.value == null }
+
+        fixture.undo.offer(UndoKind.DELETED, event.copy(id = 99))
+        compose.waitForIdle()
+        assertEquals(99L, fixture.undo.offer.value?.before?.id)
     }
 }

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import eu.cleardays.app.core.ReminderState
@@ -20,10 +21,13 @@ import kotlinx.coroutines.flow.map
 /** A settings file that cannot be read starts over; without this the app would crash at every start. */
 val replaceDamagedSettings = ReplaceFileCorruptionHandler { emptyPreferences() }
 
-class Settings(private val store: DataStore<Preferences>) {
+/** [installedAt] tells this installation from an earlier one whose settings Android has restored. */
+class Settings(private val store: DataStore<Preferences>, private val installedAt: Long = 0) {
     val reminderTime: Flow<LocalTime> = read { it[REMINDER_TIME]?.let(LocalTime::parse) ?: LocalTime.of(9, 0) }
     val birthdayReminders: Flow<Boolean> = read { it[BIRTHDAY_REMINDERS] ?: true }
-    val welcomeDone: Flow<Boolean> = read { it[WELCOME_DONE] ?: false }
+
+    /** Only for this installation: a permission is not restored along with the settings. */
+    val welcomeDone: Flow<Boolean> = read { it[WELCOME_DONE_FOR] == installedAt }
 
     /** What the reminders remember from one alarm to the next; not a setting that anyone sees. */
     val reminderState: Flow<ReminderState> = read {
@@ -39,7 +43,7 @@ class Settings(private val store: DataStore<Preferences>) {
 
     suspend fun setBirthdayReminders(on: Boolean) = write { it[BIRTHDAY_REMINDERS] = on }
 
-    suspend fun setWelcomeDone() = write { it[WELCOME_DONE] = true }
+    suspend fun setWelcomeDone() = write { it[WELCOME_DONE_FOR] = installedAt }
 
     suspend fun setReminderState(state: ReminderState) = write {
         it.put(PLANNED_AT, state.plannedAt?.toString())
@@ -65,7 +69,7 @@ class Settings(private val store: DataStore<Preferences>) {
     private companion object {
         val REMINDER_TIME = stringPreferencesKey("reminder_time")
         val BIRTHDAY_REMINDERS = booleanPreferencesKey("birthday_reminders")
-        val WELCOME_DONE = booleanPreferencesKey("welcome_done")
+        val WELCOME_DONE_FOR = longPreferencesKey("welcome_done_for")
         val PLANNED_AT = stringPreferencesKey("planned_at")
         val PLANNED_IDS = stringSetPreferencesKey("planned_ids")
         val SHOWN_ON = stringPreferencesKey("shown_on")
