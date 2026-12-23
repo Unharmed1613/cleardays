@@ -129,6 +129,12 @@
     <string name="archive_empty">Countdowns kommen am Tag nach ihrem Datum hierher.</string>
 
     <!-- Widget -->
+    <string name="widget_name">Ereignis</string>
+    <string name="widget_description">Zeigt ein einzelnes Ereignis.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Urlaub</string>
+    <string name="widget_example_unit">Tage</string>
+    <string name="widget_example_date">Sa, 13.2.</string>
     <string name="choose_event">Ereignis auswählen</string>
 
     <!-- Add and edit -->

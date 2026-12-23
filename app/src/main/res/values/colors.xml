@@ -2,4 +2,9 @@
 <resources>
     <color name="page">#EAF2F8</color>
     <color name="icon_background">#FFFFFF</color>
+    <!-- The example in the list of widgets; as in Theme.kt and EventLook.kt -->
+    <color name="widget_ground">#FFFFFF</color>
+    <color name="widget_heading">#0F304A</color>
+    <color name="widget_body">#38566E</color>
+    <color name="widget_example">#2D628C</color>
 </resources>

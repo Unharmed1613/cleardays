@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
-import eu.cleardays.app.core.Event
 import eu.cleardays.app.data.EventRepository
 import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
@@ -15,9 +14,9 @@ import eu.cleardays.app.reminders.Notifier
 import eu.cleardays.app.reminders.ReminderAlarm
 import eu.cleardays.app.reminders.Reminders
 import eu.cleardays.app.ui.Undo
-import eu.cleardays.app.widget.WidgetHost
+import eu.cleardays.app.widget.AndroidWidgetHost
+import eu.cleardays.app.widget.NextDayAlarm
 import eu.cleardays.app.widget.Widgets
-import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,12 +59,7 @@ class App : Application(), Services {
     }
 
     override val widgets: Widgets by lazy {
-        val none = object : WidgetHost {
-            override fun widgetIds() = emptySet<Int>()
-
-            override fun show(widgetId: Int, event: Event?, today: LocalDate) {}
-        }
-        Widgets(repository, settings, none, {}, ::now)
+        Widgets(repository, settings, AndroidWidgetHost(this), NextDayAlarm(this), ::now)
     }
 
     override val undo by lazy { Undo(repository) }

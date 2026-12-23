@@ -62,9 +62,10 @@ internal fun widgetView(
             paint.image(R.id.widget_strip, light, dark)
         }
     }
-    if (content != null && eventId != null) {
-        views.setOnClickPendingIntent(R.id.widget_root, openEventIntent(context, eventId))
-    }
+    val open =
+        if (content != null && eventId != null) openEventIntent(context, eventId)
+        else chooseEventIntent(context, widgetId)
+    views.setOnClickPendingIntent(R.id.widget_root, open)
     return views
 }
 

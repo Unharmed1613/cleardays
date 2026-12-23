@@ -38,9 +38,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
+import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.Section
 import eu.cleardays.app.core.sections
 import eu.cleardays.app.ui.MoreMenu
@@ -48,6 +50,7 @@ import eu.cleardays.app.ui.SectionHeading
 import eu.cleardays.app.ui.locale
 import eu.cleardays.app.ui.theme.clearColors
 import java.text.Collator
+import java.time.LocalDate
 
 @Composable
 fun ListScreen(
@@ -58,11 +61,7 @@ fun ListScreen(
     onSettings: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val locale = LocalResources.current.locale
-    val sections = remember(state, locale) {
-        val collator = Collator.getInstance(locale)
-        state?.run { sections(events, today) { a, b -> collator.compare(a, b) } }
-    }
+    val sections = state?.let { sectionsOf(it) }
     Scaffold(
         topBar = { Header(onArchive, onSettings) },
         floatingActionButton = {
@@ -81,32 +80,48 @@ fun ListScreen(
         val shown = state
         when {
             shown == null || sections == null -> {}
-            sections.isEmpty() -> Nothing(
-                text = if (shown.events.isEmpty()) R.string.no_events else R.string.nothing_ahead,
-                onAdd = onAdd,
-                modifier = Modifier.padding(padding),
-            )
-            else -> {
-                val direction = LocalLayoutDirection.current
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(
-                        start = padding.calculateStartPadding(direction),
-                        end = padding.calculateEndPadding(direction),
-                        top = padding.calculateTopPadding(),
-                        // So that the last row can be scrolled out from under the button.
-                        bottom = padding.calculateBottomPadding() + 96.dp,
-                    ),
-                ) {
-                    for ((section, events) in sections) {
-                        item(key = section.name) {
-                            SectionHeading(stringResource(section.title), Modifier.animateItem())
-                        }
-                        items(events, key = { it.id }) { event ->
-                            EventRow(event, shown.today, { onOpen(event.id) }, Modifier.animateItem())
-                        }
-                    }
-                }
+            sections.isEmpty() -> NoEvents(shown, onAdd, Modifier.padding(padding))
+            // So that the last row can be scrolled out from under the button.
+            else -> EventSections(sections, shown.today, padding, onOpen, spaceBelow = 96.dp)
+        }
+    }
+}
+
+/** What the list shows of [state], names ordered as the language does. */
+@Composable
+fun sectionsOf(state: ListState): List<Pair<Section, List<Event>>> {
+    val locale = LocalResources.current.locale
+    return remember(state, locale) {
+        val collator = Collator.getInstance(locale)
+        sections(state.events, state.today) { a, b -> collator.compare(a, b) }
+    }
+}
+
+/** The events below their headings. */
+@Composable
+fun EventSections(
+    sections: List<Pair<Section, List<Event>>>,
+    today: LocalDate,
+    padding: PaddingValues,
+    onOpen: (Long) -> Unit,
+    spaceBelow: Dp = 16.dp,
+) {
+    val direction = LocalLayoutDirection.current
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(
+            start = padding.calculateStartPadding(direction),
+            end = padding.calculateEndPadding(direction),
+            top = padding.calculateTopPadding(),
+            bottom = padding.calculateBottomPadding() + spaceBelow,
+        ),
+    ) {
+        for ((section, events) in sections) {
+            item(key = section.name) {
+                SectionHeading(stringResource(section.title), Modifier.animateItem())
+            }
+            items(events, key = { it.id }) { event ->
+                EventRow(event, today, { onOpen(event.id) }, Modifier.animateItem())
             }
         }
     }
@@ -150,15 +165,16 @@ private fun Header(onArchive: () -> Unit, onSettings: () -> Unit) {
     }
 }
 
+/** Instead of an empty list: none are stored, or all are in the archive. */
 @Composable
-private fun Nothing(@StringRes text: Int, onAdd: () -> Unit, modifier: Modifier) {
+fun NoEvents(state: ListState, onAdd: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = stringResource(text),
+            text = stringResource(if (state.events.isEmpty()) R.string.no_events else R.string.nothing_ahead),
             style = MaterialTheme.typography.bodyLarge,
             color = clearColors.body,
             textAlign = TextAlign.Center,

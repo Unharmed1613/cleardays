@@ -22,15 +22,17 @@ class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = refreshAll(context)
 }
 
-/** Keeps the process alive until reminders and widgets are up to date. */
-fun BroadcastReceiver.refreshAll(context: Context) {
+/** Keeps the process alive until reminders and widgets are up to date, after what comes [first]. */
+fun BroadcastReceiver.refreshAll(context: Context, first: suspend App.() -> Unit = {}) {
     val app = context.applicationContext as App
-    val pending = goAsync()
+    // Null the second time: a restored widget is reported as restored and as updated in one go.
+    val pending: BroadcastReceiver.PendingResult? = goAsync()
     app.scope.launch {
         try {
+            app.first()
             app.refreshAll()
         } finally {
-            pending.finish()
+            pending?.finish()
         }
     }
 }
