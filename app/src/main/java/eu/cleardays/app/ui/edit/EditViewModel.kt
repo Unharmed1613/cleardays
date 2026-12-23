@@ -117,6 +117,7 @@ private const val REMINDERS = "reminders"
 private const val COLOR = "color"
 private const val SYMBOL = "symbol"
 private const val NOTE = "note"
+private const val PINNED = "pinned"
 private const val EXPIRED_DATE = "expiredDate"
 private const val EVENT_ID = "eventId"
 
@@ -132,6 +133,7 @@ private fun SavedStateHandle.keep(draft: EditDraft) {
     this[COLOR] = draft.colorKey
     this[SYMBOL] = draft.symbolKey
     this[NOTE] = draft.note
+    this[PINNED] = draft.pinned
     this[EXPIRED_DATE] = draft.expiredDate?.toNumbers()
 }
 
@@ -151,6 +153,7 @@ private fun SavedStateHandle.draft(): EditDraft? {
         colorKey = get<String>(COLOR) ?: start.colorKey,
         symbolKey = get<String>(SYMBOL) ?: start.symbolKey,
         note = get<String>(NOTE) ?: start.note,
+        pinned = get<Boolean>(PINNED) ?: start.pinned,
         expiredDate = get<IntArray>(EXPIRED_DATE)?.toEventDate(),
     )
 }

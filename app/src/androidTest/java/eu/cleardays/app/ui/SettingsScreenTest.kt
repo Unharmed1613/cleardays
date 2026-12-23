@@ -98,7 +98,8 @@ class SettingsScreenTest {
     fun aboutNamesVersionLicenseAndBackup() {
         open()
         compose.onNodeWithText(fixture.text(R.string.about)).performScrollTo().performClick()
-        compose.waitFor(fixture.text(R.string.version, "1.0"))
+        val installed = fixture.context.run { packageManager.getPackageInfo(packageName, 0).versionName!! }
+        compose.waitFor(fixture.text(R.string.version, installed))
         compose.onNodeWithText(fixture.text(R.string.license_text)).assertExists()
         assertEquals(true, "Google" in fixture.text(R.string.privacy_text))
         compose.onNode(hasText(fixture.text(R.string.privacy_text))).assertExists()

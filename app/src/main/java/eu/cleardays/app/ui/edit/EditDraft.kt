@@ -26,6 +26,8 @@ data class EditDraft(
     val colorKey: String = defaultLook(type).first.key,
     val symbolKey: String = defaultLook(type).second.key,
     val note: String = "",
+    /** Not in the form; only kept. */
+    val pinned: Boolean = false,
     /** The date an archived countdown came with. It alone may lie in the past. */
     val expiredDate: EventDate? = null,
 ) {
@@ -67,6 +69,7 @@ data class EditDraft(
         colorKey = colorKey,
         symbolKey = symbolKey,
         note = note.trim(),
+        pinned = pinned,
     )
 
     private fun cleanedName(): String = shortened(name.replace(Regex("\\s+"), " ").trim()).trimEnd()
@@ -94,6 +97,7 @@ fun draftOf(event: Event, today: LocalDate): EditDraft = event.settledOn(today).
         colorKey = colorKey,
         symbolKey = symbolKey,
         note = note,
+        pinned = pinned,
         expiredDate = date.takeIf { isArchived(today) },
     )
 }

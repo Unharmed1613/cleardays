@@ -74,6 +74,24 @@ class ListScreenTest {
     }
 
     @Test
+    fun pinnedStandsAboveToday() {
+        fixture.addExamples()
+        runBlocking {
+            val mama = fixture.repository.events.first().single { it.name == "Mama" }
+            fixture.repository.setPinned(mama.id, true)
+        }
+        show()
+        compose.waitFor("Mama")
+
+        assertEquals(
+            listOf(R.string.app_name, R.string.pinned, R.string.today, R.string.this_week, R.string.days_since)
+                .map { fixture.text(it) },
+            headings(),
+        )
+        assertEquals(1, compose.onAllNodes(hasText("Mama")).fetchSemanticsNodes().size)
+    }
+
+    @Test
     fun aRowIsOneSentenceWithNameNumberAndDate() {
         fixture.addExamples()
         show()

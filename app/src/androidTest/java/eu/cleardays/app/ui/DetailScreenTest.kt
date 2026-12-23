@@ -1,5 +1,9 @@
 package eu.cleardays.app.ui
 
+import android.view.KeyEvent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -9,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.R
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
@@ -19,6 +24,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -105,6 +111,59 @@ class DetailScreenTest {
         compose.onNodeWithText(fixture.text(R.string.undo)).performClick()
         compose.waitFor(hasText("Mama") and hasClickAction())
         assertEquals(listOf(event), stored())
+    }
+
+    private fun openMenu() = compose.onNodeWithContentDescription(fixture.text(R.string.more_options)).performClick()
+
+    @Test
+    fun pinningFromTheMenu() {
+        val event = fixture.add(EventType.BIRTHDAY, "Mama", EventDate(13, 2, 1967))
+        open(event)
+
+        openMenu()
+        compose.onNodeWithText(fixture.text(R.string.pin)).performClick()
+        compose.waitUntil(5_000) { stored() == listOf(event.copy(pinned = true)) }
+
+        openMenu()
+        compose.waitFor(hasText(fixture.text(R.string.unpin)))
+        compose.onNodeWithText(fixture.text(R.string.pin)).assertDoesNotExist()
+        compose.onNodeWithText(fixture.text(R.string.unpin)).performClick()
+        compose.waitUntil(5_000) { stored() == listOf(event) }
+    }
+
+    @Test
+    fun theArchiveHasNothingToPin() {
+        for (pinned in listOf(false, true)) {
+            fixture.add(EventType.COUNTDOWN, "Messe $pinned", EventDate(20, 12, 2026)) { copy(pinned = pinned) }
+        }
+        var shown by mutableStateOf<Long?>(null)
+        compose.setContent { ClearDaysTheme { AppNavigation(shown, { shown = null }, fixture) } }
+        for (event in stored()) {
+            shown = event.id
+            compose.waitFor(event.name)
+            compose.waitForIdle()
+            openMenu()
+            compose.waitFor(hasText(fixture.text(R.string.delete)))
+            compose.onNodeWithText(fixture.text(R.string.pin)).assertDoesNotExist()
+            compose.onNodeWithText(fixture.text(R.string.unpin)).assertDoesNotExist()
+            InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+            compose.waitFor(hasText(fixture.text(R.string.delete)), there = false)
+        }
+    }
+
+    @Test
+    fun pinningTakesBackTheOfferToUndo() {
+        open(fixture.add(EventType.COUNTDOWN, "Messe", EventDate(20, 12, 2026)))
+        compose.onNodeWithText(fixture.text(R.string.carry_on)).performClick()
+        compose.waitUntil(5_000) { fixture.undo.offer.value != null }
+        compose.waitUntil(5_000) { stored().single().type == EventType.DAYS_SINCE }
+        compose.waitFor(hasText(fixture.text(R.string.carry_on)), there = false)
+
+        openMenu()
+        compose.onNodeWithText(fixture.text(R.string.pin)).performClick()
+
+        compose.waitUntil(5_000) { stored().single().pinned }
+        assertNull(fixture.undo.offer.value)
     }
 
     @Test

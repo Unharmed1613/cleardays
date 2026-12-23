@@ -57,7 +57,15 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
         actions = {
             if (shown != null) {
                 TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
-                MoreMenu(listOf(stringResource(R.string.delete) to viewModel::delete))
+                val pinned = shown.event.pinned
+                MoreMenu(
+                    listOfNotNull(
+                        // The archive has no sections to stand above.
+                        (stringResource(if (pinned) R.string.unpin else R.string.pin) to { viewModel.setPinned(!pinned) })
+                            .takeUnless { shown.event.isArchived(shown.today) },
+                        stringResource(R.string.delete) to viewModel::delete,
+                    ),
+                )
             }
         },
     ) { padding ->

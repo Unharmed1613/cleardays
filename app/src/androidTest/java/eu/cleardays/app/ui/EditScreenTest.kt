@@ -211,7 +211,7 @@ class EditScreenTest {
     @Test
     fun editingKeepsTheRest() {
         val event = fixture.add(EventType.COUNTDOWN, "Heiligabend", christmasEve) {
-            copy(unit = CountUnit.WEEKS, reminders = setOf(1), note = "Baum", colorKey = "gold")
+            copy(unit = CountUnit.WEEKS, reminders = setOf(1), note = "Baum", colorKey = "gold", pinned = true)
         }
         openStored(event)
         compose.onNodeWithText(reminderChoiceText(fixture.context.resources, 7)).performScrollTo().performClick()
@@ -244,10 +244,12 @@ class EditScreenTest {
         first.edit {
             withType(EventType.BIRTHDAY).copy(
                 name = "Mama", date = EventDate(13, 2, null), unit = CountUnit.YEARS, reminders = setOf(1, 7), note = "a\nb",
+                pinned = true,
             )
         }
         val second = EditViewModel(fixture.repository, fixture.today, saved, 0) { true }
         assertEquals(first.draft, second.draft)
+        assertTrue(second.draft.pinned)
     }
 
     @Test

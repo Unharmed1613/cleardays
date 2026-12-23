@@ -110,6 +110,14 @@ class EditDraftTest {
     }
 
     @Test
+    fun pinnedSurvivesTheForm() {
+        val draft = draftOf(countdown.copy(date = christmasEve, pinned = true), today)
+        assertTrue(draft.toEvent().pinned)
+        assertTrue(draft.withType(ANNIVERSARY).toEvent().pinned)
+        assertFalse(draftOf(countdown, today).toEvent().pinned)
+    }
+
+    @Test
     fun anExpiredCountdownKeepsItsOldDate() {
         val draft = draftOf(countdown, today)
 

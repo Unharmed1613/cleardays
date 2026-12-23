@@ -42,6 +42,12 @@ class DetailViewModel(
         repository.save(event.copy(carryOn = true).settledOn(today.day.value))
     }
 
+    fun setPinned(pinned: Boolean) {
+        // Undo would write the event back as it was, and with it the old value.
+        if (undo.offer.value?.before?.id == id) undo.dismiss()
+        viewModelScope.launch { repository.setPinned(id, pinned) }
+    }
+
     /** Offers to undo with the event exactly as it was stored. */
     private fun change(kind: UndoKind, change: suspend (Event) -> Unit) {
         viewModelScope.launch {

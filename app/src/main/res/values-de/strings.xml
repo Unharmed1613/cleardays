@@ -114,6 +114,8 @@
     <string name="carried_on">„%1$s“ zählt jetzt als Tage seit</string>
 
     <!-- Event and archive -->
+    <string name="pin">Oben anpinnen</string>
+    <string name="unpin">Nicht mehr anpinnen</string>
     <string name="edit">Bearbeiten</string>
     <string name="delete">Löschen</string>
     <string name="note">Notiz</string>
