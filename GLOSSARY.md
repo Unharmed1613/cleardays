@@ -52,7 +52,7 @@ _Avoid_: goal, achievement
 ## Showing
 
 **Section**:
-A heading in the list that groups **Events** by how near they are: today, this week, later.
+A heading in the list that groups **Events** by how near they are: today, this week (the next seven days), later. **Days since** have a section of their own below these.
 _Avoid_: category
 
 **Category**:

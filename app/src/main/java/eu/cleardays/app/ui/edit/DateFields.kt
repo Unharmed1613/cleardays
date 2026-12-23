@@ -3,6 +3,7 @@ package eu.cleardays.app.ui.edit
 import android.text.format.DateFormat
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -34,6 +35,7 @@ import eu.cleardays.app.R
 import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.toEventDate
 import eu.cleardays.app.ui.dateText
+import eu.cleardays.app.ui.hasLargeText
 import eu.cleardays.app.ui.locale
 import eu.cleardays.app.ui.needsTypedInput
 import eu.cleardays.app.ui.theme.clearColors
@@ -56,16 +58,23 @@ fun BirthdayFields(date: EventDate?, isError: Boolean, onChange: (EventDate?) ->
         )
     }
     val order = DateFormat.getBestDateTimePattern(LocalResources.current.locale, "dMy").replace('L', 'M')
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        for (part in listOf('d', 'M', 'y').sortedBy { order.indexOf(it) }) {
-            when (part) {
-                'd' -> NumberField(R.string.day, day, 2, isError, Modifier.weight(2f)) { day = it; changed() }
-                'M' -> NumberField(R.string.month, month, 2, isError, Modifier.weight(2f)) { month = it; changed() }
-                else -> NumberField(R.string.year_optional, year, 4, isError, Modifier.weight(3f)) { year = it; changed() }
-            }
+    val parts = listOf('d', 'M', 'y').sortedBy { order.indexOf(it) }
+
+    @Composable
+    fun Field(part: Char, modifier: Modifier) = when (part) {
+        'd' -> NumberField(R.string.day, day, 2, isError, modifier) { day = it; changed() }
+        'M' -> NumberField(R.string.month, month, 2, isError, modifier) { month = it; changed() }
+        else -> NumberField(R.string.year_optional, year, 4, isError, modifier) { year = it; changed() }
+    }
+
+    val room = Modifier.fillMaxWidth().padding(horizontal = 20.dp)
+    if (hasLargeText()) {
+        Column(room, Arrangement.spacedBy(8.dp)) {
+            for (part in parts) Field(part, Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(room, Arrangement.spacedBy(8.dp)) {
+            for (part in parts) Field(part, Modifier.weight(if (part == 'y') 3f else 2f))
         }
     }
 }

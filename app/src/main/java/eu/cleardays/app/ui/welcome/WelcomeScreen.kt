@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import eu.cleardays.app.R
+import eu.cleardays.app.ui.hasLargeText
 import eu.cleardays.app.ui.openNotificationSettings
 import eu.cleardays.app.ui.theme.clearColors
 
@@ -89,6 +90,22 @@ fun WelcomeScreen(notificationsAllowed: () -> Boolean, onDone: () -> Unit) {
 
 @Composable
 private fun PermissionRow(title: Int, purpose: Int, allowed: Boolean, onAllow: () -> Unit) {
+    val large = hasLargeText()
+
+    @Composable
+    fun Answer() {
+        if (allowed) {
+            Icon(
+                painter = painterResource(R.drawable.ic_granted),
+                contentDescription = stringResource(R.string.allowed),
+                modifier = Modifier.padding(horizontal = if (large) 0.dp else 12.dp).size(28.dp),
+                tint = clearColors.mark,
+            )
+        } else {
+            FilledTonalButton(onClick = onAllow) { Text(stringResource(R.string.allow)) }
+        }
+    }
+
     Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = clearColors.raised) {
         Row(
             modifier = Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 16.dp),
@@ -98,21 +115,13 @@ private fun PermissionRow(title: Int, purpose: Int, allowed: Boolean, onAllow: (
                 Text(stringResource(title), style = MaterialTheme.typography.titleMedium, color = clearColors.heading)
                 Text(
                     text = stringResource(purpose),
-                    modifier = Modifier.padding(top = 4.dp),
+                    modifier = Modifier.padding(top = 4.dp, bottom = if (large) 12.dp else 0.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = clearColors.body,
                 )
+                if (large) Answer()
             }
-            if (allowed) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_granted),
-                    contentDescription = stringResource(R.string.allowed),
-                    modifier = Modifier.padding(horizontal = 12.dp).size(28.dp),
-                    tint = clearColors.mark,
-                )
-            } else {
-                FilledTonalButton(onClick = onAllow) { Text(stringResource(R.string.allow)) }
-            }
+            if (!large) Answer()
         }
     }
 }

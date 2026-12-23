@@ -40,7 +40,7 @@ fun timeText(context: Context, time: LocalTime): String {
 fun needsTypedInput(): Boolean {
     val density = LocalDensity.current
     val height = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    return height < 560.dp || density.fontScale > 1.3f
+    return height < 560.dp || hasLargeText()
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -91,3 +91,7 @@ fun Question(
         dismissButton = { TextButton(onClick = onCancel) { Text(cancel) } },
     )
 }
+
+/** With text this large, things that usually stand side by side go below each other. */
+@Composable
+fun hasLargeText(): Boolean = LocalDensity.current.fontScale > 1.3f

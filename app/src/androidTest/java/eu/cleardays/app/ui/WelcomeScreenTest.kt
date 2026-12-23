@@ -1,6 +1,9 @@
 package eu.cleardays.app.ui
 
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,5 +65,19 @@ class WelcomeScreenTest {
         show()
         compose.waitFor(fixture.text(R.string.no_events))
         compose.onNode(hasText(fixture.text(R.string.welcome_title))).assertDoesNotExist()
+    }
+
+    @Test
+    fun largeTextHasTheButtonBelow() {
+        fixture.notificationsAllowed = false
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(2f)) {
+                ClearDaysTheme { AppNavigation(null, {}, fixture) }
+            }
+        }
+        compose.waitFor(fixture.text(R.string.welcome_title))
+        val purpose = compose.onNodeWithText(fixture.text(R.string.notifications_why)).getUnclippedBoundsInRoot()
+        val button = compose.onNodeWithText(fixture.text(R.string.allow)).getUnclippedBoundsInRoot()
+        assertTrue("$purpose $button", button.top >= purpose.bottom)
     }
 }

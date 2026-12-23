@@ -55,6 +55,8 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             // Own package id, so the debug build installs next to a store version.
             applicationIdSuffix = ".debug"
+            // en-XA and ar-XB, to check longer texts and right to left.
+            isPseudoLocalesEnabled = true
         }
         release {
             signingConfig = signingConfigs.findByName("release")

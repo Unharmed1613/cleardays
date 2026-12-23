@@ -1,8 +1,11 @@
 package eu.cleardays.app.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -30,6 +33,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -241,5 +245,21 @@ class EditScreenTest {
             .performScrollTo().performClick().assertIsSelected()
         compose.onNode(hasContentDescription(text(R.string.symbol_flight)) and isSelectable())
             .performScrollTo().performClick().assertIsSelected()
+    }
+
+    @Test
+    fun largeTextHasTheBirthdayFieldsBelowEachOther() {
+        compose.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.FontScale(2f)) {
+                ClearDaysTheme { AppNavigation(null, {}, fixture) }
+            }
+        }
+        compose.waitFor(text(R.string.add_event))
+        compose.onNodeWithText(text(R.string.add_event)).performClick()
+        compose.waitFor(text(R.string.new_event))
+        choose(R.string.birthday)
+        val fields = listOf(R.string.day, R.string.month, R.string.year_optional)
+            .map { field(it).getUnclippedBoundsInRoot() }.sortedBy { it.top }
+        assertTrue("$fields", fields[1].top >= fields[0].bottom && fields[2].top >= fields[1].bottom)
     }
 }
