@@ -72,6 +72,30 @@ class SettingsTest {
     }
 
     @Test
+    fun eachWidgetHasItsEvent() = runBlocking {
+        assertEquals(emptyMap<Int, Long>(), settings.widgetEvents.first())
+
+        settings.setWidgetEvent(1, 10)
+        settings.setWidgetEvent(2, 20)
+        settings.setWidgetEvent(1, 11)
+        assertEquals(mapOf(1 to 11L, 2 to 20L), settings.widgetEvents.first())
+
+        settings.removeWidgets(setOf(1, 5))
+        assertEquals(mapOf(2 to 20L), settings.widgetEvents.first())
+    }
+
+    @Test
+    fun renumberingWithOverlap() = runBlocking {
+        settings.setWidgetEvent(1, 10)
+        settings.setWidgetEvent(2, 20)
+        settings.setWidgetEvent(7, 70)
+
+        settings.renumberWidgets(from = intArrayOf(1, 2), to = intArrayOf(2, 3))
+
+        assertEquals(mapOf(2 to 10L, 3 to 20L, 7 to 70L), settings.widgetEvents.first())
+    }
+
+    @Test
     fun aDamagedFileGivesTheDefaultsAndTakesNewValues() = runBlocking {
         file.writeText("not a settings file")
 

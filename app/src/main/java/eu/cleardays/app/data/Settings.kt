@@ -52,6 +52,29 @@ class Settings(private val store: DataStore<Preferences>, private val installedA
         it[SHOWN_IDS] = state.shownIds.toTexts()
     }
 
+    /** Which event each widget shows, by Android's widget id. */
+    val widgetEvents: Flow<Map<Int, Long>> = read { it.widgetEvents() }
+
+    suspend fun setWidgetEvent(widgetId: Int, eventId: Long) = changeWidgets { it + (widgetId to eventId) }
+
+    suspend fun removeWidgets(widgetIds: Set<Int>) = changeWidgets { it - widgetIds }
+
+    /** After a restore: the widget [from]`[i]` is now [to]`[i]`. */
+    suspend fun renumberWidgets(from: IntArray, to: IntArray) = changeWidgets { old ->
+        // Old and new ids may overlap, so all are taken away before any is put back.
+        val moved = from.zip(to).mapNotNull { (before, after) -> old[before]?.let { after to it } }
+        old - from.toSet() + moved
+    }
+
+    private suspend fun changeWidgets(change: (Map<Int, Long>) -> Map<Int, Long>) = write {
+        it[WIDGET_EVENTS] = change(it.widgetEvents()).map { (widget, event) -> "$widget:$event" }.toSet()
+    }
+
+    private fun Preferences.widgetEvents(): Map<Int, Long> = this[WIDGET_EVENTS].orEmpty().associate {
+        val (widget, event) = it.split(":")
+        widget.toInt() to event.toLong()
+    }
+
     private fun <T> read(value: (Preferences) -> T): Flow<T> = store.data.map(value).distinctUntilChanged()
 
     private suspend fun write(change: (MutablePreferences) -> Unit) {
@@ -74,5 +97,6 @@ class Settings(private val store: DataStore<Preferences>, private val installedA
         val PLANNED_IDS = stringSetPreferencesKey("planned_ids")
         val SHOWN_ON = stringPreferencesKey("shown_on")
         val SHOWN_IDS = stringSetPreferencesKey("shown_ids")
+        val WIDGET_EVENTS = stringSetPreferencesKey("widget_events")
     }
 }
