@@ -31,7 +31,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 
 /** Storage of its own for one test, with a clock that stands still at noon on 22 December 2026. */
-class Fixture : Services, AutoCloseable {
+class Fixture(welcomeDone: Boolean = true) : Services, AutoCloseable {
     val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     var now: ZonedDateTime = at("2026-12-22T12:00")
 
@@ -52,6 +52,13 @@ class Fixture : Services, AutoCloseable {
     }
     override val reminders = Reminders(repository, settings, silent, { alarm = it }, { now })
     override val undo = Undo(repository)
+
+    @Volatile
+    override var notificationsAllowed = true
+
+    init {
+        if (welcomeDone) runBlocking { settings.setWelcomeDone() }
+    }
 
     override fun close() {
         db.close()

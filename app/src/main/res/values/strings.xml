@@ -126,4 +126,66 @@
     <string name="expired_on">Expired on %1$s</string>
     <string name="carry_on">Carry on as days since</string>
     <string name="archive_empty">Countdowns move here the day after their date.</string>
+
+    <!-- Add and edit -->
+    <string name="new_event">New event</string>
+    <string name="edit_event">Edit event</string>
+    <string name="save">Save</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="countdown">Countdown</string>
+    <string name="birthday">Birthday</string>
+    <string name="anniversary">Anniversary</string>
+    <string name="name">Name</string>
+    <string name="date">Date</string>
+    <string name="choose_date">Choose a date</string>
+    <string name="day">Day</string>
+    <string name="month">Month</string>
+    <string name="year_optional">Year (optional)</string>
+    <string name="unit">Count in</string>
+    <string name="unit_days">Days</string>
+    <string name="unit_weeks">Weeks</string>
+    <string name="unit_months">Months</string>
+    <string name="unit_years">Years</string>
+    <string name="count_first_day">Count the first day</string>
+    <string name="count_first_day_hint">The first day is day 1.</string>
+    <string name="carry_on_later">Then carry on as days since</string>
+    <string name="carry_on_later_hint">Otherwise it moves to the archive the day after.</string>
+    <string name="color">Color</string>
+    <string name="symbol">Symbol</string>
+    <string name="name_missing">Enter a name.</string>
+    <string name="date_missing">Choose a date.</string>
+    <string name="day_and_month_missing">Enter day and month.</string>
+    <string name="date_impossible">This date does not exist.</string>
+    <string name="date_is_past">This day is already over. Add it as days since?</string>
+    <string name="as_days_since">As days since</string>
+    <string name="date_is_future">This day is still to come. Add it as a countdown?</string>
+    <string name="as_countdown">As a countdown</string>
+    <string name="discard_question">Discard changes?</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="notifications_off">Notifications are turned off. Reminders will not reach you.</string>
+    <string name="turn_on">Turn on</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to cleardays</string>
+    <string name="welcome_text">Countdowns, days since, birthdays and anniversaries, all in one list. No ads, no account, no internet access.</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_why">So that cleardays can remind you of your days.</string>
+    <string name="allow">Allow</string>
+    <string name="allowed">Allowed</string>
+    <string name="done">Done</string>
+    <string name="skip">Skip</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Time of the reminders</string>
+    <string name="birthday_reminders">Remind me of birthdays</string>
+    <string name="birthday_reminders_hint">Off means no birthday reminds you. What you chose for each one is kept.</string>
+    <string name="about">About cleardays</string>
+    <string name="version">Version %1$s</string>
+    <string name="license">License</string>
+    <string name="license_text">The source code is public so that anyone can read and review it. It is not open source: any other use requires written permission. © 2026 Timo Genzen</string>
+    <string name="symbols_license">Symbols: Material Symbols by Google, Apache License 2.0</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">cleardays has no internet access, no ads and no account. Your events stay on this device. One exception: if Google backup is turned on in Android, Android saves them in your Google account. You can turn this off in Android\'s settings.</string>
 </resources>

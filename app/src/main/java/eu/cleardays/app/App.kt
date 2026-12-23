@@ -9,6 +9,7 @@ import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
 import eu.cleardays.app.data.Today
 import eu.cleardays.app.data.replaceDamagedSettings
+import eu.cleardays.app.reminders.NotificationAccess
 import eu.cleardays.app.reminders.Notifier
 import eu.cleardays.app.reminders.ReminderAlarm
 import eu.cleardays.app.reminders.Reminders
@@ -28,6 +29,9 @@ interface Services {
     val today: Today
     val reminders: Reminders
     val undo: Undo
+
+    /** Read anew each time, as Android's settings can change it at any moment. */
+    val notificationsAllowed: Boolean
 }
 
 class App : Application(), Services {
@@ -48,6 +52,8 @@ class App : Application(), Services {
     }
 
     override val undo by lazy { Undo(repository) }
+
+    override val notificationsAllowed: Boolean get() = NotificationAccess.allowed(this)
 
     override fun onCreate() {
         super.onCreate()

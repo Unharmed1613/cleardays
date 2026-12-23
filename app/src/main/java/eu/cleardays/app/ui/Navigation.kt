@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -22,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
@@ -39,13 +42,23 @@ import eu.cleardays.app.ui.archive.ArchiveScreen
 import eu.cleardays.app.ui.archive.ArchiveViewModel
 import eu.cleardays.app.ui.detail.DetailScreen
 import eu.cleardays.app.ui.detail.DetailViewModel
+import eu.cleardays.app.ui.edit.EditScreen
+import eu.cleardays.app.ui.edit.EditViewModel
 import eu.cleardays.app.ui.list.ListScreen
 import eu.cleardays.app.ui.list.ListViewModel
+import eu.cleardays.app.ui.settings.AboutScreen
+import eu.cleardays.app.ui.settings.SettingsScreen
+import eu.cleardays.app.ui.settings.SettingsViewModel
+import eu.cleardays.app.ui.welcome.WelcomeScreen
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 private const val LIST = "list"
 private const val DETAIL = "detail"
 private const val ARCHIVE = "archive"
+private const val SETTINGS = "settings"
+private const val ABOUT = "about"
+private const val WELCOME = "welcome"
 private const val EDIT = "edit"
 private const val ID = "id"
 
@@ -56,6 +69,12 @@ fun AppNavigation(
     onEventOpened: () -> Unit,
     services: Services = LocalContext.current.applicationContext as Services,
 ) {
+    // Nothing until it is known where to begin; only the page's color shows for that moment.
+    val welcomeDone by services.settings.welcomeDone.collectAsStateWithLifecycle(null)
+    val start = rememberSaveable(welcomeDone != null) { if (welcomeDone == false) WELCOME else LIST }
+    if (welcomeDone == null) return
+
+    val scope = rememberCoroutineScope()
     val nav = rememberNavController()
     val current by nav.currentBackStackEntryAsState()
     KeepCurrent(services.today)
@@ -69,26 +88,61 @@ fun AppNavigation(
         }
     }
     Box(Modifier.fillMaxSize()) {
-        NavHost(nav, startDestination = LIST) {
+        NavHost(nav, startDestination = start) {
             composable(LIST) { entry ->
                 val model = viewModel { ListViewModel(services.repository, services.today) }
                 ListScreen(
                     model,
-                    onAdd = {},
+                    onAdd = { nav.open(entry, EDIT) },
                     onOpen = { nav.open(entry, "$DETAIL/$it") },
                     onArchive = { nav.open(entry, ARCHIVE) },
-                    onSettings = {},
+                    onSettings = { nav.open(entry, SETTINGS) },
                 )
             }
             composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
                 val model = viewModel {
                     DetailViewModel(services.repository, services.today, services.undo, entry.eventId)
                 }
-                DetailScreen(model, onBack = { nav.close(entry) }, onEdit = {})
+                DetailScreen(model, onBack = { nav.close(entry) }, onEdit = { nav.open(entry, "$EDIT?$ID=${entry.eventId}") })
+            }
+            composable(
+                "$EDIT?$ID={$ID}",
+                listOf(navArgument(ID) { type = NavType.LongType; defaultValue = 0L }),
+            ) { entry ->
+                val model = viewModel {
+                    EditViewModel(services.repository, services.today, createSavedStateHandle(), entry.eventId) {
+                        services.notificationsAllowed
+                    }
+                }
+                EditScreen(model, onClose = { nav.close(entry) })
             }
             composable(ARCHIVE) { entry ->
                 val model = viewModel { ArchiveViewModel(services.repository, services.today) }
                 ArchiveScreen(model, onBack = { nav.close(entry) }, onOpen = { nav.open(entry, "$DETAIL/$it") })
+            }
+            composable(SETTINGS) { entry ->
+                val model = viewModel { SettingsViewModel(services.settings, services.reminders) }
+                SettingsScreen(
+                    model,
+                    notificationsAllowed = { services.notificationsAllowed },
+                    onBack = { nav.close(entry) },
+                    onAbout = { nav.open(entry, ABOUT) },
+                )
+            }
+            composable(ABOUT) { entry -> AboutScreen(onBack = { nav.close(entry) }) }
+            composable(WELCOME) {
+                WelcomeScreen(
+                    notificationsAllowed = { services.notificationsAllowed },
+                    onDone = {
+                        scope.launch {
+                            services.settings.setWelcomeDone()
+                            nav.navigate(LIST) {
+                                popUpTo(WELCOME) { inclusive = true }
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                )
             }
         }
         UndoBar(

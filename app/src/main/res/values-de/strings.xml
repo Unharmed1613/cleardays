@@ -124,4 +124,66 @@
     <string name="expired_on">Abgelaufen am %1$s</string>
     <string name="carry_on">Als Tage seit weiterzählen</string>
     <string name="archive_empty">Countdowns kommen am Tag nach ihrem Datum hierher.</string>
+
+    <!-- Add and edit -->
+    <string name="new_event">Neues Ereignis</string>
+    <string name="edit_event">Ereignis bearbeiten</string>
+    <string name="save">Speichern</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="countdown">Countdown</string>
+    <string name="birthday">Geburtstag</string>
+    <string name="anniversary">Jahrestag</string>
+    <string name="name">Name</string>
+    <string name="date">Datum</string>
+    <string name="choose_date">Datum wählen</string>
+    <string name="day">Tag</string>
+    <string name="month">Monat</string>
+    <string name="year_optional">Jahr (optional)</string>
+    <string name="unit">Zählen in</string>
+    <string name="unit_days">Tagen</string>
+    <string name="unit_weeks">Wochen</string>
+    <string name="unit_months">Monaten</string>
+    <string name="unit_years">Jahren</string>
+    <string name="count_first_day">Starttag mitzählen</string>
+    <string name="count_first_day_hint">Der Starttag ist Tag 1.</string>
+    <string name="carry_on_later">Danach als Tage seit weiterzählen</string>
+    <string name="carry_on_later_hint">Sonst kommt es am Tag danach ins Archiv.</string>
+    <string name="color">Farbe</string>
+    <string name="symbol">Symbol</string>
+    <string name="name_missing">Gib einen Namen ein.</string>
+    <string name="date_missing">Wähle ein Datum.</string>
+    <string name="day_and_month_missing">Gib Tag und Monat ein.</string>
+    <string name="date_impossible">Dieses Datum gibt es nicht.</string>
+    <string name="date_is_past">Dieser Tag ist schon vorbei. Als Tage seit anlegen?</string>
+    <string name="as_days_since">Als Tage seit</string>
+    <string name="date_is_future">Dieser Tag kommt erst noch. Als Countdown anlegen?</string>
+    <string name="as_countdown">Als Countdown</string>
+    <string name="discard_question">Änderungen verwerfen?</string>
+    <string name="discard">Verwerfen</string>
+    <string name="keep_editing">Weiter bearbeiten</string>
+    <string name="notifications_off">Benachrichtigungen sind ausgeschaltet. Erinnerungen kommen nicht an.</string>
+    <string name="turn_on">Einschalten</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Willkommen bei cleardays</string>
+    <string name="welcome_text">Countdowns, Tage seit, Geburtstage und Jahrestage in einer Liste. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
+    <string name="notifications">Benachrichtigungen</string>
+    <string name="notifications_why">Damit cleardays dich an deine Tage erinnern kann.</string>
+    <string name="allow">Erlauben</string>
+    <string name="allowed">Erlaubt</string>
+    <string name="done">Fertig</string>
+    <string name="skip">Überspringen</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Uhrzeit der Erinnerungen</string>
+    <string name="birthday_reminders">An Geburtstage erinnern</string>
+    <string name="birthday_reminders_hint">Aus heißt: Kein Geburtstag meldet sich. Deine Auswahl je Ereignis bleibt gespeichert.</string>
+    <string name="about">Über cleardays</string>
+    <string name="version">Version %1$s</string>
+    <string name="license">Lizenz</string>
+    <string name="license_text">Der Quellcode ist öffentlich, damit ihn alle ansehen und prüfen können. Er ist nicht Open Source: Jede andere Nutzung braucht eine schriftliche Erlaubnis. © 2026 Timo Genzen</string>
+    <string name="symbols_license">Symbole: Material Symbols von Google, Apache-Lizenz 2.0</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="privacy_text">cleardays hat keinen Internetzugriff, keine Werbung und kein Konto. Deine Ereignisse bleiben auf diesem Gerät. Ausnahme: Ist in Android die Sicherung bei Google eingeschaltet, sichert Android sie in deinem Google-Konto. Das lässt sich in den Android-Einstellungen ausschalten.</string>
 </resources>
