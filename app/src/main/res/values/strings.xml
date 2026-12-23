@@ -136,7 +136,7 @@
     <!-- An example in the list of widgets: 53 days until a vacation -->
     <string name="widget_example_name">Vacation</string>
     <string name="widget_example_unit">days</string>
-    <string name="widget_example_date">Sat, Feb 13</string>
+    <string name="widget_example_date">Sat, 2/13/2027</string>
     <string name="choose_event">Choose an event</string>
 
     <!-- Add and edit -->

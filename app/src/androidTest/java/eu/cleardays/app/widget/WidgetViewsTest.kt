@@ -62,6 +62,8 @@ class WidgetViewsTest {
         instrumentation.runOnMainSync {
             val content = widgetContent(context.resources, event, today)
             view = widgetView(context, 1, content, event?.id, large).apply(context, FrameLayout(context))
+            // On the home screen it comes from the window, which is missing here.
+            view.layoutDirection = context.resources.configuration.layoutDirection
             val density = context.resources.displayMetrics.density
             val (w, h) = listOf(width, height).map { (it * density).roundToInt() }
             view.measure(
@@ -192,6 +194,17 @@ class WidgetViewsTest {
         val gone = mama.copy(type = EventType.COUNTDOWN, date = EventDate(21, 12, 2026))
         val places = listOf(mama, gone).map { draw(it, large = true, 180, 180).findViewById<View>(R.id.widget_symbol).right }
         assertEquals(places[0], places[1])
+    }
+
+    @Test
+    fun isMirroredFromRightToLeft() {
+        val config = Configuration(context().resources.configuration).apply { setLocales(LocaleList(Locale.forLanguageTag("ar"))) }
+        val arabic = instrumentation.targetContext.createConfigurationContext(config)
+
+        val large = draw(mama, large = true, 180, 180, arabic)
+        assertTrue(large.findViewById<View>(R.id.widget_symbol).right <= large.text(R.id.widget_number).left)
+        val small = draw(mama, large = false, 110, 48, arabic)
+        assertTrue(small.findViewById<View>(R.id.widget_strip).left > small.width / 2)
     }
 
     /** Before Android 12, where the launcher cannot choose. */

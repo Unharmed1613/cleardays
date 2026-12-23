@@ -2,22 +2,23 @@
 
 A plain Android app that counts the days: until the events you look forward to, since the ones that matter, and to birthdays and anniversaries. No ads, no account, no tracking.
 
-Version 1.0 has:
+Version 1.1 has:
 
 - Countdowns, days since, birthdays with age, anniversaries
 - Days, weeks, months or years, always with the remainder
 - Reminders on the day and up to 14 days before
 - A color, a symbol and a note for each event
+- A widget for a single event
+- Pinning events to the top of the list
 - An archive for countdowns that are over
 - English and German, light and dark
 
 Planned:
 
-- A widget and pinning
 - Birthdays from your contacts, events from your calendar, export and import
 - More languages, your own photo, categories
 
-Status: version 1.0 is built, not published yet.
+Status: version 1.1 is built, not published yet.
 
 ## License
 

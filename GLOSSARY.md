@@ -52,8 +52,16 @@ _Avoid_: goal, achievement
 ## Showing
 
 **Section**:
-A heading in the list that groups **Events** by how near they are: today, this week (the next seven days), later. **Days since** have a section of their own below these.
+A heading in the list that groups **Events**. From top to bottom: **Pinned**, then by how near they are today, this week (the next seven days) and later, then **Days since**.
 _Avoid_: category
+
+**Pinned**:
+What an **Event** is that the user wants to see first. It stands in a **Section** of its own above today, and only there.
+_Avoid_: favorite, starred
+
+**Widget**:
+Shows one **Event** on the home screen.
+_Avoid_: tile, gadget
 
 **Category**:
 A label the user gives an **Event**, such as family, travel or work.
