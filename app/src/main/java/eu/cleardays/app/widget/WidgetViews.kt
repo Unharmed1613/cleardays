@@ -48,6 +48,8 @@ internal fun widgetView(
         val ask = context.getString(R.string.choose_event)
         views.setContentDescription(R.id.widget_root, ask)
         if (large) views.showLarge(paint, name = ask) else views.showSmall(paint, name = "", count = ask)
+        // The launcher may still have the views of an event that was deleted.
+        views.setViewVisibility(if (large) R.id.widget_symbol else R.id.widget_strip, View.GONE)
     } else {
         views.setContentDescription(R.id.widget_root, content.description)
         val (light, dark) = content.color.light to content.color.dark

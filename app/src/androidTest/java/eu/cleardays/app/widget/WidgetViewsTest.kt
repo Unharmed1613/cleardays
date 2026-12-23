@@ -176,6 +176,24 @@ class WidgetViewsTest {
         }
     }
 
+    /** The launcher keeps the views and only applies what is new. */
+    @Test
+    fun nothingStaysOfADeletedEvent() {
+        for ((large, mark) in listOf(true to R.id.widget_symbol, false to R.id.widget_strip)) {
+            val view = draw(mama, large, 110, 110)
+            assertEquals(View.VISIBLE, view.findViewById<View>(mark).visibility)
+            instrumentation.runOnMainSync { widgetView(context(), 1, null, null, large).reapply(context(), view) }
+            assertEquals(View.GONE, view.findViewById<View>(mark).visibility)
+        }
+    }
+
+    @Test
+    fun theSymbolStaysAtTheEndWithoutANumber() {
+        val gone = mama.copy(type = EventType.COUNTDOWN, date = EventDate(21, 12, 2026))
+        val places = listOf(mama, gone).map { draw(it, large = true, 180, 180).findViewById<View>(R.id.widget_symbol).right }
+        assertEquals(places[0], places[1])
+    }
+
     /** Before Android 12, where the launcher cannot choose. */
     @Test
     fun theHeightDecides() {
