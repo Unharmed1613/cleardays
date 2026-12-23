@@ -130,6 +130,9 @@
     <string name="carry_on">Carry on as days since</string>
     <string name="archive_empty">Countdowns move here the day after their date.</string>
 
+    <!-- Widget -->
+    <string name="choose_event">Choose an event</string>
+
     <!-- Add and edit -->
     <string name="new_event">New event</string>
     <string name="edit_event">Edit event</string>

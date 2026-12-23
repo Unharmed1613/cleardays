@@ -4,19 +4,13 @@ import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
-import eu.cleardays.app.MainActivity
 import eu.cleardays.app.R
 import eu.cleardays.app.core.DueReminder
+import eu.cleardays.app.openEventIntent
 import eu.cleardays.app.ui.reminderText
 import java.time.Duration
 import java.time.ZonedDateTime
-
-/** The action of the intent that opens [MainActivity] on the event in [EXTRA_EVENT_ID]. */
-const val ACTION_OPEN_EVENT = "eu.cleardays.app.OPEN_EVENT"
-const val EXTRA_EVENT_ID = "eu.cleardays.app.EVENT_ID"
 
 const val CHANNEL = "reminders"
 private const val TAG = "event"
@@ -53,7 +47,7 @@ open class Notifier(private val context: Context) {
         val midnight = now.toLocalDate().plusDays(1).atStartOfDay(now.zone)
         val hidden = builder(context.getString(R.string.reminder_hidden)).build()
         val notification = builder(title(due, now))
-            .setContentIntent(openEvent(due.event.id))
+            .setContentIntent(openEventIntent(context, due.event.id))
             .setAutoCancel(true)
             .setOnlyAlertOnce(silently)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
@@ -68,15 +62,4 @@ open class Notifier(private val context: Context) {
         .setSmallIcon(R.drawable.ic_notification)
         .setCategory(Notification.CATEGORY_REMINDER)
         .setContentTitle(title)
-
-    /** The id also tells the intents of two events apart, which extras alone do not. */
-    private fun openEvent(id: Long): PendingIntent = PendingIntent.getActivity(
-        context,
-        id.toInt(),
-        Intent(context, MainActivity::class.java)
-            .setAction(ACTION_OPEN_EVENT)
-            .putExtra(EXTRA_EVENT_ID, id)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
 }

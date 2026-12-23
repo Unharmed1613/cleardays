@@ -128,6 +128,9 @@
     <string name="carry_on">Als Tage seit weiterzählen</string>
     <string name="archive_empty">Countdowns kommen am Tag nach ihrem Datum hierher.</string>
 
+    <!-- Widget -->
+    <string name="choose_event">Ereignis auswählen</string>
+
     <!-- Add and edit -->
     <string name="new_event">Neues Ereignis</string>
     <string name="edit_event">Ereignis bearbeiten</string>

@@ -8,8 +8,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import eu.cleardays.app.reminders.ACTION_OPEN_EVENT
-import eu.cleardays.app.reminders.EXTRA_EVENT_ID
 import eu.cleardays.app.ui.AppNavigation
 import eu.cleardays.app.ui.theme.ClearDaysTheme
 import kotlinx.coroutines.launch
