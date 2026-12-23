@@ -26,6 +26,8 @@ data class Event(
     val colorKey: String,
     val symbolKey: String,
     val note: String = "",
+    /** Stands in a section of its own above all others. */
+    val pinned: Boolean = false,
 )
 
 val REMINDER_CHOICES = listOf(0, 1, 3, 7, 14)

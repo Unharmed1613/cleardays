@@ -13,11 +13,12 @@ fun event(
     unit: CountUnit = CountUnit.DAYS,
     carryOn: Boolean = false,
     reminders: Set<Int> = setOf(0),
+    pinned: Boolean = false,
 ): Event {
     val (day, month) = date.split("-").takeLast(2).map { it.toInt() }.reversed()
     val year = if (date.startsWith("--")) null else date.take(4).toInt()
     return Event(
         id = id, type = type, name = name, date = EventDate(day, month, year), unit = unit, carryOn = carryOn,
-        reminders = reminders, colorKey = "blue", symbolKey = "star",
+        reminders = reminders, colorKey = "blue", symbolKey = "star", pinned = pinned,
     )
 }

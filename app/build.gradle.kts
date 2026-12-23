@@ -21,8 +21,8 @@ android {
         applicationId = "eu.cleardays.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -75,6 +75,9 @@ android {
     // Same package id as debug, so the same app name.
     sourceSets.getByName("minified").res.directories.add("src/debug/res")
 
+    // The schema history, for the tests of the migrations.
+    sourceSets.getByName("androidTest").assets.directories.add("schemas")
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -119,6 +122,11 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.coroutines.test)
+    androidTestImplementation(libs.room.testing)
+    constraints {
+        // room-testing needs at least this one, and the tests get the version of the debug app.
+        debugImplementation(libs.serialization.core)
+    }
     debugImplementation(libs.compose.ui.test.manifest)
 }
 

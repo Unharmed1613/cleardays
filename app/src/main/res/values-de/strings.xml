@@ -94,6 +94,7 @@
     <string name="reminder_hidden">Erinnerung an ein Ereignis</string>
 
     <!-- List -->
+    <string name="pinned">Angepinnt</string>
     <string name="this_week">Diese Woche</string>
     <string name="later">Später</string>
     <string name="days_since">Tage seit</string>

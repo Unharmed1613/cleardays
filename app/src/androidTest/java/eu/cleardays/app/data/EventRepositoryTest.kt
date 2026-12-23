@@ -51,7 +51,7 @@ class EventRepositoryTest {
             ),
             Event(
                 type = EventType.ANNIVERSARY, name = "Hochzeitstag", date = EventDate(22, 12, 2018),
-                reminders = setOf(7), colorKey = "red", symbolKey = "favorite",
+                reminders = setOf(7), colorKey = "red", symbolKey = "favorite", pinned = true,
             ),
         )
 
@@ -87,6 +87,21 @@ class EventRepositoryTest {
         val id = repository.save(birthday)
         assertEquals(1, changes)
         repository.delete(id)
+        assertEquals(2, changes)
+    }
+
+    @Test
+    fun pinningChangesNothingElse() = runBlocking {
+        val event = birthday.copy(id = repository.save(birthday))
+        val other = birthday.copy(id = repository.save(birthday))
+        changes = 0
+
+        repository.setPinned(event.id, true)
+        assertEquals(listOf(event.copy(pinned = true), other), repository.events.first())
+        assertEquals(1, changes)
+
+        repository.setPinned(event.id, false)
+        assertEquals(listOf(event, other), repository.events.first())
         assertEquals(2, changes)
     }
 

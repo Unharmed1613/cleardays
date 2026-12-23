@@ -3,7 +3,7 @@ package eu.cleardays.app.core
 import java.time.LocalDate
 
 /** The headings of the list, in their order. */
-enum class Section { TODAY, THIS_WEEK, LATER, DAYS_SINCE }
+enum class Section { PINNED, TODAY, THIS_WEEK, LATER, DAYS_SINCE }
 
 /** Only sections that hold something. [byName] orders events of the same date. */
 fun sections(
@@ -14,14 +14,17 @@ fun sections(
     val inSections = events.filterNot { it.isArchived(today) }.groupBy { it.section(today) }
     val names = Comparator<Event> { a, b -> byName.compare(a.name, b.name) }
     return Section.entries.mapNotNull { section ->
-        val order =
-            if (section == Section.DAYS_SINCE) compareByDescending<Event> { it.originalDate }
-            else compareBy { it.nextDate(today) }
-        inSections[section]?.let { section to it.sortedWith(order.then(names)) }
+        inSections[section]?.let { section to it.sortedWith(nearestFirst(today).then(names)) }
     }
 }
 
+/** What is still to come by its next date, then days since with the latest start first. */
+private fun nearestFirst(today: LocalDate): Comparator<Event> =
+    compareBy<Event, LocalDate?>(nullsLast()) { it.nextDate(today) }
+        .thenByDescending { event -> event.originalDate.takeIf { event.nextDate(today) == null } }
+
 private fun Event.section(today: LocalDate): Section {
+    if (pinned) return Section.PINNED
     val next = nextDate(today) ?: return Section.DAYS_SINCE
     return when {
         next == today -> Section.TODAY

@@ -1,9 +1,11 @@
 package eu.cleardays.app.core
 
 import eu.cleardays.app.core.EventType.ANNIVERSARY
+import eu.cleardays.app.core.EventType.BIRTHDAY
 import eu.cleardays.app.core.EventType.COUNTDOWN
 import eu.cleardays.app.core.EventType.DAYS_SINCE
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SectionsTest {
@@ -63,6 +65,39 @@ class SectionsTest {
                 event(DAYS_SINCE, "2026-03-01", "march"),
             ),
         )
+    }
+
+    @Test
+    fun pinnedEventsStandFirstAndOnlyThere() {
+        assertEquals(
+            listOf(Section.PINNED to listOf("24"), Section.THIS_WEEK to listOf("23")),
+            names(event(COUNTDOWN, "2026-12-23", "23"), event(COUNTDOWN, "2026-12-24", "24", pinned = true)),
+        )
+    }
+
+    @Test
+    fun pinnedEventsAreOrderedLikeTheList() {
+        assertEquals(
+            listOf(Section.PINNED to listOf("anna", "Bert", "february", "december", "march")),
+            names(
+                event(DAYS_SINCE, "2026-03-01", "march", pinned = true),
+                event(DAYS_SINCE, "2026-12-01", "december", pinned = true),
+                event(BIRTHDAY, "1967-02-13", "february", pinned = true),
+                event(COUNTDOWN, "2026-12-24", "Bert", pinned = true),
+                event(COUNTDOWN, "2026-12-24", "anna", pinned = true),
+            ),
+        )
+    }
+
+    @Test
+    fun aPinnedCountdownIsArchivedToo() {
+        val gone = event(COUNTDOWN, "2026-12-21", "gone", pinned = true)
+        assertEquals(emptyList<Any>(), names(gone))
+        assertEquals(listOf(gone), archive(listOf(gone), today))
+
+        val carriedOn = gone.copy(carryOn = true)
+        assertEquals(listOf(Section.PINNED to listOf("gone")), names(carriedOn))
+        assertTrue(carriedOn.settledOn(today).pinned)
     }
 
     @Test

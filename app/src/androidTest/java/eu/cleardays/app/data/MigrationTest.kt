@@ -1,0 +1,55 @@
+package eu.cleardays.app.data
+
+import androidx.room.Room
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import eu.cleardays.app.core.CountUnit
+import eu.cleardays.app.core.Event
+import eu.cleardays.app.core.EventDate
+import eu.cleardays.app.core.EventType
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+private const val NAME = "migration-test.db"
+
+@RunWith(AndroidJUnit4::class)
+class MigrationTest {
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+
+    @get:Rule
+    val helper = MigrationTestHelper(instrumentation, EventsDb::class.java)
+
+    @After
+    fun tearDown() {
+        instrumentation.targetContext.deleteDatabase(NAME)
+    }
+
+    @Test
+    fun eventsOfVersion1Survive() {
+        helper.createDatabase(NAME, 1).use {
+            it.execSQL(
+                "INSERT INTO event (id, type, name, day, month, year, unit, countFirstDay, carryOn, reminders, color, symbol, note) " +
+                    "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen')",
+            )
+        }
+        helper.runMigrationsAndValidate(NAME, 2, true).close()
+
+        // As the app opens it.
+        val db = Room.databaseBuilder(instrumentation.targetContext, EventsDb::class.java, NAME).build()
+        try {
+            val event = Event(
+                id = 7, type = EventType.BIRTHDAY, name = "Mama", date = EventDate(29, 2, null), unit = CountUnit.WEEKS,
+                reminders = setOf(1, 7), colorKey = "pink", symbolKey = "cake", note = "Blumen", pinned = false,
+            )
+            assertEquals(listOf(event), runBlocking { EventRepository(db, onChanged = {}).events.first() })
+        } finally {
+            db.close()
+        }
+    }
+}

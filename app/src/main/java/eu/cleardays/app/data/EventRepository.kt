@@ -18,6 +18,9 @@ class EventRepository(db: EventsDb, private val onChanged: suspend () -> Unit) {
     /** Id 0 inserts; a known or deleted id is written as it is. Returns the id. */
     suspend fun save(event: Event): Long = change { dao.put(event.toEntity()) }
 
+    /** Leaves the rest of the event as it is, whatever has happened to it meanwhile. */
+    suspend fun setPinned(id: Long, pinned: Boolean): Unit = change { dao.setPinned(id, pinned) }
+
     suspend fun delete(id: Long): Unit = change { dao.delete(id) }
 
     /** Once begun, a change is finished and reported even when the screen that asked for it has gone. */

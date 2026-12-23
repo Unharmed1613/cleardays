@@ -115,6 +115,7 @@ fun ListScreen(
 @get:StringRes
 private val Section.title: Int
     get() = when (this) {
+        Section.PINNED -> R.string.pinned
         Section.TODAY -> R.string.today
         Section.THIS_WEEK -> R.string.this_week
         Section.LATER -> R.string.later

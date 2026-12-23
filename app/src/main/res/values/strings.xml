@@ -96,6 +96,7 @@
     <string name="reminder_hidden">Reminder of an event</string>
 
     <!-- List -->
+    <string name="pinned">Pinned</string>
     <string name="this_week">This week</string>
     <string name="later">Later</string>
     <string name="days_since">Days since</string>

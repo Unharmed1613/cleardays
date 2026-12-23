@@ -1,5 +1,6 @@
 package eu.cleardays.app.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import eu.cleardays.app.core.CountUnit
@@ -27,6 +28,7 @@ data class EventEntity(
     val color: String,
     val symbol: String,
     val note: String,
+    @ColumnInfo(defaultValue = "0") val pinned: Boolean,
 )
 
 internal fun EventEntity.toEvent() = Event(
@@ -41,6 +43,7 @@ internal fun EventEntity.toEvent() = Event(
     colorKey = color,
     symbolKey = symbol,
     note = note,
+    pinned = pinned,
 )
 
 internal fun Event.toEntity() = EventEntity(
@@ -57,4 +60,5 @@ internal fun Event.toEntity() = EventEntity(
     color = colorKey,
     symbol = symbolKey,
     note = note,
+    pinned = pinned,
 )

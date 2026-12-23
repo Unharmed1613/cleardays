@@ -18,6 +18,9 @@ interface EventDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun put(event: EventEntity): Long
 
+    @Query("UPDATE event SET pinned = :pinned WHERE id = :id")
+    suspend fun setPinned(id: Long, pinned: Boolean)
+
     @Query("DELETE FROM event WHERE id = :id")
     suspend fun delete(id: Long)
 }
