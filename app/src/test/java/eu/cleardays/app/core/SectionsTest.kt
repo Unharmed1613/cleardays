@@ -5,6 +5,7 @@ import eu.cleardays.app.core.EventType.BIRTHDAY
 import eu.cleardays.app.core.EventType.COUNTDOWN
 import eu.cleardays.app.core.EventType.DAYS_SINCE
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -110,5 +111,28 @@ class SectionsTest {
             event(DAYS_SINCE, "2026-12-01", "since"),
         )
         assertEquals(listOf("yesterday", "november"), archive(events, today).map { it.name })
+    }
+
+    @Test
+    fun lostBirthdaysStandBelowExpiredCountdowns() {
+        val events = listOf(
+            event(BIRTHDAY, "--02-13", "Zoe", contact = ContactState.LOST),
+            event(COUNTDOWN, "2026-12-01", "1"),
+            event(BIRTHDAY, "1990-05-05", "anna", contact = ContactState.LOST),
+            event(COUNTDOWN, "2026-12-20", "20"),
+        )
+        assertEquals(listOf("20", "1", "anna", "Zoe"), archive(events, today).map { it.name })
+        assertEquals(emptyList<Any>(), names(*events.toTypedArray()))
+    }
+
+    @Test
+    fun birthdaysFromContactsAreDistantAfterThirtyDays() {
+        val near = event(BIRTHDAY, "1967-01-21", contact = ContactState.FOLLOWING)
+        val distant = event(BIRTHDAY, "1967-01-22", contact = ContactState.FOLLOWING)
+
+        assertFalse(near.isDistantBirthday(today))
+        assertTrue(distant.isDistantBirthday(today))
+        assertFalse(distant.copy(pinned = true).isDistantBirthday(today))
+        assertFalse(distant.copy(contact = null).isDistantBirthday(today))
     }
 }

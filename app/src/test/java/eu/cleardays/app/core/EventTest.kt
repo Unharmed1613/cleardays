@@ -57,6 +57,17 @@ class EventTest {
     }
 
     @Test
+    fun aLostBirthdayIsArchived() {
+        val lost = event(BIRTHDAY, "1967-02-13", contact = ContactState.LOST)
+
+        assertTrue(lost.isArchived(today))
+        assertNull(lost.nextDate(today))
+        assertEquals(Span(), lost.spanOn(today))
+        assertNull(lost.reminderOn(date("2027-02-13")))
+        assertFalse(lost.copy(contact = null).isArchived(today))
+    }
+
+    @Test
     fun birthdayMovesOnTheDayAfter() {
         val birthday = event(BIRTHDAY, "1990-12-22")
 

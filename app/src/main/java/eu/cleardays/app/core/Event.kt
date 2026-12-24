@@ -11,6 +11,23 @@ data class EventDate(val day: Int, val month: Int, val year: Int?)
 
 fun LocalDate.toEventDate() = EventDate(dayOfMonth, monthValue, year)
 
+enum class ContactState {
+    /** Shows, and follows its contact. */
+    FOLLOWING,
+
+    /** The user does not want to see it. */
+    HIDDEN,
+
+    /** The contact or its birthday is gone: archived. */
+    LOST,
+
+    /** Birthdays from contacts are switched off. */
+    OFF,
+}
+
+/** Leads from a birthday to its contact. [id] and [key] are Android's contact id and lookup key; either can change. */
+data class ContactLink(val id: Long, val key: String, val state: ContactState = ContactState.FOLLOWING)
+
 data class Event(
     val id: Long = 0,
     val type: EventType,
@@ -28,6 +45,8 @@ data class Event(
     val note: String = "",
     /** Stands in a section of its own above all others. */
     val pinned: Boolean = false,
+    /** Only a birthday from the phone's contacts has one. */
+    val contact: ContactLink? = null,
 )
 
 val REMINDER_CHOICES = listOf(0, 1, 3, 7, 14)
@@ -44,15 +63,18 @@ fun Event.settledOn(today: LocalDate): Event =
     if (typeOn(today) == type) this
     else copy(type = EventType.DAYS_SINCE, carryOn = false, reminders = emptySet())
 
-fun Event.isArchived(today: LocalDate): Boolean = isOver(today) && !carryOn
+fun Event.isArchived(today: LocalDate): Boolean = isLost || isOver(today) && !carryOn
+
+/** A birthday whose contact is gone. */
+val Event.isLost: Boolean get() = contact?.state == ContactState.LOST
 
 private fun Event.isOver(today: LocalDate) = type == EventType.COUNTDOWN && originalDate!! < today
 
-/** Next date today or later; null for DAYS_SINCE and archived countdowns. */
-fun Event.nextDate(today: LocalDate): LocalDate? = when (type) {
-    EventType.COUNTDOWN -> originalDate!!.takeIf { it >= today }
-    EventType.DAYS_SINCE -> null
-    EventType.BIRTHDAY, EventType.ANNIVERSARY -> {
+/** Next date today or later; null for DAYS_SINCE and in the archive. */
+fun Event.nextDate(today: LocalDate): LocalDate? = when {
+    isLost || type == EventType.DAYS_SINCE -> null
+    type == EventType.COUNTDOWN -> originalDate!!.takeIf { it >= today }
+    else -> {
         val first = originalDate
         if (first != null && first > today) first
         else date.inYear(today.year).takeIf { it >= today } ?: date.inYear(today.year + 1)
@@ -70,7 +92,7 @@ fun Event.yearsAt(occurrence: LocalDate): Int? {
     return date.year?.let { occurrence.year - it }?.takeIf { it > 0 }
 }
 
-/** Empty for an archived countdown; screens show the expiry date there instead of a number. */
+/** Empty in the archive; screens say there why the event is in it instead of a number. */
 fun Event.spanOn(today: LocalDate): Span = when (typeOn(today)) {
     EventType.DAYS_SINCE -> countSince(originalDate!!, today, unit, countFirstDay)
     else -> nextDate(today)?.let { countUntil(it, today, unit) } ?: Span()
@@ -93,7 +115,7 @@ fun dateProblem(type: EventType, date: EventDate?, today: LocalDate, unchangedEx
     }
 }
 
-private fun EventDate.exists(): Boolean =
+fun EventDate.exists(): Boolean =
     month in 1..12 &&
         (year == null || year in EARLIEST_YEAR..LATEST_YEAR) &&
         // Without a year, 29 February is a day like any other.

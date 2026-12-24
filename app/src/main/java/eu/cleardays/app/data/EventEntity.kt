@@ -3,6 +3,8 @@ package eu.cleardays.app.data
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import eu.cleardays.app.core.ContactLink
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -29,6 +31,11 @@ data class EventEntity(
     val symbol: String,
     val note: String,
     @ColumnInfo(defaultValue = "0") val pinned: Boolean,
+    // All three null without a contact.
+    val contactId: Long?,
+    val contactKey: String?,
+    /** The name of a [ContactState]. */
+    val contactState: String?,
 )
 
 internal fun EventEntity.toEvent() = Event(
@@ -44,6 +51,7 @@ internal fun EventEntity.toEvent() = Event(
     symbolKey = symbol,
     note = note,
     pinned = pinned,
+    contact = contactState?.let { ContactLink(contactId!!, contactKey!!, ContactState.valueOf(it)) },
 )
 
 internal fun Event.toEntity() = EventEntity(
@@ -61,4 +69,7 @@ internal fun Event.toEntity() = EventEntity(
     symbol = symbolKey,
     note = note,
     pinned = pinned,
+    contactId = contact?.id,
+    contactKey = contact?.key,
+    contactState = contact?.state?.name,
 )

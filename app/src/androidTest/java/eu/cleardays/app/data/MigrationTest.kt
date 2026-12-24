@@ -38,16 +38,33 @@ class MigrationTest {
                     "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen')",
             )
         }
-        helper.runMigrationsAndValidate(NAME, 2, true).close()
+        helper.runMigrationsAndValidate(NAME, 3, true).close()
 
-        // As the app opens it.
-        val db = Room.databaseBuilder(instrumentation.targetContext, EventsDb::class.java, NAME).build()
-        try {
-            val event = Event(
-                id = 7, type = EventType.BIRTHDAY, name = "Mama", date = EventDate(29, 2, null), unit = CountUnit.WEEKS,
-                reminders = setOf(1, 7), colorKey = "pink", symbolKey = "cake", note = "Blumen", pinned = false,
+        assertEquals(listOf(mama), readAsTheApp())
+    }
+
+    @Test
+    fun eventsOfVersion2Survive() {
+        helper.createDatabase(NAME, 2).use {
+            it.execSQL(
+                "INSERT INTO event (id, type, name, day, month, year, unit, countFirstDay, carryOn, reminders, color, symbol, note, pinned) " +
+                    "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen', 1)",
             )
-            assertEquals(listOf(event), runBlocking { EventRepository(db, onChanged = {}).events.first() })
+        }
+        helper.runMigrationsAndValidate(NAME, 3, true).close()
+
+        assertEquals(listOf(mama.copy(pinned = true)), readAsTheApp())
+    }
+
+    private val mama = Event(
+        id = 7, type = EventType.BIRTHDAY, name = "Mama", date = EventDate(29, 2, null), unit = CountUnit.WEEKS,
+        reminders = setOf(1, 7), colorKey = "pink", symbolKey = "cake", note = "Blumen", pinned = false, contact = null,
+    )
+
+    private fun readAsTheApp(): List<Event> {
+        val db = Room.databaseBuilder(instrumentation.targetContext, EventsDb::class.java, NAME).build()
+        return try {
+            runBlocking { EventRepository(db, onChanged = {}).events.first() }
         } finally {
             db.close()
         }
