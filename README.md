@@ -10,12 +10,13 @@ Version 1.1 has:
 - A color, a symbol and a note for each event
 - A widget for a single event
 - Pinning events to the top of the list
+- Backup and restore as a file, with your own Koofr, Google Drive or Dropbox, or with Android's Google backup
 - An archive for countdowns that are over
 - English and German, light and dark
 
 Planned:
 
-- Birthdays from your contacts, events from your calendar, export and import
+- Birthdays from your contacts, events from your calendar
 - More languages, your own photo, categories
 
 Status: version 1.1 is built, not published yet.

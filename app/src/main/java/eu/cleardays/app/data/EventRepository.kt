@@ -19,6 +19,9 @@ class EventRepository(private val db: EventsDb, private val onChanged: suspend (
     /** Birthdays from contacts that the user does not want to see. */
     val hidden: Flow<List<Event>> = dao.hidden().map { rows -> rows.map { it.toEvent() } }
 
+    /** Hidden birthdays and those of switched-off contacts, too. */
+    suspend fun all(): List<Event> = dao.all().map { it.toEvent() }
+
     /** Null for what [events] leaves out, too. */
     fun event(id: Long): Flow<Event?> = dao.one(id).map { it?.toEvent() }.distinctUntilChanged()
 
@@ -40,6 +43,19 @@ class EventRepository(private val db: EventsDb, private val onChanged: suspend (
             change(dao.all().map { it.toEvent() }).also { events -> dao.putAll(events.map { it.toEntity() }) }
         }
         if (written.isNotEmpty()) onChanged()
+    }
+
+    /**
+     * Like [update], for a [plan] that also deletes: it returns what to write and the ids to delete.
+     * Always reported, as an import may have changed the settings, too.
+     */
+    suspend fun exchange(plan: (List<Event>) -> Pair<List<Event>, Set<Long>>): Unit = change {
+        db.withTransaction {
+            val (write, delete) = plan(all())
+            // SQLite takes only so many ids at a time.
+            for (some in delete.chunked(500)) dao.deleteAll(some.toSet())
+            dao.putAll(write.map { it.toEntity() })
+        }
     }
 
     suspend fun delete(id: Long): Unit = change { dao.delete(id) }

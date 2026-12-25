@@ -4,6 +4,13 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import eu.cleardays.app.backup.Backups
+import eu.cleardays.app.backup.CLOUD_KEYS
+import eu.cleardays.app.backup.CloudBackup
+import eu.cleardays.app.backup.CloudJob
+import eu.cleardays.app.backup.PlayGoogleAccess
+import eu.cleardays.app.backup.SecretFile
+import eu.cleardays.app.backup.UrlHttp
 import eu.cleardays.app.data.EventRepository
 import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
@@ -23,24 +30,28 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-private val Context.settingsStore by preferencesDataStore("settings", corruptionHandler = replaceDamagedSettings)
+/** Also for the backup agent, which Android runs without [App]. */
+internal val Context.settingsStore by preferencesDataStore("settings", corruptionHandler = replaceDamagedSettings)
 
 /** What the screens work with; tests bring their own. */
 interface Services {
+    /** For work that no screen and no receiver owns. */
+    val scope: CoroutineScope
     val repository: EventRepository
     val settings: Settings
     val today: Today
     val reminders: Reminders
     val undo: Undo
     val widgets: Widgets
+    val backups: Backups
+    val cloud: CloudBackup
 
     /** Read anew each time, as Android's settings can change it at any moment. */
     val notificationsAllowed: Boolean
 }
 
 class App : Application(), Services {
-    /** For work that no screen and no receiver owns. */
-    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    override val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override val settings by lazy {
         // Stays the same over updates.
@@ -49,7 +60,7 @@ class App : Application(), Services {
 
     override val repository: EventRepository by lazy {
         val db = Room.databaseBuilder(this, EventsDb::class.java, "events.db").build()
-        EventRepository(db, onChanged = ::refreshRemindersAndWidgets)
+        EventRepository(db, onChanged = ::eventsChanged)
     }
 
     override val today by lazy { Today(::now) }
@@ -60,6 +71,15 @@ class App : Application(), Services {
 
     override val widgets: Widgets by lazy {
         Widgets(repository, settings, AndroidWidgetHost(this), NextDayAlarm(this), ::now)
+    }
+
+    override val backups by lazy { Backups(repository, settings, ::now) }
+
+    override val cloud by lazy {
+        CloudBackup(
+            backups, SecretFile(this), CLOUD_KEYS, PlayGoogleAccess(this), scheme = packageName, UrlHttp,
+            schedule = { CloudJob.schedule(this, it) }, ::now,
+        )
     }
 
     override val undo by lazy { Undo(repository) }
@@ -75,6 +95,15 @@ class App : Application(), Services {
     suspend fun refreshAll() {
         today.refresh()
         refreshRemindersAndWidgets()
+        cloud.scheduleIfDue()
+    }
+
+    private suspend fun eventsChanged() {
+        try {
+            refreshRemindersAndWidgets()
+        } finally {
+            cloud.eventsChanged()
+        }
     }
 
     private suspend fun refreshRemindersAndWidgets() {

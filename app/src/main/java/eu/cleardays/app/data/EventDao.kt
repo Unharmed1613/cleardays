@@ -38,6 +38,9 @@ interface EventDao {
     @Query("UPDATE event SET contactState = :state WHERE id = :id AND contactState IS NOT NULL")
     suspend fun setContactState(id: Long, state: String)
 
+    @Query("DELETE FROM event WHERE id IN (:ids)")
+    suspend fun deleteAll(ids: Set<Long>)
+
     @Query("DELETE FROM event WHERE id = :id")
     suspend fun delete(id: Long)
 }

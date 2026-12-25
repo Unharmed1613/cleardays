@@ -1,6 +1,7 @@
 package eu.cleardays.app.ui
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeTestRule
@@ -8,6 +9,12 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.Services
+import eu.cleardays.app.backup.Backups
+import eu.cleardays.app.backup.CloudBackup
+import eu.cleardays.app.backup.CloudKeys
+import eu.cleardays.app.backup.GoogleAccess
+import eu.cleardays.app.backup.Http
+import eu.cleardays.app.backup.SecretStore
 import eu.cleardays.app.core.DueReminder
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -21,6 +28,7 @@ import eu.cleardays.app.reminders.Reminders
 import eu.cleardays.app.widget.WidgetHost
 import eu.cleardays.app.widget.Widgets
 import java.io.File
+import java.io.IOException
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -40,7 +48,7 @@ class Fixture(welcomeDone: Boolean = true) : Services, AutoCloseable {
     val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
     var now: ZonedDateTime = at("2026-12-22T12:00")
 
-    private val scope = CoroutineScope(Dispatchers.IO + Job())
+    override val scope = CoroutineScope(Dispatchers.IO + Job())
     private val file = File(context.cacheDir, "test-${UUID.randomUUID()}.preferences_pb")
     private val db = Room.inMemoryDatabaseBuilder(context, EventsDb::class.java).build()
     override val settings = Settings(PreferenceDataStoreFactory.create(scope = scope) { file })
@@ -78,6 +86,30 @@ class Fixture(welcomeDone: Boolean = true) : Services, AutoCloseable {
         }
     }
     override val widgets = Widgets(repository, settings, host, { nextDay = it }, { now })
+
+    override val backups = Backups(repository, settings) { now }
+
+    /** The service answers with this; without it, there is no network. The real ones are never asked. */
+    @Volatile
+    var service: Http? = null
+    private val secrets = object : SecretStore {
+        @Volatile
+        private var text: String? = null
+        override fun read() = text
+        override fun write(text: String) {
+            this.text = text
+        }
+    }
+    private val noGoogle = object : GoogleAccess {
+        override val available = false
+        override fun authorize(account: String?) = error("not available")
+        override fun answer(data: Intent?) = error("not available")
+        override fun forget(token: String) = error("not available")
+    }
+    override val cloud = CloudBackup(
+        backups, secrets, CloudKeys(dropboxKey = "key"), noGoogle, "eu.cleardays.test",
+        http = { service?.send(it) ?: throw IOException("offline") }, schedule = {}, now = { now },
+    )
 
     @Volatile
     override var notificationsAllowed = true

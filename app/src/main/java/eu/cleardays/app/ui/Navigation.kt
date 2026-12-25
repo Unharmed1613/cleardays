@@ -43,6 +43,8 @@ import eu.cleardays.app.Services
 import eu.cleardays.app.data.Today
 import eu.cleardays.app.ui.archive.ArchiveScreen
 import eu.cleardays.app.ui.archive.ArchiveViewModel
+import eu.cleardays.app.ui.backup.BackupScreen
+import eu.cleardays.app.ui.backup.BackupViewModel
 import eu.cleardays.app.ui.detail.DetailScreen
 import eu.cleardays.app.ui.detail.DetailViewModel
 import eu.cleardays.app.ui.edit.EditScreen
@@ -60,6 +62,7 @@ private const val LIST = "list"
 private const val DETAIL = "detail"
 private const val ARCHIVE = "archive"
 private const val SETTINGS = "settings"
+private const val BACKUP = "backup"
 private const val ABOUT = "about"
 private const val WELCOME = "welcome"
 private const val EDIT = "edit"
@@ -144,8 +147,17 @@ fun AppNavigation(
                     model,
                     notificationsAllowed = { services.notificationsAllowed },
                     onBack = { nav.close(entry) },
+                    onBackup = { nav.open(entry, BACKUP) },
                     onAbout = { nav.open(entry, ABOUT) },
                 )
+            }
+            composable(BACKUP) { entry ->
+                val files = LocalContext.current.contentResolver
+                val model = viewModel {
+                    BackupViewModel(services.backups, services.cloud, services.settings, services.undo, files, services.scope)
+                }
+                val today by services.today.day.collectAsStateWithLifecycle()
+                BackupScreen(model, today, onBack = { nav.close(entry) })
             }
             composable(ABOUT) { entry -> AboutScreen(onBack = { nav.close(entry) }) }
             composable(WELCOME) {

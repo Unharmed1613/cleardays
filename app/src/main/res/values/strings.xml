@@ -181,7 +181,7 @@
 
     <!-- Welcome -->
     <string name="welcome_title">Welcome to cleardays</string>
-    <string name="welcome_text">Countdowns, days since, birthdays and anniversaries, all in one list. No ads, no account, no internet access.</string>
+    <string name="welcome_text">Countdowns, days since, birthdays and anniversaries, all in one list. No ads, no account.</string>
     <string name="notifications">Notifications</string>
     <string name="notifications_why">So that cleardays can remind you of your days.</string>
     <string name="allow">Allow</string>
@@ -193,11 +193,59 @@
     <string name="reminder_time">Time of the reminders</string>
     <string name="birthday_reminders">Remind me of birthdays</string>
     <string name="birthday_reminders_hint">Off means no birthday reminds you. What you chose for each one is kept.</string>
+    <string name="backup">Backup</string>
+    <string name="backup_hint">Cloud, file, Google backup</string>
     <string name="about">About cleardays</string>
     <string name="version">Version %1$s</string>
     <string name="license">License</string>
     <string name="license_text">The source code is public so that anyone can read and review it. It is not open source: any other use requires written permission. © 2026 Timo Genzen</string>
     <string name="symbols_license">Symbols: Material Symbols by Google, Apache License 2.0</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_text">cleardays has no internet access, no ads and no account. Your events stay on this device. One exception: if Google backup is turned on in Android, Android saves them in your Google account. You can turn this off in Android\'s settings.</string>
+    <string name="privacy_text">cleardays has no ads, no tracking and no account. Your events stay on this device unless you choose otherwise under Backup: if you connect Koofr, Google Drive or Dropbox, cleardays saves them there, and only for that it uses the internet. If you turn on Google backup, Android saves them in your Google account.</string>
+
+    <!-- Backup -->
+    <string name="cloud">Cloud</string>
+    <string name="cloud_hint">Once connected, cleardays backs up by itself, at most once a day after a change. The last three backups are kept. They are not encrypted.</string>
+    <string name="connect">Connect</string>
+    <string name="connect_failed">That didn\'t work. Check your connection and try again.</string>
+    <string name="last_backup">Last backup: %1$s</string>
+    <string name="no_backup_yet">No backup yet</string>
+    <string name="back_up_now">Back up now</string>
+    <string name="back_up_now_hint">Otherwise by itself after changes</string>
+    <string name="restore">Restore</string>
+    <string name="restore_hint">Choose a backup from the cloud</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="disconnect_question">Disconnect %1$s?</string>
+    <string name="disconnect_text">cleardays stops backing up there. The backups that are there already stay.</string>
+    <string name="cloud_unavailable">The cloud can\'t be reached right now.</string>
+    <string name="cloud_signed_out">cleardays no longer has access. Disconnect and connect again.</string>
+    <string name="cloud_full">There is no space left in your cloud.</string>
+    <string name="choose_copy">Which backup?</string>
+    <string name="no_copies">No backups there yet</string>
+    <string name="this_phone">From this device</string>
+    <string name="other_phone">From another device</string>
+    <string name="file">File</string>
+    <string name="save_file">Save backup file</string>
+    <string name="save_file_hint">All events and reminder settings</string>
+    <string name="read_file">Import backup file</string>
+    <string name="read_file_hint">Add or replace</string>
+    <string name="file_saved">Backup file saved</string>
+    <string name="file_not_saved">The file couldn\'t be saved.</string>
+    <string name="file_not_read">The file couldn\'t be read.</string>
+    <string name="no_file_app">There is no app here for choosing files.</string>
+    <string name="not_a_backup">This is not a cleardays backup, or it is damaged.</string>
+    <string name="backup_too_new">This backup comes from a newer version. Update cleardays first.</string>
+    <string name="imported">Imported</string>
+    <plurals name="import_question">
+        <item quantity="one">Import %d event?</item>
+        <item quantity="other">Import %d events?</item>
+    </plurals>
+    <string name="import_text">“Add” skips events you already have. “Replace all” deletes your events first.</string>
+    <string name="add_events">Add</string>
+    <string name="replace_all">Replace all</string>
+    <string name="replace_question">Replace all events?</string>
+    <string name="replace_text">Everything that is not in the backup will be deleted, archive included. This can\'t be undone.</string>
+    <string name="google_backup_heading">Google backup</string>
+    <string name="google_backup">Back up with Android</string>
+    <string name="google_backup_hint">Android saves your events in your Google account and brings them back on a new device. Backup must also be on in Android\'s settings.</string>
 </resources>

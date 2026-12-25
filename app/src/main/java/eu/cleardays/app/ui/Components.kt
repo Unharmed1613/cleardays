@@ -7,6 +7,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -41,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -180,6 +182,23 @@ fun openNotificationSettings(context: Context) {
         } catch (_: ActivityNotFoundException) {
             // The next one, if there is one.
         }
+    }
+}
+
+/** A line that leads somewhere or does something, with what there is to know about it below. */
+@Composable
+fun LinkRow(label: String, value: String? = null, enabled: Boolean = true, onClick: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clickable(enabled, role = Role.Button, onClick = onClick)
+            .alpha(if (enabled) 1f else 0.5f)
+            .heightIn(min = 64.dp)
+            .wrapContentHeight()
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = clearColors.heading)
+        value?.let { Text(it, style = MaterialTheme.typography.titleMedium, color = clearColors.mark) }
     }
 }
 

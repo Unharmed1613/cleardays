@@ -113,8 +113,12 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.datastore.preferences)
     implementation(libs.coroutines.android)
+    // Only for the sign-in with Google Drive.
+    implementation(libs.play.services.auth)
 
     testImplementation(libs.junit)
+    // Android brings this one along; tests on the PC need it.
+    testImplementation(libs.json)
     testImplementation(libs.coroutines.test)
 
     androidTestImplementation(platform(libs.compose.bom))

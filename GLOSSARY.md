@@ -1,6 +1,6 @@
 # cleardays
 
-A plain Android app that keeps important days in view: how long until, how long since, and whose birthday is next. It works offline and only ever reads contacts and calendars.
+A plain Android app that keeps important days in view: how long until, how long since, and whose birthday is next. It works offline, apart from a **Backup** to a cloud the user has connected, and only ever reads contacts and calendars.
 
 ## Events
 
@@ -84,9 +84,17 @@ _Avoid_: imported event, synced event
 ## Data
 
 **Backup**:
-The ZIP file cleardays writes on its own into a folder the user picked, keeping the last three.
+The ZIP file cleardays writes into the **Connected cloud**, on demand or on its own after a change, keeping the last three of each phone.
 _Avoid_: export
 
 **Export**:
 A ZIP file the user saves once by hand, with the same content as a **Backup**.
 _Avoid_: backup
+
+**Connected cloud**:
+The one service, Koofr, Google Drive or Dropbox, that the user has given cleardays access to for its **Backups**.
+_Avoid_: sync, account
+
+**Google backup**:
+Android's own backup of the app's data in the user's Google account. Off until the user switches it on.
+_Avoid_: backup (alone), cloud backup
