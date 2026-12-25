@@ -24,7 +24,7 @@ A yearly **Event** that is not a person's **Birthday**, with the number of years
 _Avoid_: Jahrestag (in code), recurring event
 
 **Archive**:
-Where a **Countdown** goes the day after its date, unless it carries on as **Days since**. Nothing leaves it on its own.
+Where a **Countdown** goes the day after its date, unless it carries on as **Days since**, and a **Contact birthday** whose contact is gone, unless the user entered it by hand. Nothing leaves it on its own.
 _Avoid_: trash, history
 
 ## Counting
@@ -74,8 +74,12 @@ _Avoid_: alarm, alert
 ## Coming from the phone
 
 **Contact birthday**:
-A **Birthday** read from the phone's contacts that keeps following its contact.
+A **Birthday** read from the phone's contacts that keeps following its contact. One the user entered by hand can become one, too; it stays when its contact goes.
 _Avoid_: imported birthday (an import comes from an **Export** or **Backup**)
+
+**Hidden**:
+What a **Contact birthday** is that the user does not want to see. It shows nowhere but in the settings, where it can be brought back.
+_Avoid_: deleted, ignored
 
 **Linked countdown**:
 A **Countdown** the user picked from the phone's calendar that keeps following that appointment.

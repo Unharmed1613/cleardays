@@ -40,7 +40,7 @@ class EventRepository(private val db: EventsDb, private val onChanged: suspend (
      */
     suspend fun update(change: (List<Event>) -> List<Event>): Unit = withContext(NonCancellable) {
         val written = db.withTransaction {
-            change(dao.all().map { it.toEvent() }).also { events -> dao.putAll(events.map { it.toEntity() }) }
+            change(all()).also { events -> dao.putAll(events.map { it.toEntity() }) }
         }
         if (written.isNotEmpty()) onChanged()
     }

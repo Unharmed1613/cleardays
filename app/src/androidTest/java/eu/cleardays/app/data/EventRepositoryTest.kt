@@ -55,7 +55,7 @@ class EventRepositoryTest {
                 type = EventType.ANNIVERSARY, name = "Hochzeitstag", date = EventDate(22, 12, 2018),
                 reminders = setOf(7), colorKey = "red", symbolKey = "favorite", pinned = true,
             ),
-            birthday.copy(contact = ContactLink(5, "0r5-2A.3i7", ContactState.LOST)),
+            birthday.copy(contact = ContactLink(5, "0r5-2A.3i7", ContactState.LOST, own = true)),
         )
 
         val stored = events.map { it.copy(id = repository.save(it)) }

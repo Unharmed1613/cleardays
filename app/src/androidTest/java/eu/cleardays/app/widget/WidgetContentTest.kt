@@ -5,6 +5,8 @@ import android.content.res.Resources
 import android.os.LocaleList
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.cleardays.app.core.ContactLink
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -80,6 +82,14 @@ class WidgetContentTest {
         check(english, event, "", "", "", "", "Expired on")
         check(german, event.copy(carryOn = true), "1", "Tag", "", "1 Tag", "seit")
         check(english, event.copy(carryOn = true), "1", "day", "", "1 day", "since")
+    }
+
+    @Test
+    fun aBirthdayWithoutItsContact() {
+        val event = event(EventType.BIRTHDAY, EventDate(13, 2, null))
+            .copy(contact = ContactLink(5, "key", ContactState.LOST))
+        check(german, event, "", "", "", "", "Nicht mehr in den Kontakten")
+        check(english, event, "", "", "", "", "No longer in your contacts")
     }
 
     @Test

@@ -1,16 +1,12 @@
 package eu.cleardays.app.ui.welcome
 
-import android.Manifest
-import android.os.Build
-import android.os.SystemClock
-import androidx.activity.compose.LocalActivity
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -27,35 +23,48 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
+import eu.cleardays.app.ui.SwitchRow
 import eu.cleardays.app.ui.hasLargeText
-import eu.cleardays.app.ui.openNotificationSettings
+import eu.cleardays.app.ui.rememberContactsQuestion
+import eu.cleardays.app.ui.rememberNotificationQuestion
+import eu.cleardays.app.ui.settings.SettingsViewModel
 import eu.cleardays.app.ui.theme.clearColors
-
-/** Faster than anyone can answer a dialog: Android has refused without showing one. */
-private const val NO_DIALOG_MILLIS = 400
 
 /** The first page after installation: every right the app asks for in one list, each with its purpose. */
 @Composable
-fun WelcomeScreen(notificationsAllowed: () -> Boolean, onDone: () -> Unit) {
+fun WelcomeScreen(
+    viewModel: SettingsViewModel,
+    notificationsAllowed: () -> Boolean,
+    contactsAllowed: () -> Boolean,
+    onDone: () -> Unit,
+) {
+    val settings by viewModel.state.collectAsStateWithLifecycle()
+    var mayRead by remember { mutableStateOf(contactsAllowed()) }
     var allowed by remember { mutableStateOf(notificationsAllowed()) }
-    LifecycleResumeEffect(notificationsAllowed) {
+    LifecycleResumeEffect(notificationsAllowed, contactsAllowed) {
         allowed = notificationsAllowed()
+        mayRead = contactsAllowed()
         onPauseOrDispose {}
     }
+    val askForContacts = rememberContactsQuestion(contactsAllowed) {
+        mayRead = true
+        viewModel.setContactBirthdays(true)
+    }
+    // Allowed alone is not enough: the birthdays also have to be switched on.
+    val contacts = mayRead && settings?.contactBirthdays == true
     val ask = rememberNotificationQuestion(notificationsAllowed, onAnswered = { allowed = notificationsAllowed() })
 
     Surface(Modifier.fillMaxSize(), color = clearColors.page) {
@@ -79,11 +88,25 @@ fun WelcomeScreen(notificationsAllowed: () -> Boolean, onDone: () -> Unit) {
                     color = clearColors.body,
                 )
                 PermissionRow(R.string.notifications, R.string.notifications_why, allowed, ask)
+                Spacer(Modifier.height(12.dp))
+                PermissionRow(R.string.contacts, R.string.contacts_why, contacts, askForContacts)
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                    shape = RoundedCornerShape(20.dp),
+                    color = clearColors.raised,
+                ) {
+                    SwitchRow(
+                        label = stringResource(R.string.birthday_reminders),
+                        checked = settings?.birthdayReminders ?: true,
+                        hint = stringResource(R.string.birthday_reminders_why),
+                        onChange = viewModel::setBirthdayReminders,
+                    )
+                }
             }
             Button(
                 onClick = onDone,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp).heightIn(min = 52.dp),
-            ) { Text(stringResource(if (allowed) R.string.done else R.string.skip)) }
+            ) { Text(stringResource(if (allowed && contacts) R.string.done else R.string.skip)) }
         }
     }
 }
@@ -122,32 +145,6 @@ private fun PermissionRow(title: Int, purpose: Int, allowed: Boolean, onAllow: (
                 if (large) Answer()
             }
             if (!large) Answer()
-        }
-    }
-}
-
-/** Asks for the permission, or opens Android's settings where a dialog no longer comes. */
-@Composable
-private fun rememberNotificationQuestion(isAllowed: () -> Boolean, onAnswered: () -> Unit): () -> Unit {
-    val context = LocalContext.current
-    val activity = LocalActivity.current
-    var askedAt by remember { mutableLongStateOf(0) }
-
-    fun mayExplain() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-        activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
-
-    val question = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        val withoutDialog = SystemClock.elapsedRealtime() - askedAt < NO_DIALOG_MILLIS
-        if (!isAllowed() && withoutDialog && !mayExplain()) openNotificationSettings(context)
-        onAnswered()
-    }
-    return {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            askedAt = SystemClock.elapsedRealtime()
-            question.launch(Manifest.permission.POST_NOTIFICATIONS)
-        } else {
-            // There is no permission before Android 13, only the switch in the settings.
-            openNotificationSettings(context)
         }
     }
 }

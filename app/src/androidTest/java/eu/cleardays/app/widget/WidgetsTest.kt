@@ -1,6 +1,7 @@
 package eu.cleardays.app.widget
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
@@ -57,6 +58,17 @@ class WidgetsTest {
 
         fixture.undo.undo()
         assertEquals(christmas, shown(1))
+    }
+
+    @Test
+    fun aHiddenBirthdayLeavesTheWidget() = runBlocking {
+        val birthday = fixture.addContact("Oma", EventDate(1, 1, 1940))
+        place(1, birthday)
+        refresh()
+        assertEquals(birthday, shown(1))
+
+        fixture.repository.setContactState(birthday.id, ContactState.HIDDEN)
+        assertNull(shown(1))
     }
 
     @Test

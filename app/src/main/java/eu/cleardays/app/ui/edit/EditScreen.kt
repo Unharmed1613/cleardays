@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.DateProblem
+import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.core.REMINDER_CHOICES
 import eu.cleardays.app.ui.EventColor
@@ -66,6 +67,7 @@ import eu.cleardays.app.ui.Question
 import eu.cleardays.app.ui.SectionHeading
 import eu.cleardays.app.ui.Subscreen
 import eu.cleardays.app.ui.SwitchRow
+import eu.cleardays.app.ui.birthdayText
 import eu.cleardays.app.ui.eventColor
 import eu.cleardays.app.ui.eventSymbol
 import eu.cleardays.app.ui.reminderChoiceText
@@ -129,9 +131,14 @@ private fun Fields(viewModel: EditViewModel, today: LocalDate) {
         (if (draft.nameMissing) nameSpot else dateSpot).bringIntoView()
         viewModel.onProblemPointedOut()
     }
-    OneOf(EventType.entries, draft.type, { it.label }) { viewModel.edit { withType(it) } }
-    Column(Modifier.bringIntoViewRequester(nameSpot)) { NameField(viewModel) }
-    Column(Modifier.bringIntoViewRequester(dateSpot)) { DateSection(viewModel, today) }
+    val date = draft.date
+    if (draft.contact != null && date != null) {
+        FromContact(draft.name, date)
+    } else {
+        OneOf(EventType.entries, draft.type, { it.label }) { viewModel.edit { withType(it) } }
+        Column(Modifier.bringIntoViewRequester(nameSpot)) { NameField(viewModel) }
+        Column(Modifier.bringIntoViewRequester(dateSpot)) { DateSection(viewModel, today) }
+    }
     if (draft.type == EventType.COUNTDOWN) {
         SwitchRow(
             label = stringResource(R.string.carry_on_later),
@@ -159,6 +166,31 @@ private fun Fields(viewModel: EditViewModel, today: LocalDate) {
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         minLines = 3,
     )
+}
+
+/** What only the contact can change. */
+@Composable
+private fun FromContact(name: String, date: EventDate) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 8.dp)
+            .semantics(mergeDescendants = true) {},
+    ) {
+        Text(name, style = MaterialTheme.typography.titleLarge, color = clearColors.heading)
+        Text(
+            text = birthdayText(LocalResources.current, date),
+            modifier = Modifier.padding(top = 4.dp),
+            style = MaterialTheme.typography.bodyLarge,
+            color = clearColors.heading,
+        )
+        Text(
+            text = stringResource(R.string.from_contacts),
+            modifier = Modifier.padding(top = 8.dp),
+            style = MaterialTheme.typography.bodyMedium,
+            color = clearColors.body,
+        )
+    }
 }
 
 @get:StringRes

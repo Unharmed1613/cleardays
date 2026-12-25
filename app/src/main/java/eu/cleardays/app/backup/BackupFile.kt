@@ -119,7 +119,7 @@ private fun Event.toJson(): JSONObject = JSONObject()
     .put("symbol", symbolKey)
     .put("note", note)
     .put("pinned", pinned)
-    .put("contact", contact?.let { JSONObject().put("id", it.id).put("key", it.key).put("state", it.state.name) })
+    .put("contact", contact?.let { JSONObject().put("id", it.id).put("key", it.key).put("state", it.state.name).put("own", it.own) })
 
 private fun JSONObject.toEvent(): Event {
     val type = EventType.valueOf(getString("type"))
@@ -129,7 +129,7 @@ private fun JSONObject.toEvent(): Event {
     require(REMINDER_CHOICES.containsAll(reminders))
     val contact = optJSONObject("contact")?.let {
         require(type == EventType.BIRTHDAY)
-        ContactLink(it.getLong("id"), it.getString("key"), ContactState.valueOf(it.getString("state")))
+        ContactLink(it.getLong("id"), it.getString("key"), ContactState.valueOf(it.getString("state")), it.getBoolean("own"))
     }
     return Event(
         type = type,

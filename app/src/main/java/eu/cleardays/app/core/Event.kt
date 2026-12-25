@@ -25,8 +25,16 @@ enum class ContactState {
     OFF,
 }
 
-/** Leads from a birthday to its contact. [id] and [key] are Android's contact id and lookup key; either can change. */
-data class ContactLink(val id: Long, val key: String, val state: ContactState = ContactState.FOLLOWING)
+/**
+ * Leads from a birthday to its contact. [id] and [key] are Android's contact id and lookup key; either can change.
+ * [own]: entered by hand and linked later, so it stays when the contact goes.
+ */
+data class ContactLink(
+    val id: Long,
+    val key: String,
+    val state: ContactState = ContactState.FOLLOWING,
+    val own: Boolean = false,
+)
 
 data class Event(
     val id: Long = 0,

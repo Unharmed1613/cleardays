@@ -50,6 +50,7 @@ class BackupFileTest {
             event(EventType.COUNTDOWN, "2027-02-14", "Urlaub „Süd“ 🏖", unit = CountUnit.WEEKS, carryOn = true, reminders = setOf(0, 14), pinned = true),
             event(EventType.DAYS_SINCE, "2026-03-01").copy(countFirstDay = true, note = "Zeile 1\nZeile 2", reminders = emptySet()),
             event(EventType.BIRTHDAY, "--02-29", contact = ContactState.HIDDEN).copy(colorKey = "pink", symbolKey = "cake"),
+            event(EventType.BIRTHDAY, "1967-02-13", contact = ContactState.FOLLOWING).run { copy(contact = contact!!.copy(own = true)) },
             event(EventType.ANNIVERSARY, "2018-12-22"),
         )
         // Ids stay behind.

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -26,14 +27,19 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -44,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.Section
+import eu.cleardays.app.core.isDistantBirthday
 import eu.cleardays.app.core.sections
 import eu.cleardays.app.ui.MoreMenu
 import eu.cleardays.app.ui.SectionHeading
@@ -97,7 +104,7 @@ fun sectionsOf(state: ListState): List<Pair<Section, List<Event>>> {
     }
 }
 
-/** The events below their headings. */
+/** The events below their headings. Distant birthdays from the contacts wait behind one row until it is tapped. */
 @Composable
 fun EventSections(
     sections: List<Pair<Section, List<Event>>>,
@@ -107,6 +114,7 @@ fun EventSections(
     spaceBelow: Dp = 16.dp,
 ) {
     val direction = LocalLayoutDirection.current
+    var showsAll by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
@@ -116,14 +124,26 @@ fun EventSections(
             bottom = padding.calculateBottomPadding() + spaceBelow,
         ),
     ) {
-        for ((section, events) in sections) {
+        for ((section, all) in sections) {
+            val events = if (showsAll) all else all.filterNot { it.isDistantBirthday(today) }
             item(key = section.name) {
                 SectionHeading(stringResource(section.title), Modifier.animateItem())
             }
             items(events, key = { it.id }) { event ->
                 EventRow(event, today, { onOpen(event.id) }, Modifier.animateItem())
             }
+            val more = all.size - events.size
+            if (more > 0) {
+                item(key = "more") { MoreBirthdays(more, { showsAll = true }, Modifier.animateItem()) }
+            }
         }
+    }
+}
+
+@Composable
+private fun MoreBirthdays(count: Int, onShow: () -> Unit, modifier: Modifier) {
+    TextButton(onClick = onShow, modifier = modifier.padding(horizontal = 12.dp).heightIn(min = 48.dp)) {
+        Text(pluralStringResource(R.plurals.more_birthdays, count, count), color = clearColors.mark)
     }
 }
 

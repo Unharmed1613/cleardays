@@ -35,9 +35,13 @@ private fun Event.sameContactAs(other: Event) = contact != null && contact.key =
 
 private fun Event.sameDayAs(other: Event) = type == other.type && date == other.date && name.trim() == other.name.trim()
 
-/** Whether birthdays follow their contacts is a matter of this phone, not of the file. */
+/**
+ * Whether birthdays follow their contacts is a matter of this phone, not of the file.
+ * Where they do not, one entered by hand stays and only loses its link, as when the user switches them off.
+ */
 private fun Event.settled(contactsOn: Boolean): Event = when (contact?.state) {
-    ContactState.FOLLOWING -> if (contactsOn) this else copy(contact = contact.copy(state = ContactState.OFF))
+    ContactState.FOLLOWING -> if (contactsOn) this
+        else copy(contact = contact.takeUnless { it.own }?.copy(state = ContactState.OFF))
     ContactState.OFF -> if (contactsOn) copy(contact = contact.copy(state = ContactState.FOLLOWING)) else this
     else -> this
 }

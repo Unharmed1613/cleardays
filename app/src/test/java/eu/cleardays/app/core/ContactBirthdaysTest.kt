@@ -135,7 +135,7 @@ class ContactBirthdaysTest {
     @Test
     fun ownBirthdaysAreAdopted() {
         fun own(year: Int?) = followed(name = "mama").copy(date = EventDate(13, 2, year), contact = null)
-        val adopted = listOf(followed())
+        val adopted = listOf(ownLinked())
         assertEquals(adopted, follow(listOf(own(null)), contact()))
         assertEquals(adopted, follow(listOf(own(1967)), contact()))
 
@@ -143,6 +143,28 @@ class ContactBirthdaysTest {
         assertEquals(listOf(new(withoutYear)), follow(listOf(own(1967)), withoutYear))
         val another = contact(date = EventDate(13, 2, 1968))
         assertEquals(listOf(new(another)), follow(listOf(own(1967)), another))
+    }
+
+    private fun ownLinked(state: ContactState = FOLLOWING) =
+        followed(state).run { copy(contact = contact!!.copy(own = true)) }
+
+    @Test
+    fun ownBirthdaysStayWithoutTheirContact() {
+        val own = ownLinked().copy(contact = null)
+        assertEquals(listOf(own), switchedOff(listOf(ownLinked())))
+        assertEquals(listOf(own), follow(listOf(ownLinked())))
+        assertEquals(listOf(ownLinked()), follow(listOf(own), contact()))
+    }
+
+    @Test
+    fun ownBirthdaysStayOwn() {
+        assertEquals(
+            listOf(ownLinked().copy(name = "Mutti", contact = ContactLink(9, "new", own = true))),
+            follow(listOf(ownLinked()), contact("Mutti", 9, "new"), moved = mapOf(1L to 9L)),
+        )
+        assertEquals(listOf(ownLinked(HIDDEN).copy(name = "Mutti")), follow(listOf(ownLinked(HIDDEN)), contact("Mutti")))
+        assertEquals(emptyList<Event>(), follow(listOf(ownLinked(HIDDEN))))
+        assertEquals(emptyList<Event>(), switchedOff(listOf(ownLinked(HIDDEN))))
     }
 
     @Test

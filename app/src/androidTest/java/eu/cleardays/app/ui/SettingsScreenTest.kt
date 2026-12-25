@@ -3,6 +3,7 @@ package eu.cleardays.app.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -14,6 +15,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.R
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.ui.settings.SettingsViewModel
@@ -61,7 +63,7 @@ class SettingsScreenTest {
     fun anotherTimePlansAnew() {
         fixture.add(EventType.COUNTDOWN, "Heiligabend", EventDate(24, 12, 2026))
         assertEquals(fixture.at("2026-12-24T09:00").toInstant(), fixture.alarm)
-        val model = SettingsViewModel(fixture.settings, fixture.reminders)
+        val model = SettingsViewModel(fixture.settings, fixture.reminders, fixture.contacts, fixture.repository)
 
         InstrumentationRegistry.getInstrumentation().runOnMainSync { model.setReminderTime(LocalTime.of(18, 30)) }
 
@@ -72,13 +74,63 @@ class SettingsScreenTest {
     fun birthdayRemindersCanBeSwitchedOff() {
         fixture.add(EventType.BIRTHDAY, "Mama", EventDate(13, 2, null))
         open()
-        val switch = compose.onNode(isToggleable())
+        val switch = compose.onNode(hasText(fixture.text(R.string.birthday_reminders)) and isToggleable())
         compose.waitUntil(5_000) { fixture.alarm != null }
         switch.assertIsOn().performClick()
 
         compose.waitUntil(5_000) { fixture.alarm == null }
         switch.assertIsOff()
         assertEquals(false, runBlocking { fixture.settings.birthdayReminders.first() })
+    }
+
+    private val contactsSwitch
+        get() = compose.onNode(hasText(fixture.text(R.string.contact_birthdays)) and isToggleable())
+
+    private fun names() = runBlocking { fixture.repository.events.first() }.map { it.name }
+
+    @Test
+    fun birthdaysFromContactsComeAndGo() {
+        fixture.phone.rows = listOf(row("Mama", "1967-02-13"), row("Opa", "13.2.", 6))
+        open()
+        contactsSwitch.assertIsOff().performClick()
+        compose.waitUntil(5_000) { names() == listOf("Mama") }
+        contactsSwitch.assertIsOn()
+        compose.waitFor(fixture.context.resources.getQuantityString(R.plurals.unreadable_birthdays, 1, 1))
+
+        contactsSwitch.performClick()
+        compose.waitUntil(5_000) { names().isEmpty() }
+        contactsSwitch.assertIsOff()
+        compose.onNodeWithText(fixture.text(R.string.contacts_off)).assertDoesNotExist()
+    }
+
+    @Test
+    fun withoutThePermissionAHintSaysSo() {
+        runBlocking { fixture.contacts.setOn(true) }
+        fixture.phone.allowed = false
+        open()
+        compose.waitFor(fixture.text(R.string.contacts_off))
+        compose.onNodeWithText(fixture.text(R.string.turn_on)).assertExists()
+    }
+
+    @Test
+    fun hiddenBirthdaysComeBack() {
+        fixture.phone.rows = listOf(row("Mama", "1967-02-13"))
+        open()
+        val hiddenRow = hasText(fixture.text(R.string.hidden_birthdays)) and hasClickAction()
+        compose.onNode(hiddenRow).assertDoesNotExist()
+        runBlocking {
+            fixture.contacts.setOn(true)
+            fixture.repository.setContactState(fixture.repository.events.first().single().id, ContactState.HIDDEN)
+        }
+        compose.waitFor(hiddenRow)
+        compose.onNode(hiddenRow).performClick()
+
+        compose.waitFor("Mama")
+        compose.onNodeWithText(fixture.text(R.string.show)).performClick()
+
+        compose.waitUntil(5_000) { names() == listOf("Mama") }
+        compose.waitFor(fixture.text(R.string.reminder_time))
+        compose.waitFor(hiddenRow, there = false)
     }
 
     @Test

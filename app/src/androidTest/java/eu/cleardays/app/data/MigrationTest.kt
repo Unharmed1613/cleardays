@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.cleardays.app.core.ContactLink
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -38,7 +39,7 @@ class MigrationTest {
                     "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen')",
             )
         }
-        helper.runMigrationsAndValidate(NAME, 3, true).close()
+        helper.runMigrationsAndValidate(NAME, 4, true).close()
 
         assertEquals(listOf(mama), readAsTheApp())
     }
@@ -51,9 +52,23 @@ class MigrationTest {
                     "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen', 1)",
             )
         }
-        helper.runMigrationsAndValidate(NAME, 3, true).close()
+        helper.runMigrationsAndValidate(NAME, 4, true).close()
 
         assertEquals(listOf(mama.copy(pinned = true)), readAsTheApp())
+    }
+
+    @Test
+    fun eventsOfVersion3Survive() {
+        helper.createDatabase(NAME, 3).use {
+            it.execSQL(
+                "INSERT INTO event (id, type, name, day, month, year, unit, countFirstDay, carryOn, reminders, color, symbol, note, pinned, " +
+                    "contactId, contactKey, contactState) " +
+                    "VALUES (7, 'BIRTHDAY', 'Mama', 29, 2, NULL, 'WEEKS', 0, 0, '1,7', 'pink', 'cake', 'Blumen', 0, 5, 'key5', 'FOLLOWING')",
+            )
+        }
+        helper.runMigrationsAndValidate(NAME, 4, true).close()
+
+        assertEquals(listOf(mama.copy(contact = ContactLink(5, "key5"))), readAsTheApp())
     }
 
     private val mama = Event(

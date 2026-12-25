@@ -14,11 +14,12 @@ interface BackupSource {
     suspend fun write(): ByteArray
 }
 
-/** Turns everything in the app into one file and back. */
+/** Turns everything in the app into one file and back. After an import, [onImported] looks at the phone's contacts anew. */
 class Backups(
     private val repository: EventRepository,
     private val settings: Settings,
     private val now: () -> ZonedDateTime,
+    private val onImported: suspend () -> Unit,
 ) : BackupSource {
     override suspend fun isEmpty(): Boolean = repository.all().isEmpty()
 
@@ -39,5 +40,6 @@ class Backups(
         }
         // Last, as this one also plans the reminders.
         repository.exchange { planImport(it, content.events, mode, contactsOn).run { write to delete } }
+        onImported()
     }
 }

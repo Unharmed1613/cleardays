@@ -47,4 +47,12 @@ class ImportTest {
         assertEquals(ContactState.HIDDEN, state(ContactState.HIDDEN, on = false))
         assertEquals(ContactState.LOST, state(ContactState.LOST, on = true))
     }
+
+    @Test
+    fun anOwnBirthdayStaysWithoutItsContact() {
+        val own = event(EventType.BIRTHDAY, "1967-02-13", contact = ContactState.FOLLOWING, id = 0)
+            .run { copy(contact = contact!!.copy(own = true)) }
+        assertEquals(listOf(own.copy(contact = null)), planImport(emptyList(), listOf(own), ImportMode.REPLACE, contactsOn = false).write)
+        assertEquals(listOf(own), planImport(emptyList(), listOf(own), ImportMode.REPLACE, contactsOn = true).write)
+    }
 }

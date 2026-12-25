@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class UndoKind { DELETED, CARRIED_ON }
+enum class UndoKind { DELETED, CARRIED_ON, HIDDEN, KEPT }
 
 /** One offer at a time; [undo] saves the event as it was before. */
 class Undo(private val repository: EventRepository) {

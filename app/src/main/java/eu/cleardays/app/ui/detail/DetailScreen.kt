@@ -1,5 +1,9 @@
 package eu.cleardays.app.ui.detail
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.provider.ContactsContract.Contacts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -27,17 +32,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
+import eu.cleardays.app.core.ContactLink
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.core.Span
 import eu.cleardays.app.core.isArchived
+import eu.cleardays.app.core.isLost
 import eu.cleardays.app.core.nextDate
 import eu.cleardays.app.core.spanOn
 import eu.cleardays.app.ui.EventBadge
 import eu.cleardays.app.ui.MoreMenu
 import eu.cleardays.app.ui.Subscreen
+import eu.cleardays.app.ui.archivedText
 import eu.cleardays.app.ui.eventDateText
-import eu.cleardays.app.ui.expiredText
 import eu.cleardays.app.ui.numberAndUnit
 import eu.cleardays.app.ui.reminderChoiceText
 import eu.cleardays.app.ui.spanParts
@@ -57,13 +65,17 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
         actions = {
             if (shown != null) {
                 TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
+                val context = LocalContext.current
                 val pinned = shown.event.pinned
+                val contact = shown.event.contact?.takeIf { it.state == ContactState.FOLLOWING }
                 MoreMenu(
                     listOfNotNull(
                         // The archive has no sections to stand above.
                         (stringResource(if (pinned) R.string.unpin else R.string.pin) to { viewModel.setPinned(!pinned) })
                             .takeUnless { shown.event.isArchived(shown.today) },
-                        stringResource(R.string.delete) to viewModel::delete,
+                        contact?.let { stringResource(R.string.open_contact) to { openContact(context, it) } },
+                        if (contact != null) stringResource(R.string.hide) to viewModel::hide
+                        else stringResource(R.string.delete) to viewModel::delete,
                     ),
                 )
             }
@@ -77,7 +89,7 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
                     .padding(padding)
                     .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 32.dp),
             ) {
-                Summary(shown.event, shown.today, viewModel::carryOn)
+                Summary(shown.event, shown.today, viewModel::carryOn, viewModel::keep)
                 if (shown.event.note.isNotBlank()) Fact(R.string.note, shown.event.note)
                 Reminders(shown.event, shown.today)
             }
@@ -85,8 +97,16 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onEdit: () -> U
     }
 }
 
+private fun openContact(context: Context, contact: ContactLink) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Contacts.getLookupUri(contact.id, contact.key)))
+    } catch (_: ActivityNotFoundException) {
+        // Without an app for contacts there is nothing to open.
+    }
+}
+
 @Composable
-private fun Summary(event: Event, today: LocalDate, onCarryOn: () -> Unit) {
+private fun Summary(event: Event, today: LocalDate, onCarryOn: () -> Unit, onKeep: () -> Unit) {
     val res = LocalResources.current
     val archived = event.isArchived(today)
     Column(
@@ -103,7 +123,7 @@ private fun Summary(event: Event, today: LocalDate, onCarryOn: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         val date =
-            if (archived) expiredText(res, event, today)
+            if (archived) archivedText(res, event, today)
             else listOfNotNull(
                 eventDateText(res, event, today),
                 event.nextDate(today)?.let { yearsText(res, event, it) },
@@ -116,8 +136,11 @@ private fun Summary(event: Event, today: LocalDate, onCarryOn: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         if (archived) {
-            FilledTonalButton(onClick = onCarryOn, modifier = Modifier.padding(top = 24.dp)) {
-                Text(stringResource(R.string.carry_on))
+            FilledTonalButton(
+                onClick = if (event.isLost) onKeep else onCarryOn,
+                modifier = Modifier.padding(top = 24.dp),
+            ) {
+                Text(stringResource(if (event.isLost) R.string.keep_birthday else R.string.carry_on))
             }
         }
     }

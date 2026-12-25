@@ -2,10 +2,12 @@ package eu.cleardays.app.backup
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import eu.cleardays.app.core.ContactLink
 import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.ui.Fixture
+import eu.cleardays.app.ui.row
 import java.io.File
 import java.time.LocalTime
 import kotlinx.coroutines.flow.first
@@ -64,12 +66,33 @@ class BackupsTest {
     fun birthdaysFromContactsStayHiddenWhereContactsAreOff() = runBlocking {
         val key = """{"id":5,"key":"k","state":"FOLLOWING"}"""
         fixture.add(EventType.BIRTHDAY, "Mama", EventDate(13, 2, 1967)) {
-            copy(contact = eu.cleardays.app.core.ContactLink(5, key, ContactState.FOLLOWING))
+            copy(contact = ContactLink(5, key, ContactState.FOLLOWING))
         }
         val file = fixture.backups.write()
         fixture.backups.import(fixture.backups.read(file), ImportMode.REPLACE)
         assertEquals(ContactState.OFF, fixture.repository.all().single().contact?.state)
         assertEquals(key, fixture.repository.all().single().contact?.key)
+    }
+
+    @Test
+    fun birthdaysFindTheirContactsOnTheNewPhone() = runBlocking {
+        fixture.phone.rows = listOf(row("Mama", "1967-02-13", id = 5), row("Opa", "1930-05-01", id = 6))
+        fixture.contacts.setOn(true)
+        val file = fixture.backups.write()
+        val other = Fixture()
+        try {
+            // There, Mama has another key, and Opa is missing.
+            other.phone.rows = listOf(row("Mama", "1967-02-13", id = 40))
+            other.contacts.setOn(true)
+            other.backups.import(other.backups.read(file), ImportMode.REPLACE)
+            val links = other.repository.all().associate { it.name to it.contact }
+            assertEquals(ContactLink(40, "key40"), links["Mama"])
+            assertEquals(ContactState.LOST, links["Opa"]?.state)
+            assertEquals(2, links.size)
+            assertEquals(2, other.repository.all().size)
+        } finally {
+            other.close()
+        }
     }
 
     @Test

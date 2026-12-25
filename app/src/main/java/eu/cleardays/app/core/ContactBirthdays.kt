@@ -52,19 +52,23 @@ fun followContacts(
 
 /** The events to write when birthdays from contacts are switched off. What the user added stays with them. */
 fun switchedOff(stored: List<Event>): List<Event> =
-    stored.filter { it.contact?.state == ContactState.FOLLOWING }.map { it.inState(ContactState.OFF) }
+    stored.filter { it.contact?.state == ContactState.FOLLOWING }.map { it.leaving(ContactState.OFF) }
 
 private fun Event.following(birthday: ContactBirthday): Event {
     val state = if (contact?.state == ContactState.HIDDEN) ContactState.HIDDEN else ContactState.FOLLOWING
-    return copy(name = birthday.name, date = birthday.date, contact = ContactLink(birthday.contactId, birthday.key, state))
+    // Without a link so far, it was entered by hand.
+    val link = ContactLink(birthday.contactId, birthday.key, state, own = contact?.own ?: true)
+    return copy(name = birthday.name, date = birthday.date, contact = link)
 }
 
 private fun Event.withoutContact(): Event = when (contact?.state) {
-    ContactState.FOLLOWING, ContactState.OFF -> inState(ContactState.LOST)
+    ContactState.FOLLOWING, ContactState.OFF -> leaving(ContactState.LOST)
     ContactState.HIDDEN, ContactState.LOST, null -> this
 }
 
-private fun Event.inState(state: ContactState) = copy(contact = contact!!.copy(state = state))
+/** The user's own birthday stays as it is and only loses its link. */
+private fun Event.leaving(state: ContactState): Event =
+    copy(contact = contact!!.takeUnless { it.own }?.copy(state = state))
 
 /** For a birthday entered by hand. A year that the contact does not have must not get lost. */
 private fun Event.isSamePerson(birthday: ContactBirthday): Boolean =
