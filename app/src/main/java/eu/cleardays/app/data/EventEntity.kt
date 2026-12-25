@@ -36,6 +36,8 @@ data class EventEntity(
     val contactKey: String?,
     /** The name of a [ContactState]. */
     val contactState: String?,
+    /** Entered by hand and linked later. */
+    @ColumnInfo(defaultValue = "0") val contactOwn: Boolean,
 )
 
 internal fun EventEntity.toEvent() = Event(
@@ -51,7 +53,7 @@ internal fun EventEntity.toEvent() = Event(
     symbolKey = symbol,
     note = note,
     pinned = pinned,
-    contact = contactState?.let { ContactLink(contactId!!, contactKey!!, ContactState.valueOf(it)) },
+    contact = contactState?.let { ContactLink(contactId!!, contactKey!!, ContactState.valueOf(it), contactOwn) },
 )
 
 internal fun Event.toEntity() = EventEntity(
@@ -72,4 +74,5 @@ internal fun Event.toEntity() = EventEntity(
     contactId = contact?.id,
     contactKey = contact?.key,
     contactState = contact?.state?.name,
+    contactOwn = contact?.own ?: false,
 )

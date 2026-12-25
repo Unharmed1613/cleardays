@@ -292,13 +292,13 @@ class EditScreenTest {
         first.edit {
             withType(EventType.BIRTHDAY).copy(
                 name = "Mama", date = EventDate(13, 2, null), unit = CountUnit.YEARS, reminders = setOf(1, 7), note = "a\nb",
-                pinned = true, contact = ContactLink(3, "key"),
+                pinned = true, contact = ContactLink(3, "key", own = true),
             )
         }
         val second = EditViewModel(fixture.repository, fixture.today, saved, 0) { true }
         assertEquals(first.draft, second.draft)
         assertTrue(second.draft.pinned)
-        assertEquals(ContactLink(3, "key"), second.draft.contact)
+        assertEquals(ContactLink(3, "key", own = true), second.draft.contact)
     }
 
     @Test

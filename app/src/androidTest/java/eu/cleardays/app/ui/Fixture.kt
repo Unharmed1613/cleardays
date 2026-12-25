@@ -156,10 +156,14 @@ class FakeContacts : ContactSource {
     @Volatile
     var failure: Exception? = null
 
+    @Volatile
+    var lookupFailure: Exception? = null
+
     override suspend fun rows(): List<ContactRow> = failure?.let { throw it } ?: rows
 
     override suspend fun find(link: ContactLink): Long? {
         lookedUp += link.key
+        lookupFailure?.let { throw it }
         return moved[link.key]
     }
 }

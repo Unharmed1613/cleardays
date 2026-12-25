@@ -5,6 +5,7 @@ import eu.cleardays.app.core.ContactLink
 import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
+import eu.cleardays.app.core.EventType
 import eu.cleardays.app.ui.Fixture
 import eu.cleardays.app.ui.row
 import kotlinx.coroutines.flow.first
@@ -63,6 +64,29 @@ class ContactSyncTest {
         assertEquals(emptyList<Event>(), stored())
 
         fixture.contacts.setOn(true)
+        assertEquals(listOf(event), stored())
+    }
+
+    @Test
+    fun aBirthdayEnteredByHandStaysWhenSwitchedOff() = runBlocking {
+        val own = fixture.add(EventType.BIRTHDAY, "Mama", EventDate(13, 2, 1967)) { copy(note = "Blumen") }
+        phone.rows = listOf(row("Mama", "1967-02-13"))
+
+        fixture.contacts.setOn(true)
+        assertEquals(listOf(own.copy(contact = ContactLink(5, "key5", own = true))), stored())
+
+        fixture.contacts.setOn(false)
+        assertEquals(listOf(own), stored())
+    }
+
+    @Test
+    fun aFailureWhileLookingUpChangesNothing() = runBlocking {
+        val event = switchOnWithNote()
+        phone.rows = listOf(row("Mutti", "1967-02-13", 7))
+        phone.lookupFailure = IllegalStateException("no answer")
+
+        fixture.contacts.refresh()
+
         assertEquals(listOf(event), stored())
     }
 

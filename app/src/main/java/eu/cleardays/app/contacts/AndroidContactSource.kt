@@ -3,6 +3,8 @@ package eu.cleardays.app.contacts
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.Cursor
+import android.net.Uri
 import android.os.CancellationSignal
 import android.provider.ContactsContract.CommonDataKinds.Event
 import android.provider.ContactsContract.Contacts
@@ -25,20 +27,34 @@ class AndroidContactSource(private val context: Context) : ContactSource {
     override suspend fun rows(): List<ContactRow> = reading { signal ->
         val columns = arrayOf(Data._ID, Data.CONTACT_ID, Data.LOOKUP_KEY, Data.DISPLAY_NAME_PRIMARY, Event.START_DATE)
         val birthdays = "${Data.MIMETYPE} = '${Event.CONTENT_ITEM_TYPE}' AND ${Event.TYPE} = ${Event.TYPE_BIRTHDAY}"
-        val cursor = context.contentResolver.query(Data.CONTENT_URI, columns, birthdays, null, Data._ID, signal)
-        checkNotNull(cursor) { "No answer from the contacts" }.use {
-            buildList {
-                while (it.moveToNext()) {
-                    // Without a key there is nothing to follow; Android gives one to every contact.
-                    val key = it.getString(2) ?: continue
-                    add(ContactRow(it.getLong(0), it.getLong(1), key, it.getString(3), it.getString(4)))
-                }
-            }
+        query(Data.CONTENT_URI, columns, birthdays, Data._ID, signal) {
+            // Without a key there is nothing to follow; Android gives one to every contact.
+            val key = it.getString(2) ?: return@query null
+            ContactRow(it.getLong(0), it.getLong(1), key, it.getString(3), it.getString(4))
         }
     }
 
-    override suspend fun find(link: ContactLink): Long? = withContext(Dispatchers.IO) {
-        Contacts.lookupContact(context.contentResolver, Contacts.getLookupUri(link.id, link.key))?.lastPathSegment?.toLong()
+    // Contacts.lookupContact would answer null for a contact that is gone and for contacts that do not answer.
+    override suspend fun find(link: ContactLink): Long? = reading { signal ->
+        query(Contacts.getLookupUri(link.id, link.key), arrayOf(Contacts._ID), null, null, signal) { it.getLong(0) }.firstOrNull()
+    }
+
+    /** Throws unless every row was read. */
+    private fun <T : Any> query(
+        uri: Uri,
+        columns: Array<String>,
+        where: String?,
+        order: String?,
+        signal: CancellationSignal,
+        read: (Cursor) -> T?,
+    ): List<T> {
+        val cursor = context.contentResolver.query(uri, columns, where, null, order, signal)
+        return checkNotNull(cursor) { "No answer from the contacts" }.use {
+            buildList {
+                while (it.moveToNext()) read(it)?.let(::add)
+                check(it.isAfterLast) { "The contacts broke off" }
+            }
+        }
     }
 
     /** Throws when it takes too long. */

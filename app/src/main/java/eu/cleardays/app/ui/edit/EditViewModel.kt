@@ -130,6 +130,7 @@ private const val PINNED = "pinned"
 private const val CONTACT_ID = "contactId"
 private const val CONTACT_KEY = "contactKey"
 private const val CONTACT_STATE = "contactState"
+private const val CONTACT_OWN = "contactOwn"
 private const val EXPIRED_DATE = "expiredDate"
 private const val EVENT_ID = "eventId"
 
@@ -149,6 +150,7 @@ private fun SavedStateHandle.keep(draft: EditDraft) {
     this[CONTACT_ID] = draft.contact?.id
     this[CONTACT_KEY] = draft.contact?.key
     this[CONTACT_STATE] = draft.contact?.state?.name
+    this[CONTACT_OWN] = draft.contact?.own
     this[EXPIRED_DATE] = draft.expiredDate?.toNumbers()
 }
 
@@ -176,7 +178,12 @@ private fun SavedStateHandle.draft(): EditDraft? {
 
 private fun SavedStateHandle.contact(): ContactLink? {
     val state = ContactState.entries.firstOrNull { it.name == get<String>(CONTACT_STATE) } ?: return null
-    return ContactLink(get<Long>(CONTACT_ID) ?: return null, get<String>(CONTACT_KEY) ?: return null, state)
+    return ContactLink(
+        id = get<Long>(CONTACT_ID) ?: return null,
+        key = get<String>(CONTACT_KEY) ?: return null,
+        state = state,
+        own = get<Boolean>(CONTACT_OWN) ?: false,
+    )
 }
 
 private fun EventDate.toNumbers(): IntArray = listOfNotNull(day, month, year).toIntArray()
