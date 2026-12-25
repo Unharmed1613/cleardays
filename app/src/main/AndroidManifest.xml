@@ -3,6 +3,8 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Only for birthdays, and only when the user switches them on. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <!-- Backup is on without exclusions: the database and the settings both belong to it, until the app has its own. -->
     <application
@@ -44,6 +46,11 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/event_widget" />
         </receiver>
+
+        <service
+            android:name=".contacts.ContactsJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
             android:name=".widget.NextDayReceiver"

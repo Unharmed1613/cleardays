@@ -29,6 +29,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.R
+import eu.cleardays.app.core.ContactLink
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -222,6 +224,52 @@ class EditScreenTest {
     }
 
     @Test
+    fun aContactBirthdayKeepsNameAndDate() {
+        val event = fixture.addContact("Mama", EventDate(13, 2, 1967))
+        openStored(event)
+        compose.waitFor(text(R.string.from_contacts))
+        compose.onNodeWithText("Mama").assertExists()
+        compose.onNodeWithText("1967", substring = true).assertExists()
+        for (label in listOf(R.string.name, R.string.day, R.string.month, R.string.year_optional)) {
+            field(label).assertDoesNotExist()
+        }
+        compose.onNode(hasText(text(R.string.countdown)) and isSelectable()).assertDoesNotExist()
+
+        field(R.string.note).performScrollTo().performTextInput("Blumen")
+        save()
+
+        compose.waitFor(hasText(text(R.string.edit)))
+        assertEquals(event.copy(note = "Blumen"), stored().single())
+    }
+
+    @Test
+    fun aContactThatChangesMeanwhile() {
+        fixture.phone.rows = listOf(row("Mama", "1967-02-13"))
+        runBlocking { fixture.contacts.setOn(true) }
+        openStored(stored().single())
+        field(R.string.note).performScrollTo().performTextInput("Blumen")
+
+        fixture.phone.rows = listOf(row("Mutti", "1968-02-14"))
+        runBlocking { fixture.contacts.refresh() }
+        save()
+
+        compose.waitFor(hasText(text(R.string.edit)))
+        with(stored().single()) { assertEquals(Triple("Mutti", EventDate(14, 2, 1968), "Blumen"), Triple(name, date, note)) }
+    }
+
+    @Test
+    fun aBirthdayHiddenMeanwhileStaysHidden() {
+        val event = fixture.addContact("Mama", EventDate(13, 2, 1967))
+        openStored(event)
+        field(R.string.note).performScrollTo().performTextInput("Blumen")
+        runBlocking { fixture.repository.setContactState(event.id, ContactState.HIDDEN) }
+        save()
+
+        compose.waitFor(text(R.string.no_events))
+        assertEquals(emptyList<Event>(), stored())
+    }
+
+    @Test
     fun turningTheDeviceKeepsTheInput() {
         val restoration = StateRestorationTester(compose)
         restoration.setContent { ClearDaysTheme { AppNavigation(null, {}, fixture) } }
@@ -244,12 +292,13 @@ class EditScreenTest {
         first.edit {
             withType(EventType.BIRTHDAY).copy(
                 name = "Mama", date = EventDate(13, 2, null), unit = CountUnit.YEARS, reminders = setOf(1, 7), note = "a\nb",
-                pinned = true,
+                pinned = true, contact = ContactLink(3, "key"),
             )
         }
         val second = EditViewModel(fixture.repository, fixture.today, saved, 0) { true }
         assertEquals(first.draft, second.draft)
         assertTrue(second.draft.pinned)
+        assertEquals(ContactLink(3, "key"), second.draft.contact)
     }
 
     @Test

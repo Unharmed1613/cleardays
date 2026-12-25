@@ -6,7 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import eu.cleardays.app.core.ContactLink
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.CountUnit
+import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.core.settledOn
@@ -99,9 +102,15 @@ class EditViewModel(
         // A countdown that has carried on is stored as days since from here on.
         val event = draft.toEvent().settledOn(today)
         viewModelScope.launch {
-            repository.save(event)
+            if (event.contact == null) repository.save(event) else saveFromContact(event)
             finished = true
         }
+    }
+
+    /** The contact may have changed since the form was opened, or the birthday may have been hidden. */
+    private suspend fun saveFromContact(event: Event) {
+        val stored = repository.event(id).first() ?: return
+        repository.save(event.copy(name = stored.name, date = stored.date, contact = stored.contact))
     }
 }
 
@@ -118,6 +127,9 @@ private const val COLOR = "color"
 private const val SYMBOL = "symbol"
 private const val NOTE = "note"
 private const val PINNED = "pinned"
+private const val CONTACT_ID = "contactId"
+private const val CONTACT_KEY = "contactKey"
+private const val CONTACT_STATE = "contactState"
 private const val EXPIRED_DATE = "expiredDate"
 private const val EVENT_ID = "eventId"
 
@@ -134,6 +146,9 @@ private fun SavedStateHandle.keep(draft: EditDraft) {
     this[SYMBOL] = draft.symbolKey
     this[NOTE] = draft.note
     this[PINNED] = draft.pinned
+    this[CONTACT_ID] = draft.contact?.id
+    this[CONTACT_KEY] = draft.contact?.key
+    this[CONTACT_STATE] = draft.contact?.state?.name
     this[EXPIRED_DATE] = draft.expiredDate?.toNumbers()
 }
 
@@ -154,8 +169,14 @@ private fun SavedStateHandle.draft(): EditDraft? {
         symbolKey = get<String>(SYMBOL) ?: start.symbolKey,
         note = get<String>(NOTE) ?: start.note,
         pinned = get<Boolean>(PINNED) ?: start.pinned,
+        contact = contact(),
         expiredDate = get<IntArray>(EXPIRED_DATE)?.toEventDate(),
     )
+}
+
+private fun SavedStateHandle.contact(): ContactLink? {
+    val state = ContactState.entries.firstOrNull { it.name == get<String>(CONTACT_STATE) } ?: return null
+    return ContactLink(get<Long>(CONTACT_ID) ?: return null, get<String>(CONTACT_KEY) ?: return null, state)
 }
 
 private fun EventDate.toNumbers(): IntArray = listOfNotNull(day, month, year).toIntArray()

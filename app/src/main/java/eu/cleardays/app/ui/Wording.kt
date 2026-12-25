@@ -7,8 +7,10 @@ import androidx.annotation.StringRes
 import eu.cleardays.app.R
 import eu.cleardays.app.core.DueReminder
 import eu.cleardays.app.core.Event
+import eu.cleardays.app.core.EventDate
 import eu.cleardays.app.core.EventType
 import eu.cleardays.app.core.Span
+import eu.cleardays.app.core.isLost
 import eu.cleardays.app.core.nextDate
 import eu.cleardays.app.core.originalDate
 import eu.cleardays.app.core.yearsAt
@@ -30,11 +32,8 @@ fun spanText(res: Resources, span: Span): String =
     if (span.isZero) res.getString(R.string.today) else spanParts(res, span).joinToString(", ")
 
 /** With the weekday, and with the year when it is not this one. */
-fun dateText(res: Resources, date: LocalDate, today: LocalDate, alwaysYear: Boolean): String {
-    val skeleton = if (alwaysYear || date.year != today.year) "EEEdMy" else "EEEdM"
-    val pattern = DateFormat.getBestDateTimePattern(res.locale, skeleton)
-    return DateTimeFormatter.ofPattern(pattern, res.locale).format(date)
-}
+fun dateText(res: Resources, date: LocalDate, today: LocalDate, alwaysYear: Boolean): String =
+    date.inWords(res, if (alwaysYear || date.year != today.year) "EEEdMy" else "EEEdM")
 
 fun reminderText(res: Resources, due: DueReminder, today: LocalDate): String {
     val event = due.event
@@ -86,6 +85,17 @@ fun reminderChoiceText(res: Resources, daysBefore: Int): String =
     if (daysBefore == 0) res.getString(R.string.on_the_day)
     else res.getQuantityString(R.plurals.days_before, daysBefore, daysBefore)
 
-/** For an archived countdown. */
-fun expiredText(res: Resources, event: Event, today: LocalDate): String =
-    res.getString(R.string.expired_on, dateText(res, event.originalDate!!, today, alwaysYear = false))
+/** Why an event is in the archive. */
+fun archivedText(res: Resources, event: Event, today: LocalDate): String =
+    if (event.isLost) res.getString(R.string.contact_lost)
+    else res.getString(R.string.expired_on, dateText(res, event.originalDate!!, today, alwaysYear = false))
+
+/** The date of birth in words, "13. Februar 1967", or without a year when it is unknown. */
+fun birthdayText(res: Resources, date: EventDate): String =
+    // In a leap year, as 29 February has to be possible.
+    LocalDate.of(date.year ?: 2000, date.month, date.day).inWords(res, if (date.year == null) "dMMMM" else "dMMMMy")
+
+private fun LocalDate.inWords(res: Resources, skeleton: String): String {
+    val pattern = DateFormat.getBestDateTimePattern(res.locale, skeleton)
+    return DateTimeFormatter.ofPattern(pattern, res.locale).format(this)
+}

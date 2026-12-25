@@ -1,5 +1,6 @@
 package eu.cleardays.app.ui.edit
 
+import eu.cleardays.app.core.ContactLink
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.DateProblem
 import eu.cleardays.app.core.Event
@@ -48,6 +49,23 @@ class EditDraftTest {
         assertNull(draft.suggestedType(today))
         assertNull(draft.copy(date = null).suggestedType(today))
         assertNull(draft.copy(date = EventDate(31, 4, 2027)).suggestedType(today))
+    }
+
+    @Test
+    fun theContactSurvivesTheForm() {
+        val birthday = countdown.copy(type = BIRTHDAY, contact = ContactLink(3, "key"))
+        assertEquals(birthday, draftOf(birthday, today).toEvent())
+    }
+
+    @Test
+    fun aContactsDateIsNotChecked() {
+        val due = draft.copy(type = BIRTHDAY, date = EventDate(1, 5, 2027))
+        assertEquals(DateProblem.IS_FUTURE, due.dateProblem(today))
+
+        val fromContact = due.copy(contact = ContactLink(3, "key"))
+        assertNull(fromContact.dateProblem(today))
+        assertNull(fromContact.suggestedType(today))
+        assertTrue(fromContact.canSave(today))
     }
 
     @Test

@@ -50,6 +50,8 @@ import eu.cleardays.app.ui.edit.EditViewModel
 import eu.cleardays.app.ui.list.ListScreen
 import eu.cleardays.app.ui.list.ListViewModel
 import eu.cleardays.app.ui.settings.AboutScreen
+import eu.cleardays.app.ui.settings.HiddenBirthdaysScreen
+import eu.cleardays.app.ui.settings.HiddenBirthdaysViewModel
 import eu.cleardays.app.ui.settings.SettingsScreen
 import eu.cleardays.app.ui.settings.SettingsViewModel
 import eu.cleardays.app.ui.welcome.WelcomeScreen
@@ -61,6 +63,7 @@ private const val DETAIL = "detail"
 private const val ARCHIVE = "archive"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
+private const val HIDDEN = "hidden"
 private const val WELCOME = "welcome"
 private const val EDIT = "edit"
 private const val ID = "id"
@@ -139,18 +142,26 @@ fun AppNavigation(
                 ArchiveScreen(model, onBack = { nav.close(entry) }, onOpen = { nav.open(entry, "$DETAIL/$it") })
             }
             composable(SETTINGS) { entry ->
-                val model = viewModel { SettingsViewModel(services.settings, services.reminders) }
+                val model = viewModel { services.settingsViewModel() }
                 SettingsScreen(
                     model,
                     notificationsAllowed = { services.notificationsAllowed },
+                    contactsAllowed = { services.contactsAllowed },
                     onBack = { nav.close(entry) },
+                    onHidden = { nav.open(entry, HIDDEN) },
                     onAbout = { nav.open(entry, ABOUT) },
                 )
             }
             composable(ABOUT) { entry -> AboutScreen(onBack = { nav.close(entry) }) }
+            composable(HIDDEN) { entry ->
+                val model = viewModel { HiddenBirthdaysViewModel(services.repository, services.contacts) }
+                HiddenBirthdaysScreen(model, onBack = { nav.close(entry) })
+            }
             composable(WELCOME) {
                 WelcomeScreen(
+                    viewModel { services.settingsViewModel() },
                     notificationsAllowed = { services.notificationsAllowed },
+                    contactsAllowed = { services.contactsAllowed },
                     onDone = {
                         scope.launch {
                             services.settings.setWelcomeDone()
@@ -173,6 +184,8 @@ fun AppNavigation(
         )
     }
 }
+
+private fun Services.settingsViewModel() = SettingsViewModel(settings, reminders, contacts, repository)
 
 private val NavBackStackEntry.eventId: Long get() = arguments?.getLong(ID) ?: 0
 
@@ -206,6 +219,8 @@ private fun UndoBar(undo: Undo, modifier: Modifier) {
         val text = when (shown.kind) {
             UndoKind.DELETED -> R.string.event_deleted
             UndoKind.CARRIED_ON -> R.string.carried_on
+            UndoKind.HIDDEN -> R.string.event_hidden
+            UndoKind.KEPT -> R.string.birthday_kept
         }
         val answer = host.showSnackbar(
             message = res.getString(text, shown.before.name),

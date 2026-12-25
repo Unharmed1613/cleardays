@@ -98,6 +98,11 @@
     <string name="this_week">Diese Woche</string>
     <string name="later">Später</string>
     <string name="days_since">Tage seit</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">%d weiterer Geburtstag</item>
+        <item quantity="other">%d weitere Geburtstage</item>
+    </plurals>
     <string name="add_event">Ereignis anlegen</string>
     <string name="no_events">Noch keine Ereignisse. Lege den ersten Tag an, der dir wichtig ist.</string>
     <string name="nothing_ahead">Gerade steht nichts an.</string>
@@ -113,7 +118,14 @@
     <string name="event_deleted">„%1$s“ gelöscht</string>
     <string name="carried_on">„%1$s“ zählt jetzt als Tage seit</string>
 
+    <string name="event_hidden">„%1$s“ ausgeblendet</string>
+    <string name="birthday_kept">„%1$s“ ist jetzt ein eigener Geburtstag</string>
+
     <!-- Event and archive -->
+    <string name="hide">Ausblenden</string>
+    <string name="open_contact">Kontakt öffnen</string>
+    <string name="contact_lost">Nicht mehr in den Kontakten</string>
+    <string name="keep_birthday">Als eigenen Geburtstag behalten</string>
     <string name="pin">Oben anpinnen</string>
     <string name="unpin">Nicht mehr anpinnen</string>
     <string name="edit">Bearbeiten</string>
@@ -126,7 +138,7 @@
     </plurals>
     <string name="expired_on">Abgelaufen am %1$s</string>
     <string name="carry_on">Als Tage seit weiterzählen</string>
-    <string name="archive_empty">Countdowns kommen am Tag nach ihrem Datum hierher.</string>
+    <string name="archive_empty">Countdowns kommen am Tag nach ihrem Datum hierher, Geburtstage, wenn ihr Kontakt gelöscht ist.</string>
 
     <!-- Widget -->
     <string name="widget_name">Ereignis</string>
@@ -138,6 +150,7 @@
     <string name="choose_event">Ereignis auswählen</string>
 
     <!-- Add and edit -->
+    <string name="from_contacts">Name und Datum kommen aus den Kontakten.</string>
     <string name="new_event">Neues Ereignis</string>
     <string name="edit_event">Ereignis bearbeiten</string>
     <string name="save">Speichern</string>
@@ -182,6 +195,9 @@
     <string name="welcome_text">Countdowns, Tage seit, Geburtstage und Jahrestage in einer Liste. Ohne Werbung, ohne Konto und ohne Internetzugriff.</string>
     <string name="notifications">Benachrichtigungen</string>
     <string name="notifications_why">Damit cleardays dich an deine Tage erinnern kann.</string>
+    <string name="contacts">Kontakte</string>
+    <string name="contacts_why">Damit Geburtstage aus deinen Kontakten hier erscheinen. cleardays liest sie nur.</string>
+    <string name="birthday_reminders_why">Schalte es aus, wenn dich schon eine andere App erinnert.</string>
     <string name="allow">Erlauben</string>
     <string name="allowed">Erlaubt</string>
     <string name="done">Fertig</string>
@@ -191,11 +207,20 @@
     <string name="reminder_time">Uhrzeit der Erinnerungen</string>
     <string name="birthday_reminders">An Geburtstage erinnern</string>
     <string name="birthday_reminders_hint">Aus heißt: Kein Geburtstag meldet sich. Deine Auswahl je Ereignis bleibt gespeichert.</string>
+    <string name="contact_birthdays">Geburtstage aus den Kontakten</string>
+    <string name="contact_birthdays_hint">Name und Datum folgen dem Kontakt.</string>
+    <string name="contacts_off">cleardays darf die Kontakte nicht lesen. Die Geburtstage bleiben auf dem letzten Stand.</string>
+    <string name="hidden_birthdays">Ausgeblendete Geburtstage</string>
+    <string name="show">Einblenden</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">Bei %d Kontakt fehlt der Name oder das Datum ist nicht lesbar.</item>
+        <item quantity="other">Bei %d Kontakten fehlt der Name oder das Datum ist nicht lesbar.</item>
+    </plurals>
     <string name="about">Über cleardays</string>
     <string name="version">Version %1$s</string>
     <string name="license">Lizenz</string>
     <string name="license_text">Der Quellcode ist öffentlich, damit ihn alle ansehen und prüfen können. Er ist nicht Open Source: Jede andere Nutzung braucht eine schriftliche Erlaubnis. © 2026 Timo Genzen</string>
     <string name="symbols_license">Symbole: Material Symbols von Google, Apache-Lizenz 2.0</string>
     <string name="privacy">Datenschutz</string>
-    <string name="privacy_text">cleardays hat keinen Internetzugriff, keine Werbung und kein Konto. Deine Ereignisse bleiben auf diesem Gerät. Ausnahme: Ist in Android die Sicherung bei Google eingeschaltet, sichert Android sie in deinem Google-Konto. Das lässt sich in den Android-Einstellungen ausschalten.</string>
+    <string name="privacy_text">cleardays hat keinen Internetzugriff, keine Werbung und kein Konto. Deine Ereignisse bleiben auf diesem Gerät. Geburtstage aus den Kontakten liest cleardays nur, wenn du es erlaubst, und ändert dort nichts. Ausnahme: Ist in Android die Sicherung bei Google eingeschaltet, sichert Android sie in deinem Google-Konto. Das lässt sich in den Android-Einstellungen ausschalten.</string>
 </resources>

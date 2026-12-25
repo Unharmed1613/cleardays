@@ -15,6 +15,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import eu.cleardays.app.R
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.CountUnit
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.EventDate
@@ -164,6 +165,49 @@ class DetailScreenTest {
 
         compose.waitUntil(5_000) { stored().single().pinned }
         assertNull(fixture.undo.offer.value)
+    }
+
+    @Test
+    fun hidingLeadsBackAndCanBeUndone() {
+        val event = fixture.addContact("Mama", EventDate(13, 2, 1967)) { copy(note = "Blumen", pinned = true) }
+        open(event)
+
+        openMenu()
+        compose.onNodeWithText(fixture.text(R.string.delete)).assertDoesNotExist()
+        compose.onNodeWithText(fixture.text(R.string.open_contact)).assertExists()
+        compose.onNodeWithText(fixture.text(R.string.hide)).performClick()
+
+        compose.waitFor(fixture.text(R.string.no_events))
+        assertEquals(1, runBlocking { fixture.repository.hidden.first() }.size)
+        compose.waitFor(fixture.text(R.string.event_hidden, "Mama"))
+        compose.onNodeWithText(fixture.text(R.string.undo)).performClick()
+        compose.waitFor(hasText("Mama") and hasClickAction())
+        assertEquals(listOf(event), stored())
+    }
+
+    @Test
+    fun aLostBirthdayCanBeKept() {
+        val event = fixture.addContact("Mama", EventDate(13, 2, 1967), ContactState.LOST) { copy(note = "Blumen") }
+        open(event)
+
+        exists(fixture.text(R.string.contact_lost)).assertIsDisplayed()
+        exists("53").assertDoesNotExist()
+        compose.onNodeWithText(fixture.text(R.string.carry_on)).assertDoesNotExist()
+        openMenu()
+        compose.onNodeWithText(fixture.text(R.string.delete)).assertExists()
+        for (text in listOf(R.string.hide, R.string.open_contact, R.string.pin)) {
+            compose.onNodeWithText(fixture.text(text)).assertDoesNotExist()
+        }
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        compose.waitFor(hasText(fixture.text(R.string.delete)), there = false)
+
+        compose.onNodeWithText(fixture.text(R.string.keep_birthday)).performClick()
+        compose.waitUntil(5_000) { stored() == listOf(event.copy(contact = null)) }
+        compose.waitFor("53")
+
+        compose.waitFor(fixture.text(R.string.undo))
+        compose.onNodeWithText(fixture.text(R.string.undo)).performClick()
+        compose.waitUntil(5_000) { stored() == listOf(event) }
     }
 
     @Test

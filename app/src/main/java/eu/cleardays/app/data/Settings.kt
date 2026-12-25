@@ -26,6 +26,9 @@ class Settings(private val store: DataStore<Preferences>, private val installedA
     val reminderTime: Flow<LocalTime> = read { it[REMINDER_TIME]?.let(LocalTime::parse) ?: LocalTime.of(9, 0) }
     val birthdayReminders: Flow<Boolean> = read { it[BIRTHDAY_REMINDERS] ?: true }
 
+    /** Whether birthdays come from the phone's contacts. */
+    val contactBirthdays: Flow<Boolean> = read { it[CONTACT_BIRTHDAYS] ?: false }
+
     /** Only for this installation: a permission is not restored along with the settings. */
     val welcomeDone: Flow<Boolean> = read { it[WELCOME_DONE_FOR] == installedAt }
 
@@ -42,6 +45,8 @@ class Settings(private val store: DataStore<Preferences>, private val installedA
     suspend fun setReminderTime(time: LocalTime) = write { it[REMINDER_TIME] = time.toString() }
 
     suspend fun setBirthdayReminders(on: Boolean) = write { it[BIRTHDAY_REMINDERS] = on }
+
+    suspend fun setContactBirthdays(on: Boolean) = write { it[CONTACT_BIRTHDAYS] = on }
 
     suspend fun setWelcomeDone() = write { it[WELCOME_DONE_FOR] = installedAt }
 
@@ -92,6 +97,7 @@ class Settings(private val store: DataStore<Preferences>, private val installedA
     private companion object {
         val REMINDER_TIME = stringPreferencesKey("reminder_time")
         val BIRTHDAY_REMINDERS = booleanPreferencesKey("birthday_reminders")
+        val CONTACT_BIRTHDAYS = booleanPreferencesKey("contact_birthdays")
         val WELCOME_DONE_FOR = longPreferencesKey("welcome_done_for")
         val PLANNED_AT = stringPreferencesKey("planned_at")
         val PLANNED_IDS = stringSetPreferencesKey("planned_ids")

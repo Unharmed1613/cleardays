@@ -2,6 +2,7 @@ package eu.cleardays.app.ui.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import eu.cleardays.app.core.ContactState
 import eu.cleardays.app.core.Event
 import eu.cleardays.app.core.settledOn
 import eu.cleardays.app.data.EventRepository
@@ -19,7 +20,7 @@ import kotlinx.coroutines.launch
 sealed interface DetailState {
     data object Loading : DetailState
 
-    /** Deleted, here or elsewhere. */
+    /** Deleted or hidden, here or elsewhere. */
     data object Gone : DetailState
 
     data class Shown(val event: Event, val today: LocalDate) : DetailState
@@ -41,6 +42,12 @@ class DetailViewModel(
     fun carryOn() = change(UndoKind.CARRIED_ON) { event ->
         repository.save(event.copy(carryOn = true).settledOn(today.day.value))
     }
+
+    /** For a birthday from the contacts: deleted, it would come back with the next look at them. */
+    fun hide() = change(UndoKind.HIDDEN) { repository.setContactState(id, ContactState.HIDDEN) }
+
+    /** Turns a birthday whose contact is gone into one of the user's own. */
+    fun keep() = change(UndoKind.KEPT) { event -> repository.save(event.copy(contact = null)) }
 
     fun setPinned(pinned: Boolean) {
         // Undo would write the event back as it was, and with it the old value.

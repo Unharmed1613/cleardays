@@ -38,6 +38,7 @@ class SettingsTest {
     private suspend fun assertDefaults() {
         assertEquals(LocalTime.of(9, 0), settings.reminderTime.first())
         assertEquals(true, settings.birthdayReminders.first())
+        assertEquals(false, settings.contactBirthdays.first())
         assertEquals(false, settings.welcomeDone.first())
         assertEquals(ReminderState(), settings.reminderState.first())
     }
@@ -49,10 +50,12 @@ class SettingsTest {
     fun whatIsSetIsKept() = runBlocking {
         settings.setReminderTime(LocalTime.of(18, 30))
         settings.setBirthdayReminders(false)
+        settings.setContactBirthdays(true)
         settings.setWelcomeDone()
 
         assertEquals(LocalTime.of(18, 30), settings.reminderTime.first())
         assertEquals(false, settings.birthdayReminders.first())
+        assertEquals(true, settings.contactBirthdays.first())
         assertEquals(true, settings.welcomeDone.first())
     }
 

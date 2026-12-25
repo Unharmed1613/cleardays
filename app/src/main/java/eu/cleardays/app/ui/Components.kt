@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -150,16 +151,22 @@ fun MoreMenu(entries: List<Pair<String, () -> Unit>>) {
 @Composable
 fun NotificationsOffHint(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    OffHint(R.string.notifications_off, { openNotificationSettings(context) }, modifier)
+}
+
+/** Says what does not work because something is off, with the way to turn it on. */
+@Composable
+fun OffHint(@StringRes text: Int, onTurnOn: () -> Unit, modifier: Modifier = Modifier) {
     Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = clearColors.soft) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp)) {
             Text(
-                text = stringResource(R.string.notifications_off),
+                text = stringResource(text),
                 modifier = Modifier.padding(end = 8.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 color = clearColors.body,
             )
             Box(Modifier.align(Alignment.End)) {
-                TextButton(onClick = { openNotificationSettings(context) }) {
+                TextButton(onClick = onTurnOn) {
                     Text(stringResource(R.string.turn_on), color = clearColors.mark)
                 }
             }
@@ -168,14 +175,18 @@ fun NotificationsOffHint(modifier: Modifier = Modifier) {
 }
 
 /** Not every device has the page for notifications; that of the app leads there too. */
-fun openNotificationSettings(context: Context) {
-    val details = Intent(
-        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        Uri.fromParts("package", context.packageName, null),
-    )
-    for (intent in listOf(NotificationAccess.settingsIntent(context), details)) {
+fun openNotificationSettings(context: Context) = context.openFirst(NotificationAccess.settingsIntent(context), appSettings(context))
+
+/** The system's page for the app, where permissions can be changed. */
+fun openAppSettings(context: Context) = context.openFirst(appSettings(context))
+
+private fun appSettings(context: Context) =
+    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+
+private fun Context.openFirst(vararg intents: Intent) {
+    for (intent in intents) {
         try {
-            context.startActivity(intent)
+            startActivity(intent)
             return
         } catch (_: ActivityNotFoundException) {
             // The next one, if there is one.

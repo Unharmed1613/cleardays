@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import eu.cleardays.app.contacts.AndroidContactSource
+import eu.cleardays.app.contacts.ContactSync
+import eu.cleardays.app.contacts.ContactsJob
 import eu.cleardays.app.data.EventRepository
 import eu.cleardays.app.data.EventsDb
 import eu.cleardays.app.data.Settings
@@ -33,9 +36,11 @@ interface Services {
     val reminders: Reminders
     val undo: Undo
     val widgets: Widgets
+    val contacts: ContactSync
 
     /** Read anew each time, as Android's settings can change it at any moment. */
     val notificationsAllowed: Boolean
+    val contactsAllowed: Boolean
 }
 
 class App : Application(), Services {
@@ -62,9 +67,17 @@ class App : Application(), Services {
         Widgets(repository, settings, AndroidWidgetHost(this), NextDayAlarm(this), ::now)
     }
 
+    private val contactSource by lazy { AndroidContactSource(this) }
+
+    override val contacts: ContactSync by lazy {
+        ContactSync(repository, settings, contactSource, watch = { ContactsJob.watch(this, it) })
+    }
+
     override val undo by lazy { Undo(repository) }
 
     override val notificationsAllowed: Boolean get() = NotificationAccess.allowed(this)
+
+    override val contactsAllowed: Boolean get() = contactSource.allowed
 
     override fun onCreate() {
         super.onCreate()
@@ -74,7 +87,13 @@ class App : Application(), Services {
     /** For every moment at which the day, an event or a widget may have changed unnoticed. */
     suspend fun refreshAll() {
         today.refresh()
-        refreshRemindersAndWidgets()
+        try {
+            refreshRemindersAndWidgets()
+        } finally {
+            // Last, as a slow look at the contacts must not hold up a reminder. What it changes is reported by itself.
+            ContactsJob.watch(this, contacts.isFollowing())
+            contacts.refresh()
+        }
     }
 
     private suspend fun refreshRemindersAndWidgets() {

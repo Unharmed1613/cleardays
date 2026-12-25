@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -89,6 +90,42 @@ class ListScreenTest {
             headings(),
         )
         assertEquals(1, compose.onAllNodes(hasText("Mama")).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun distantBirthdaysAreFolded() {
+        fixture.addContact("Nah", EventDate(24, 12, 1990))
+        fixture.addContact("Februar", EventDate(13, 2, 1967))
+        fixture.addContact("Juni", EventDate(1, 6, null))
+        fixture.add(EventType.BIRTHDAY, "Eigener", EventDate(1, 3, 1980))
+        fixture.add(EventType.COUNTDOWN, "April", EventDate(1, 4, 2027))
+        val names = listOf("Nah", "Februar", "Eigener", "April", "Juni")
+        fun shown() = names.filter { compose.onAllNodes(hasText(it)).fetchSemanticsNodes().isNotEmpty() }
+            .sortedBy { compose.onNode(hasText(it)).fetchSemanticsNode().boundsInRoot.top }
+        val more = fixture.context.resources.getQuantityString(R.plurals.more_birthdays, 2, 2)
+
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { ClearDaysTheme { AppNavigation(null, {}, fixture) } }
+        compose.waitFor("Nah")
+        assertEquals(listOf("Nah", "Eigener", "April"), shown())
+
+        compose.onNode(hasText(more) and hasClickAction()).performClick()
+        compose.waitFor("Juni")
+        compose.waitForIdle()
+        assertEquals(names, shown())
+        compose.onNodeWithText(more).assertDoesNotExist()
+
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitFor("Juni")
+        assertEquals(names, shown())
+    }
+
+    @Test
+    fun onlyDistantBirthdaysStillHaveTheirHeading() {
+        fixture.addContact("Juni", EventDate(1, 6, null))
+        show()
+        compose.waitFor(fixture.context.resources.getQuantityString(R.plurals.more_birthdays, 1, 1))
+        assertEquals(listOf(R.string.app_name, R.string.later).map { fixture.text(it) }, headings())
     }
 
     @Test

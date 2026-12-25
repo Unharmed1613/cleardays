@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import eu.cleardays.app.R
 import eu.cleardays.app.ui.Subscreen
-import eu.cleardays.app.ui.expiredText
+import eu.cleardays.app.ui.archivedText
 import eu.cleardays.app.ui.list.EventCard
 import eu.cleardays.app.ui.theme.clearColors
 
@@ -37,7 +37,7 @@ fun ArchiveScreen(viewModel: ArchiveViewModel, onBack: () -> Unit, onOpen: (Long
                 items(shown.events, key = { it.id }) { event ->
                     EventCard(
                         event = event,
-                        details = expiredText(res, event, shown.today),
+                        details = archivedText(res, event, shown.today),
                         onOpen = { onOpen(event.id) },
                         modifier = Modifier.animateItem(),
                     )

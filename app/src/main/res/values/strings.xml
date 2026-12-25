@@ -100,6 +100,11 @@
     <string name="this_week">This week</string>
     <string name="later">Later</string>
     <string name="days_since">Days since</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">%d more birthday</item>
+        <item quantity="other">%d more birthdays</item>
+    </plurals>
     <string name="add_event">Add event</string>
     <string name="no_events">No events yet. Add the first day that matters to you.</string>
     <string name="nothing_ahead">Nothing is coming up right now.</string>
@@ -115,7 +120,14 @@
     <string name="event_deleted">“%1$s” deleted</string>
     <string name="carried_on">“%1$s” now counts as days since</string>
 
+    <string name="event_hidden">“%1$s” hidden</string>
+    <string name="birthday_kept">“%1$s” is now a birthday of your own</string>
+
     <!-- Event and archive -->
+    <string name="hide">Hide</string>
+    <string name="open_contact">Open contact</string>
+    <string name="contact_lost">No longer in your contacts</string>
+    <string name="keep_birthday">Keep as a birthday of my own</string>
     <string name="pin">Pin to top</string>
     <string name="unpin">Unpin</string>
     <string name="edit">Edit</string>
@@ -128,7 +140,7 @@
     </plurals>
     <string name="expired_on">Expired on %1$s</string>
     <string name="carry_on">Carry on as days since</string>
-    <string name="archive_empty">Countdowns move here the day after their date.</string>
+    <string name="archive_empty">Countdowns move here the day after their date, birthdays when their contact is deleted.</string>
 
     <!-- Widget -->
     <string name="widget_name">Event</string>
@@ -140,6 +152,7 @@
     <string name="choose_event">Choose an event</string>
 
     <!-- Add and edit -->
+    <string name="from_contacts">Name and date come from your contacts.</string>
     <string name="new_event">New event</string>
     <string name="edit_event">Edit event</string>
     <string name="save">Save</string>
@@ -184,6 +197,9 @@
     <string name="welcome_text">Countdowns, days since, birthdays and anniversaries, all in one list. No ads, no account, no internet access.</string>
     <string name="notifications">Notifications</string>
     <string name="notifications_why">So that cleardays can remind you of your days.</string>
+    <string name="contacts">Contacts</string>
+    <string name="contacts_why">So that birthdays from your contacts show up here. cleardays only reads them.</string>
+    <string name="birthday_reminders_why">Turn it off if another app already reminds you.</string>
     <string name="allow">Allow</string>
     <string name="allowed">Allowed</string>
     <string name="done">Done</string>
@@ -193,11 +209,20 @@
     <string name="reminder_time">Time of the reminders</string>
     <string name="birthday_reminders">Remind me of birthdays</string>
     <string name="birthday_reminders_hint">Off means no birthday reminds you. What you chose for each one is kept.</string>
+    <string name="contact_birthdays">Birthdays from contacts</string>
+    <string name="contact_birthdays_hint">Name and date follow the contact.</string>
+    <string name="contacts_off">cleardays may not read your contacts. Birthdays stay as they were.</string>
+    <string name="hidden_birthdays">Hidden birthdays</string>
+    <string name="show">Show</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">%d contact has no name or a date that cannot be read.</item>
+        <item quantity="other">%d contacts have no name or a date that cannot be read.</item>
+    </plurals>
     <string name="about">About cleardays</string>
     <string name="version">Version %1$s</string>
     <string name="license">License</string>
     <string name="license_text">The source code is public so that anyone can read and review it. It is not open source: any other use requires written permission. © 2026 Timo Genzen</string>
     <string name="symbols_license">Symbols: Material Symbols by Google, Apache License 2.0</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_text">cleardays has no internet access, no ads and no account. Your events stay on this device. One exception: if Google backup is turned on in Android, Android saves them in your Google account. You can turn this off in Android\'s settings.</string>
+    <string name="privacy_text">cleardays has no internet access, no ads and no account. Your events stay on this device. cleardays reads birthdays from your contacts only if you allow it, and changes nothing there. One exception: if Google backup is turned on in Android, Android saves them in your Google account. You can turn this off in Android\'s settings.</string>
 </resources>
