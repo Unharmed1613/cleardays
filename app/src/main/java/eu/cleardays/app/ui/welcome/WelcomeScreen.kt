@@ -93,7 +93,7 @@ fun WelcomeScreen(
                 Surface(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                     shape = RoundedCornerShape(20.dp),
-                    color = clearColors.raised,
+                    color = clearColors.card,
                 ) {
                     SwitchRow(
                         label = stringResource(R.string.birthday_reminders),
@@ -129,7 +129,7 @@ private fun PermissionRow(title: Int, purpose: Int, allowed: Boolean, onAllow: (
         }
     }
 
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = clearColors.raised) {
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = clearColors.card) {
         Row(
             modifier = Modifier.padding(start = 20.dp, end = 12.dp, top = 16.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
