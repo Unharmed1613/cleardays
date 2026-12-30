@@ -46,6 +46,7 @@ import eu.cleardays.app.ui.MoreMenu
 import eu.cleardays.app.ui.Subscreen
 import eu.cleardays.app.ui.archivedText
 import eu.cleardays.app.ui.eventDateText
+import eu.cleardays.app.ui.joinParts
 import eu.cleardays.app.ui.numberAndUnit
 import eu.cleardays.app.ui.reminderChoiceText
 import eu.cleardays.app.ui.spanParts
@@ -170,7 +171,7 @@ private fun Count(span: Span) {
         }
         if (parts.size > 1) {
             Text(
-                text = parts.drop(1).joinToString(", "),
+                text = joinParts(LocalResources.current, parts.drop(1)),
                 style = MaterialTheme.typography.titleMedium,
                 color = clearColors.body,
                 textAlign = TextAlign.Center,

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
+    <string name="today">Bugün</string>
+    <plurals name="years">
+        <item quantity="one">%d yıl</item>
+        <item quantity="other">%d yıl</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d ay</item>
+        <item quantity="other">%d ay</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d hafta</item>
+        <item quantity="other">%d hafta</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">%1$s: bugün</string>
+    <string name="due_tomorrow">%1$s: yarın</string>
+    <plurals name="due_in_days">
+        <item quantity="one">%2$s: %1$d gün sonra</item>
+        <item quantity="other">%2$s: %1$d gün sonra</item>
+    </plurals>
+    <string name="turns_today">%1$s bugün %2$d yaşına giriyor</string>
+    <string name="turns_tomorrow">%1$s yarın %2$d yaşına giriyor</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s %1$d gün sonra %3$d yaşına giriyor</item>
+        <item quantity="other">%2$s %1$d gün sonra %3$d yaşına giriyor</item>
+    </plurals>
+    <string name="birthday_today">%1$s bugün doğum gününü kutluyor</string>
+    <string name="birthday_tomorrow">%1$s yarın doğum gününü kutluyor</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">%2$s %1$d gün sonra doğum gününü kutluyor</item>
+        <item quantity="other">%2$s %1$d gün sonra doğum gününü kutluyor</item>
+    </plurals>
+    <string name="years_today">%1$s: bugün %2$s oluyor</string>
+    <string name="years_tomorrow">%1$s: yarın %2$s oluyor</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: %1$d gün sonra %3$s oluyor</item>
+        <item quantity="other">%2$s: %1$d gün sonra %3$s oluyor</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Mavi</string>
+    <string name="color_teal">Turkuaz</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_olive">Zeytin yeşili</string>
+    <string name="color_amber">Kehribar</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_pink">Pembe</string>
+    <string name="color_purple">Mor</string>
+    <string name="color_gray">Gri</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Yıldız</string>
+    <string name="symbol_favorite">Kalp</string>
+    <string name="symbol_cake">Pasta</string>
+    <string name="symbol_celebration">Parti</string>
+    <string name="symbol_redeem">Hediye</string>
+    <string name="symbol_flight">Uçak</string>
+    <string name="symbol_beach_access">Plaj</string>
+    <string name="symbol_luggage">Bavul</string>
+    <string name="symbol_directions_car">Araba</string>
+    <string name="symbol_train">Tren</string>
+    <string name="symbol_home">Ev</string>
+    <string name="symbol_key">Anahtar</string>
+    <string name="symbol_work">İş</string>
+    <string name="symbol_school">Okul</string>
+    <string name="symbol_menu_book">Kitap</string>
+    <string name="symbol_music_note">Müzik</string>
+    <string name="symbol_theater_comedy">Tiyatro</string>
+    <string name="symbol_sports_soccer">Futbol</string>
+    <string name="symbol_fitness_center">Antrenman</string>
+    <string name="symbol_directions_run">Koşu</string>
+    <string name="symbol_smoke_free">Sigarasız</string>
+    <string name="symbol_local_bar">İçecek</string>
+    <string name="symbol_medical_services">Sağlık</string>
+    <string name="symbol_child_care">Bebek</string>
+    <string name="symbol_pets">Evcil hayvan</string>
+    <string name="symbol_park">Doğa</string>
+    <string name="symbol_sunny">Güneş</string>
+    <string name="symbol_ac_unit">Kar</string>
+    <string name="symbol_church">Kilise</string>
+    <string name="symbol_flag">Bayrak</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Hatırlatıcılar</string>
+    <string name="reminder_hidden">Etkinlik hatırlatıcısı</string>
+
+    <!-- List -->
+    <string name="pinned">Sabitlenenler</string>
+    <string name="this_week">Bu hafta</string>
+    <string name="later">Daha sonra</string>
+    <string name="days_since">Geçen günler</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">%d doğum günü daha</item>
+        <item quantity="other">%d doğum günü daha</item>
+    </plurals>
+    <string name="add_event">Etkinlik ekle</string>
+    <string name="no_events">Henüz etkinlik yok. Sizin için önemli olan ilk günü ekleyin.</string>
+    <string name="nothing_ahead">Şu anda yaklaşan bir etkinlik yok.</string>
+    <string name="archive">Arşiv</string>
+    <string name="settings">Ayarlar</string>
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="back">Geri</string>
+    <string name="since_date">%1$s tarihinden beri</string>
+    <string name="turns">%1$d yaşına giriyor</string>
+
+    <!-- Undo -->
+    <string name="undo">Geri al</string>
+    <string name="event_deleted">“%1$s” silindi</string>
+    <string name="carried_on">“%1$s” artık geçen günler olarak sayılıyor</string>
+
+    <string name="event_hidden">“%1$s” gizlendi</string>
+    <string name="birthday_kept">“%1$s” artık kişilerinizden bağımsız bir doğum günü</string>
+
+    <!-- Event and archive -->
+    <string name="hide">Gizle</string>
+    <string name="open_contact">Kişiyi aç</string>
+    <string name="contact_lost">Artık kişilerinizde yok</string>
+    <string name="keep_birthday">Kişilerden bağımsız olarak sakla</string>
+    <string name="pin">Üste sabitle</string>
+    <string name="unpin">Sabitlemeyi kaldır</string>
+    <string name="edit">Düzenle</string>
+    <string name="delete">Sil</string>
+    <string name="note">Not</string>
+    <string name="on_the_day">Aynı gün</string>
+    <plurals name="days_before">
+        <item quantity="one">%d gün önce</item>
+        <item quantity="other">%d gün önce</item>
+    </plurals>
+    <string name="expired_on">%1$s tarihinde sona erdi</string>
+    <string name="carry_on">Geçen günler olarak devam et</string>
+    <string name="archive_empty">Geri sayımlar tarihlerinden bir gün sonra, doğum günleri ise ilgili kişi silindiğinde buraya taşınır.</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Etkinlik</string>
+    <string name="widget_description">Tek bir etkinliği gösterir.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Tatil</string>
+    <string name="widget_example_unit">gün</string>
+    <string name="widget_example_date">13.02.2027 Cmt</string>
+    <string name="choose_event">Etkinlik seçin</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">Ad ve tarih kişilerinizden alınır.</string>
+    <string name="new_event">Yeni etkinlik</string>
+    <string name="edit_event">Etkinliği düzenle</string>
+    <string name="save">Kaydet</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="countdown">Geri sayım</string>
+    <string name="birthday">Doğum günü</string>
+    <string name="anniversary">Yıl dönümü</string>
+    <string name="name">Ad</string>
+    <string name="date">Tarih</string>
+    <string name="choose_date">Tarih seçin</string>
+    <string name="day">Gün</string>
+    <string name="month">Ay</string>
+    <string name="year_optional">Yıl (isteğe bağlı)</string>
+    <string name="unit">Sayım birimi</string>
+    <string name="unit_days">Gün</string>
+    <string name="unit_weeks">Hafta</string>
+    <string name="unit_months">Ay</string>
+    <string name="unit_years">Yıl</string>
+    <string name="count_first_day">İlk günü de say</string>
+    <string name="count_first_day_hint">İlk gün 1. gün sayılır.</string>
+    <string name="carry_on_later">Sonra geçen günler olarak devam et</string>
+    <string name="carry_on_later_hint">Aksi takdirde ertesi gün arşive taşınır.</string>
+    <string name="color">Renk</string>
+    <string name="symbol">Simge</string>
+    <string name="name_missing">Bir ad girin.</string>
+    <string name="date_missing">Bir tarih seçin.</string>
+    <string name="day_and_month_missing">Gün ve ay girin.</string>
+    <string name="date_impossible">Böyle bir tarih yok.</string>
+    <string name="date_is_past">Bu gün geride kaldı. Geçen günler olarak eklensin mi?</string>
+    <string name="as_days_since">Geçen günler olarak ekle</string>
+    <string name="date_is_future">Bu gün henüz gelmedi. Geri sayım olarak eklensin mi?</string>
+    <string name="as_countdown">Geri sayım olarak ekle</string>
+    <string name="discard_question">Değişiklikler silinsin mi?</string>
+    <string name="discard">Sil</string>
+    <string name="keep_editing">Düzenlemeye devam et</string>
+    <string name="notifications_off">Bildirimler kapalı. Hatırlatıcılar size ulaşmaz.</string>
+    <string name="turn_on">Aç</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">cleardays\'e hoş geldiniz</string>
+    <string name="welcome_text">Geri sayımlar, geçen günler, doğum günleri ve yıl dönümleri tek bir listede. Reklam yok, hesap yok.</string>
+    <string name="notifications">Bildirimler</string>
+    <string name="notifications_why">cleardays size günlerinizi hatırlatabilsin diye.</string>
+    <string name="contacts">Kişiler</string>
+    <string name="contacts_why">Kişilerinizin doğum günleri burada görünsün diye. cleardays bu bilgileri yalnızca okur.</string>
+    <string name="birthday_reminders_why">Başka bir uygulama zaten hatırlatıyorsa bunu kapatın.</string>
+    <string name="allow">İzin ver</string>
+    <string name="allowed">İzin verildi</string>
+    <string name="done">Bitti</string>
+    <string name="skip">Atla</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Hatırlatma saati</string>
+    <string name="birthday_reminders">Doğum günlerini hatırlat</string>
+    <string name="birthday_reminders_hint">Kapalıyken hiçbir doğum günü hatırlatılmaz. Her biri için yaptığınız seçim saklanır.</string>
+    <string name="contact_birthdays">Kişilerdeki doğum günleri</string>
+    <string name="contact_birthdays_hint">Kişi değişirse ad ve tarih de değişir.</string>
+    <string name="contacts_off">cleardays\'in kişilerinizi okuma izni yok. Doğum günleri olduğu gibi kalır.</string>
+    <string name="hidden_birthdays">Gizlenen doğum günleri</string>
+    <string name="show">Göster</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">%d kişinin adı yok veya tarihi okunamıyor.</item>
+        <item quantity="other">%d kişinin adı yok veya tarihi okunamıyor.</item>
+    </plurals>
+    <string name="backup">Yedekleme</string>
+    <string name="backup_hint">Bulut, dosya, Google yedeklemesi</string>
+
+    <!-- Backup -->
+    <string name="cloud">Bulut</string>
+    <string name="cloud_hint">Bağlandıktan sonra cleardays, değişikliklerin ardından günde en fazla bir kez otomatik olarak yedekler. Son üç yedek saklanır. Yedekler şifrelenmez.</string>
+    <string name="connect">Bağlan</string>
+    <string name="connect_failed">Bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="last_backup">Son yedek: %1$s</string>
+    <string name="no_backup_yet">Henüz yedek yok</string>
+    <string name="back_up_now">Şimdi yedekle</string>
+    <string name="back_up_now_hint">Aksi halde değişikliklerden sonra otomatik</string>
+    <string name="restore">Geri yükle</string>
+    <string name="restore_hint">Buluttan bir yedek seçin</string>
+    <string name="disconnect">Bağlantıyı kes</string>
+    <string name="disconnect_question">%1$s bağlantısı kesilsin mi?</string>
+    <string name="disconnect_text">cleardays artık oraya yedekleme yapmaz. Mevcut yedekler orada kalır.</string>
+    <string name="cloud_unavailable">Buluta şu anda ulaşılamıyor.</string>
+    <string name="cloud_signed_out">cleardays\'in artık erişimi yok. Bağlantıyı kesip yeniden bağlanın.</string>
+    <string name="cloud_full">Bulutunuzda yer kalmadı.</string>
+    <string name="choose_copy">Hangi yedek?</string>
+    <string name="no_copies">Orada henüz yedek yok</string>
+    <string name="this_phone">Bu cihazdan</string>
+    <string name="other_phone">Başka bir cihazdan</string>
+    <string name="file">Dosya</string>
+    <string name="save_file">Yedek dosyasını kaydet</string>
+    <string name="save_file_hint">Tüm etkinlikler ve hatırlatıcı ayarları</string>
+    <string name="read_file">Yedek dosyasını içe aktar</string>
+    <string name="read_file_hint">Ekle veya değiştir</string>
+    <string name="file_saved">Yedek dosyası kaydedildi</string>
+    <string name="file_not_saved">Dosya kaydedilemedi.</string>
+    <string name="file_not_read">Dosya okunamadı.</string>
+    <string name="no_file_app">Burada dosya seçmek için bir uygulama yok.</string>
+    <string name="not_a_backup">Bu bir cleardays yedeği değil veya dosya bozuk.</string>
+    <string name="backup_too_new">Bu yedek daha yeni bir sürüme ait. Önce cleardays uygulamasını güncelleyin.</string>
+    <string name="imported">İçe aktarıldı</string>
+    <plurals name="import_question">
+        <item quantity="one">%d etkinlik içe aktarılsın mı?</item>
+        <item quantity="other">%d etkinlik içe aktarılsın mı?</item>
+    </plurals>
+    <string name="import_text">“Ekle”, zaten var olan etkinlikleri atlar. “Tümünü değiştir” ise önce etkinliklerinizi siler.</string>
+    <string name="add_events">Ekle</string>
+    <string name="replace_all">Tümünü değiştir</string>
+    <string name="replace_question">Tüm etkinlikler değiştirilsin mi?</string>
+    <string name="replace_text">Arşiv dahil, yedekte olmayan her şey silinir. Bu işlem geri alınamaz.</string>
+    <string name="google_backup_heading">Google yedeklemesi</string>
+    <string name="google_backup">Android ile yedekle</string>
+    <string name="google_backup_hint">Android, etkinliklerinizi Google Hesabınıza kaydeder ve yeni bir cihazda geri yükler. Yedeklemenin Android ayarlarında da açık olması gerekir.</string>
+</resources>

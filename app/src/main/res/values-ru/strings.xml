@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
+    <string name="today">Сегодня</string>
+    <plurals name="years">
+        <item quantity="one">%d год</item>
+        <item quantity="few">%d года</item>
+        <item quantity="many">%d лет</item>
+        <item quantity="other">%d года</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d месяц</item>
+        <item quantity="few">%d месяца</item>
+        <item quantity="many">%d месяцев</item>
+        <item quantity="other">%d месяца</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">%1$s: сегодня</string>
+    <string name="due_tomorrow">%1$s: завтра</string>
+    <plurals name="due_in_days">
+        <item quantity="one">%2$s: через %1$d день</item>
+        <item quantity="few">%2$s: через %1$d дня</item>
+        <item quantity="many">%2$s: через %1$d дней</item>
+        <item quantity="other">%2$s: через %1$d дня</item>
+    </plurals>
+    <string name="turns_today">%1$s: сегодня исполняется %2$d</string>
+    <string name="turns_tomorrow">%1$s: завтра исполнится %2$d</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s: через %1$d день исполнится %3$d</item>
+        <item quantity="few">%2$s: через %1$d дня исполнится %3$d</item>
+        <item quantity="many">%2$s: через %1$d дней исполнится %3$d</item>
+        <item quantity="other">%2$s: через %1$d дня исполнится %3$d</item>
+    </plurals>
+    <string name="birthday_today">%1$s: сегодня день рождения</string>
+    <string name="birthday_tomorrow">%1$s: завтра день рождения</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">%2$s: день рождения через %1$d день</item>
+        <item quantity="few">%2$s: день рождения через %1$d дня</item>
+        <item quantity="many">%2$s: день рождения через %1$d дней</item>
+        <item quantity="other">%2$s: день рождения через %1$d дня</item>
+    </plurals>
+    <string name="years_today">%1$s: сегодня %2$s</string>
+    <string name="years_tomorrow">%1$s: завтра %2$s</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: %3$s через %1$d день</item>
+        <item quantity="few">%2$s: %3$s через %1$d дня</item>
+        <item quantity="many">%2$s: %3$s через %1$d дней</item>
+        <item quantity="other">%2$s: %3$s через %1$d дня</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Синий</string>
+    <string name="color_teal">Бирюзовый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_olive">Оливковый</string>
+    <string name="color_amber">Янтарный</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_red">Красный</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_purple">Фиолетовый</string>
+    <string name="color_gray">Серый</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Звезда</string>
+    <string name="symbol_favorite">Сердце</string>
+    <string name="symbol_cake">Торт</string>
+    <string name="symbol_celebration">Праздник</string>
+    <string name="symbol_redeem">Подарок</string>
+    <string name="symbol_flight">Самолёт</string>
+    <string name="symbol_beach_access">Пляж</string>
+    <string name="symbol_luggage">Чемодан</string>
+    <string name="symbol_directions_car">Машина</string>
+    <string name="symbol_train">Поезд</string>
+    <string name="symbol_home">Дом</string>
+    <string name="symbol_key">Ключ</string>
+    <string name="symbol_work">Работа</string>
+    <string name="symbol_school">Учёба</string>
+    <string name="symbol_menu_book">Книга</string>
+    <string name="symbol_music_note">Музыка</string>
+    <string name="symbol_theater_comedy">Театр</string>
+    <string name="symbol_sports_soccer">Футбол</string>
+    <string name="symbol_fitness_center">Тренировка</string>
+    <string name="symbol_directions_run">Бег</string>
+    <string name="symbol_smoke_free">Без курения</string>
+    <string name="symbol_local_bar">Коктейль</string>
+    <string name="symbol_medical_services">Медицина</string>
+    <string name="symbol_child_care">Малыш</string>
+    <string name="symbol_pets">Питомец</string>
+    <string name="symbol_park">Природа</string>
+    <string name="symbol_sunny">Солнце</string>
+    <string name="symbol_ac_unit">Снег</string>
+    <string name="symbol_church">Церковь</string>
+    <string name="symbol_flag">Флаг</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Напоминания</string>
+    <string name="reminder_hidden">Напоминание о событии</string>
+
+    <!-- List -->
+    <string name="pinned">Закреплённые</string>
+    <string name="this_week">На этой неделе</string>
+    <string name="later">Позже</string>
+    <string name="days_since">Прошло дней</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">Ещё %d день рождения</item>
+        <item quantity="few">Ещё %d дня рождения</item>
+        <item quantity="many">Ещё %d дней рождения</item>
+        <item quantity="other">Ещё %d дня рождения</item>
+    </plurals>
+    <string name="add_event">Добавить событие</string>
+    <string name="no_events">Событий пока нет. Добавьте первый важный для вас день.</string>
+    <string name="nothing_ahead">Ближайших событий нет.</string>
+    <string name="archive">Архив</string>
+    <string name="settings">Настройки</string>
+    <string name="more_options">Ещё</string>
+    <string name="back">Назад</string>
+    <string name="since_date">начало: %1$s</string>
+    <string name="turns">исполнится %1$d</string>
+
+    <!-- Undo -->
+    <string name="undo">Отменить</string>
+    <string name="event_deleted">Удалено: «%1$s»</string>
+    <string name="carried_on">«%1$s» теперь в разделе «Прошло дней»</string>
+
+    <string name="event_hidden">Скрыто: «%1$s»</string>
+    <string name="birthday_kept">«%1$s» теперь отдельное событие</string>
+
+    <!-- Event and archive -->
+    <string name="hide">Скрыть</string>
+    <string name="open_contact">Открыть контакт</string>
+    <string name="contact_lost">Больше нет в контактах</string>
+    <string name="keep_birthday">Сохранить как отдельное событие</string>
+    <string name="pin">Закрепить вверху</string>
+    <string name="unpin">Открепить</string>
+    <string name="edit">Изменить</string>
+    <string name="delete">Удалить</string>
+    <string name="note">Заметка</string>
+    <string name="on_the_day">В день события</string>
+    <plurals name="days_before">
+        <item quantity="one">За %d день</item>
+        <item quantity="few">За %d дня</item>
+        <item quantity="many">За %d дней</item>
+        <item quantity="other">За %d дня</item>
+    </plurals>
+    <string name="expired_on">Завершилось: %1$s</string>
+    <string name="carry_on">Продолжить в «Прошло дней»</string>
+    <string name="archive_empty">Обратные отсчёты попадают сюда на следующий день после своей даты, а дни рождения — после удаления контакта.</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Событие</string>
+    <string name="widget_description">Показывает одно событие.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Отпуск</string>
+    <string name="widget_example_unit">дня</string>
+    <string name="widget_example_date">сб, 13.02.2027</string>
+    <string name="choose_event">Выберите событие</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">Имя и дата взяты из контактов.</string>
+    <string name="new_event">Новое событие</string>
+    <string name="edit_event">Изменить событие</string>
+    <string name="save">Сохранить</string>
+    <string name="ok">ОК</string>
+    <string name="cancel">Отмена</string>
+    <string name="countdown">Обратный отсчёт</string>
+    <string name="birthday">День рождения</string>
+    <string name="anniversary">Годовщина</string>
+    <string name="name">Название</string>
+    <string name="date">Дата</string>
+    <string name="choose_date">Выберите дату</string>
+    <string name="day">День</string>
+    <string name="month">Месяц</string>
+    <string name="year_optional">Год (необязательно)</string>
+    <string name="unit">Считать в</string>
+    <string name="unit_days">Днях</string>
+    <string name="unit_weeks">Неделях</string>
+    <string name="unit_months">Месяцах</string>
+    <string name="unit_years">Годах</string>
+    <string name="count_first_day">Учитывать первый день</string>
+    <string name="count_first_day_hint">Первый день считается днём 1.</string>
+    <string name="carry_on_later">Затем продолжить в «Прошло дней»</string>
+    <string name="carry_on_later_hint">Иначе на следующий день событие попадёт в архив.</string>
+    <string name="color">Цвет</string>
+    <string name="symbol">Значок</string>
+    <string name="name_missing">Введите название.</string>
+    <string name="date_missing">Выберите дату.</string>
+    <string name="day_and_month_missing">Укажите день и месяц.</string>
+    <string name="date_impossible">Такой даты не существует.</string>
+    <string name="date_is_past">Этот день уже прошёл. Добавить в «Прошло дней»?</string>
+    <string name="as_days_since">В «Прошло дней»</string>
+    <string name="date_is_future">Этот день ещё не наступил. Добавить как обратный отсчёт?</string>
+    <string name="as_countdown">Как обратный отсчёт</string>
+    <string name="discard_question">Отменить изменения?</string>
+    <string name="discard">Не сохранять</string>
+    <string name="keep_editing">Продолжить</string>
+    <string name="notifications_off">Уведомления отключены. Напоминания не будут приходить.</string>
+    <string name="turn_on">Включить</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Добро пожаловать в cleardays</string>
+    <string name="welcome_text">Обратный отсчёт, «Прошло дней», дни рождения и годовщины — всё в одном списке. Без рекламы и без аккаунта.</string>
+    <string name="notifications">Уведомления</string>
+    <string name="notifications_why">Чтобы cleardays напоминал о ваших днях.</string>
+    <string name="contacts">Контакты</string>
+    <string name="contacts_why">Чтобы здесь появились дни рождения из ваших контактов. cleardays только читает их.</string>
+    <string name="birthday_reminders_why">Выключите, если вам уже напоминает другое приложение.</string>
+    <string name="allow">Разрешить</string>
+    <string name="allowed">Разрешено</string>
+    <string name="done">Готово</string>
+    <string name="skip">Пропустить</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Время напоминаний</string>
+    <string name="birthday_reminders">Напоминать о днях рождения</string>
+    <string name="birthday_reminders_hint">Если выключить, напоминаний о днях рождения не будет. Настройки каждого события сохранятся.</string>
+    <string name="contact_birthdays">Дни рождения из контактов</string>
+    <string name="contact_birthdays_hint">Имя и дата обновляются вместе с контактом.</string>
+    <string name="contacts_off">У cleardays нет доступа к контактам. Дни рождения больше не обновляются.</string>
+    <string name="hidden_birthdays">Скрытые дни рождения</string>
+    <string name="show">Показать</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">%d контакт без имени или с датой, которую не удалось прочитать.</item>
+        <item quantity="few">%d контакта без имени или с датой, которую не удалось прочитать.</item>
+        <item quantity="many">%d контактов без имени или с датой, которую не удалось прочитать.</item>
+        <item quantity="other">%d контакта без имени или с датой, которую не удалось прочитать.</item>
+    </plurals>
+    <string name="backup">Резервное копирование</string>
+    <string name="backup_hint">Облако, файл, копия Google</string>
+
+    <!-- Backup -->
+    <string name="cloud">Облако</string>
+    <string name="cloud_hint">После подключения cleardays сам создаёт копии: не чаще раза в день, если были изменения. Хранятся три последние копии. Они не зашифрованы.</string>
+    <string name="connect">Подключить</string>
+    <string name="connect_failed">Не получилось. Проверьте подключение и повторите попытку.</string>
+    <string name="last_backup">Последняя копия: %1$s</string>
+    <string name="no_backup_yet">Копий пока нет</string>
+    <string name="back_up_now">Создать копию сейчас</string>
+    <string name="back_up_now_hint">Иначе автоматически после изменений</string>
+    <string name="restore">Восстановить</string>
+    <string name="restore_hint">Выбрать копию из облака</string>
+    <string name="disconnect">Отключить</string>
+    <string name="disconnect_question">Отключить %1$s?</string>
+    <string name="disconnect_text">cleardays больше не будет сохранять туда копии. Уже созданные копии останутся.</string>
+    <string name="cloud_unavailable">Облако сейчас недоступно.</string>
+    <string name="cloud_signed_out">У cleardays больше нет доступа. Отключите облако и подключите его снова.</string>
+    <string name="cloud_full">В вашем облаке не осталось места.</string>
+    <string name="choose_copy">Какую копию восстановить?</string>
+    <string name="no_copies">Там пока нет копий</string>
+    <string name="this_phone">С этого устройства</string>
+    <string name="other_phone">С другого устройства</string>
+    <string name="file">Файл</string>
+    <string name="save_file">Сохранить файл копии</string>
+    <string name="save_file_hint">Все события и настройки напоминаний</string>
+    <string name="read_file">Импортировать файл копии</string>
+    <string name="read_file_hint">Добавить или заменить</string>
+    <string name="file_saved">Файл копии сохранён</string>
+    <string name="file_not_saved">Не удалось сохранить файл.</string>
+    <string name="file_not_read">Не удалось прочитать файл.</string>
+    <string name="no_file_app">На устройстве нет приложения для выбора файлов.</string>
+    <string name="not_a_backup">Это не резервная копия cleardays, или она повреждена.</string>
+    <string name="backup_too_new">Эта копия создана в более новой версии. Сначала обновите cleardays.</string>
+    <string name="imported">Импортировано</string>
+    <plurals name="import_question">
+        <item quantity="one">Импортировать %d событие?</item>
+        <item quantity="few">Импортировать %d события?</item>
+        <item quantity="many">Импортировать %d событий?</item>
+        <item quantity="other">Импортировать %d события?</item>
+    </plurals>
+    <string name="import_text">«Добавить»: уже имеющиеся события будут пропущены. «Заменить всё»: ваши текущие события сначала будут удалены.</string>
+    <string name="add_events">Добавить</string>
+    <string name="replace_all">Заменить всё</string>
+    <string name="replace_question">Заменить все события?</string>
+    <string name="replace_text">Всё, чего нет в копии, будет удалено, в том числе из архива. Это действие нельзя отменить.</string>
+    <string name="google_backup_heading">Резервное копирование Google</string>
+    <string name="google_backup">Сохранять копию через Android</string>
+    <string name="google_backup_hint">Android сохраняет ваши события в аккаунте Google и восстанавливает их на новом устройстве. Резервное копирование должно быть включено и в настройках Android.</string>
+</resources>

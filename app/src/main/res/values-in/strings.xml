@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
+    <string name="today">Hari ini</string>
+    <plurals name="years">
+        <item quantity="other">%d tahun</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="other">%d bulan</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d minggu</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%d hari</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">Hari ini: %1$s</string>
+    <string name="due_tomorrow">Besok: %1$s</string>
+    <plurals name="due_in_days">
+        <item quantity="other">%1$d hari lagi: %2$s</item>
+    </plurals>
+    <string name="turns_today">Hari ini ulang tahun %1$s yang ke-%2$d</string>
+    <string name="turns_tomorrow">Besok ulang tahun %1$s yang ke-%2$d</string>
+    <plurals name="turns_in_days">
+        <item quantity="other">%1$d hari lagi ulang tahun %2$s yang ke-%3$d</item>
+    </plurals>
+    <string name="birthday_today">Hari ini ulang tahun %1$s</string>
+    <string name="birthday_tomorrow">Besok ulang tahun %1$s</string>
+    <plurals name="birthday_in_days">
+        <item quantity="other">%1$d hari lagi ulang tahun %2$s</item>
+    </plurals>
+    <string name="years_today">%1$s: hari ini %2$s</string>
+    <string name="years_tomorrow">%1$s: besok %2$s</string>
+    <plurals name="years_in_days">
+        <item quantity="other">%2$s: %1$d hari lagi %3$s</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Biru</string>
+    <string name="color_teal">Toska</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_olive">Zaitun</string>
+    <string name="color_amber">Kuning tua</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_red">Merah</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_purple">Ungu</string>
+    <string name="color_gray">Abu-abu</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Bintang</string>
+    <string name="symbol_favorite">Hati</string>
+    <string name="symbol_cake">Kue</string>
+    <string name="symbol_celebration">Pesta</string>
+    <string name="symbol_redeem">Kado</string>
+    <string name="symbol_flight">Pesawat</string>
+    <string name="symbol_beach_access">Pantai</string>
+    <string name="symbol_luggage">Koper</string>
+    <string name="symbol_directions_car">Mobil</string>
+    <string name="symbol_train">Kereta</string>
+    <string name="symbol_home">Rumah</string>
+    <string name="symbol_key">Kunci</string>
+    <string name="symbol_work">Kerja</string>
+    <string name="symbol_school">Sekolah</string>
+    <string name="symbol_menu_book">Buku</string>
+    <string name="symbol_music_note">Musik</string>
+    <string name="symbol_theater_comedy">Teater</string>
+    <string name="symbol_sports_soccer">Sepak bola</string>
+    <string name="symbol_fitness_center">Olahraga</string>
+    <string name="symbol_directions_run">Lari</string>
+    <string name="symbol_smoke_free">Bebas rokok</string>
+    <string name="symbol_local_bar">Minuman</string>
+    <string name="symbol_medical_services">Medis</string>
+    <string name="symbol_child_care">Bayi</string>
+    <string name="symbol_pets">Hewan peliharaan</string>
+    <string name="symbol_park">Alam</string>
+    <string name="symbol_sunny">Matahari</string>
+    <string name="symbol_ac_unit">Salju</string>
+    <string name="symbol_church">Gereja</string>
+    <string name="symbol_flag">Bendera</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Pengingat</string>
+    <string name="reminder_hidden">Pengingat acara</string>
+
+    <!-- List -->
+    <string name="pinned">Disematkan</string>
+    <string name="this_week">Minggu ini</string>
+    <string name="later">Nanti</string>
+    <string name="days_since">Hari sejak</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="other">%d ulang tahun lainnya</item>
+    </plurals>
+    <string name="add_event">Tambahkan acara</string>
+    <string name="no_events">Belum ada acara. Tambahkan hari pertama yang penting bagimu.</string>
+    <string name="nothing_ahead">Belum ada acara mendatang.</string>
+    <string name="archive">Arsip</string>
+    <string name="settings">Setelan</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="back">Kembali</string>
+    <string name="since_date">sejak %1$s</string>
+    <string name="turns">ulang tahun ke-%1$d</string>
+
+    <!-- Undo -->
+    <string name="undo">Urungkan</string>
+    <string name="event_deleted">“%1$s” dihapus</string>
+    <string name="carried_on">“%1$s” kini dihitung sebagai “Hari sejak”</string>
+
+    <string name="event_hidden">“%1$s” disembunyikan</string>
+    <string name="birthday_kept">“%1$s” kini tidak lagi terkait dengan kontak</string>
+
+    <!-- Event and archive -->
+    <string name="hide">Sembunyikan</string>
+    <string name="open_contact">Buka kontak</string>
+    <string name="contact_lost">Tidak ada lagi di kontakmu</string>
+    <string name="keep_birthday">Simpan tanpa kontak</string>
+    <string name="pin">Sematkan di atas</string>
+    <string name="unpin">Lepas sematan</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Hapus</string>
+    <string name="note">Catatan</string>
+    <string name="on_the_day">Pada hari H</string>
+    <plurals name="days_before">
+        <item quantity="other">%d hari sebelumnya</item>
+    </plurals>
+    <string name="expired_on">Berakhir pada %1$s</string>
+    <string name="carry_on">Lanjutkan sebagai “Hari sejak”</string>
+    <string name="archive_empty">Hitung mundur dipindahkan ke sini sehari setelah tanggalnya, ulang tahun saat kontaknya dihapus.</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Acara</string>
+    <string name="widget_description">Menampilkan satu acara.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Liburan</string>
+    <string name="widget_example_unit">hari</string>
+    <string name="widget_example_date">Sab, 13/2/2027</string>
+    <string name="choose_event">Pilih acara</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">Nama dan tanggal berasal dari kontakmu.</string>
+    <string name="new_event">Acara baru</string>
+    <string name="edit_event">Edit acara</string>
+    <string name="save">Simpan</string>
+    <string name="ok">Oke</string>
+    <string name="cancel">Batal</string>
+    <string name="countdown">Hitung mundur</string>
+    <string name="birthday">Ulang tahun</string>
+    <string name="anniversary">Hari jadi</string>
+    <string name="name">Nama</string>
+    <string name="date">Tanggal</string>
+    <string name="choose_date">Pilih tanggal</string>
+    <string name="day">Hari</string>
+    <string name="month">Bulan</string>
+    <string name="year_optional">Tahun (opsional)</string>
+    <string name="unit">Hitung dalam</string>
+    <string name="unit_days">Hari</string>
+    <string name="unit_weeks">Minggu</string>
+    <string name="unit_months">Bulan</string>
+    <string name="unit_years">Tahun</string>
+    <string name="count_first_day">Hitung hari pertama</string>
+    <string name="count_first_day_hint">Hari pertama adalah hari ke-1.</string>
+    <string name="carry_on_later">Lalu lanjutkan sebagai “Hari sejak”</string>
+    <string name="carry_on_later_hint">Jika tidak, acara dipindahkan ke arsip keesokan harinya.</string>
+    <string name="color">Warna</string>
+    <string name="symbol">Simbol</string>
+    <string name="name_missing">Masukkan nama.</string>
+    <string name="date_missing">Pilih tanggal.</string>
+    <string name="day_and_month_missing">Masukkan hari dan bulan.</string>
+    <string name="date_impossible">Tanggal ini tidak ada.</string>
+    <string name="date_is_past">Tanggal ini sudah lewat. Tambahkan sebagai “Hari sejak”?</string>
+    <string name="as_days_since">Sebagai “Hari sejak”</string>
+    <string name="date_is_future">Tanggal ini belum tiba. Tambahkan sebagai hitung mundur?</string>
+    <string name="as_countdown">Sebagai hitung mundur</string>
+    <string name="discard_question">Hapus perubahan?</string>
+    <string name="discard">Hapus</string>
+    <string name="keep_editing">Lanjutkan mengedit</string>
+    <string name="notifications_off">Notifikasi nonaktif. Kamu tidak akan menerima pengingat.</string>
+    <string name="turn_on">Aktifkan</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Selamat datang di cleardays</string>
+    <string name="welcome_text">Hitung mundur, hari sejak suatu tanggal, ulang tahun, dan hari jadi dalam satu daftar. Tanpa iklan, tanpa akun.</string>
+    <string name="notifications">Notifikasi</string>
+    <string name="notifications_why">Agar cleardays dapat mengingatkanmu tentang hari-hari pentingmu.</string>
+    <string name="contacts">Kontak</string>
+    <string name="contacts_why">Agar ulang tahun dari kontakmu muncul di sini. cleardays hanya membacanya.</string>
+    <string name="birthday_reminders_why">Nonaktifkan jika aplikasi lain sudah mengingatkanmu.</string>
+    <string name="allow">Izinkan</string>
+    <string name="allowed">Diizinkan</string>
+    <string name="done">Selesai</string>
+    <string name="skip">Lewati</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Waktu pengingat</string>
+    <string name="birthday_reminders">Ingatkan ulang tahun</string>
+    <string name="birthday_reminders_hint">Jika nonaktif, tidak ada pengingat ulang tahun. Pilihanmu untuk tiap ulang tahun tetap tersimpan.</string>
+    <string name="contact_birthdays">Ulang tahun dari kontak</string>
+    <string name="contact_birthdays_hint">Nama dan tanggal mengikuti kontak.</string>
+    <string name="contacts_off">cleardays tidak memiliki akses ke kontakmu. Ulang tahun tetap seperti sebelumnya.</string>
+    <string name="hidden_birthdays">Ulang tahun tersembunyi</string>
+    <string name="show">Tampilkan</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="other">%d kontak tidak memiliki nama atau tanggalnya tidak dapat dibaca.</item>
+    </plurals>
+    <string name="backup">Cadangan</string>
+    <string name="backup_hint">Cloud, file, cadangan Google</string>
+
+    <!-- Backup -->
+    <string name="cloud">Cloud</string>
+    <string name="cloud_hint">Setelah terhubung, cleardays mencadangkan secara otomatis, paling banyak sekali sehari setelah ada perubahan. Tiga cadangan terakhir disimpan. Cadangan tidak dienkripsi.</string>
+    <string name="connect">Hubungkan</string>
+    <string name="connect_failed">Gagal terhubung. Periksa koneksimu dan coba lagi.</string>
+    <string name="last_backup">Cadangan terakhir: %1$s</string>
+    <string name="no_backup_yet">Belum ada cadangan</string>
+    <string name="back_up_now">Cadangkan sekarang</string>
+    <string name="back_up_now_hint">Atau otomatis setelah ada perubahan</string>
+    <string name="restore">Pulihkan</string>
+    <string name="restore_hint">Pilih cadangan dari cloud</string>
+    <string name="disconnect">Putuskan koneksi</string>
+    <string name="disconnect_question">Putuskan koneksi ke %1$s?</string>
+    <string name="disconnect_text">cleardays tidak akan lagi mencadangkan ke sana. Cadangan yang sudah ada tidak dihapus.</string>
+    <string name="cloud_unavailable">Cloud sedang tidak dapat dijangkau.</string>
+    <string name="cloud_signed_out">cleardays tidak lagi memiliki akses. Putuskan koneksi, lalu hubungkan lagi.</string>
+    <string name="cloud_full">Ruang penyimpanan di cloud kamu sudah penuh.</string>
+    <string name="choose_copy">Cadangan yang mana?</string>
+    <string name="no_copies">Belum ada cadangan di sana</string>
+    <string name="this_phone">Dari perangkat ini</string>
+    <string name="other_phone">Dari perangkat lain</string>
+    <string name="file">File</string>
+    <string name="save_file">Simpan file cadangan</string>
+    <string name="save_file_hint">Semua acara dan setelan pengingat</string>
+    <string name="read_file">Impor file cadangan</string>
+    <string name="read_file_hint">Tambahkan atau ganti</string>
+    <string name="file_saved">File cadangan disimpan</string>
+    <string name="file_not_saved">File tidak dapat disimpan.</string>
+    <string name="file_not_read">File tidak dapat dibaca.</string>
+    <string name="no_file_app">Tidak ada aplikasi untuk memilih file di sini.</string>
+    <string name="not_a_backup">Ini bukan cadangan cleardays, atau filenya rusak.</string>
+    <string name="backup_too_new">Cadangan ini berasal dari versi yang lebih baru. Update cleardays terlebih dahulu.</string>
+    <string name="imported">Berhasil diimpor</string>
+    <plurals name="import_question">
+        <item quantity="other">Impor %d acara?</item>
+    </plurals>
+    <string name="import_text">“Tambahkan” melewati acara yang sudah ada. “Ganti semua” menghapus acaramu terlebih dahulu.</string>
+    <string name="add_events">Tambahkan</string>
+    <string name="replace_all">Ganti semua</string>
+    <string name="replace_question">Ganti semua acara?</string>
+    <string name="replace_text">Semua yang tidak ada di cadangan akan dihapus, termasuk arsip. Tindakan ini tidak dapat diurungkan.</string>
+    <string name="google_backup_heading">Cadangan Google</string>
+    <string name="google_backup">Cadangkan dengan Android</string>
+    <string name="google_backup_hint">Android menyimpan acaramu di Akun Google dan memulihkannya di perangkat baru. Pencadangan juga harus aktif di setelan Android.</string>
+</resources>

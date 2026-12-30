@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
+    <string name="today">Oggi</string>
+    <plurals name="years">
+        <item quantity="one">%d anno</item>
+        <item quantity="many">%d di anni</item>
+        <item quantity="other">%d anni</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d mese</item>
+        <item quantity="many">%d di mesi</item>
+        <item quantity="other">%d mesi</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d settimana</item>
+        <item quantity="many">%d di settimane</item>
+        <item quantity="other">%d settimane</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d di giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">Oggi: %1$s</string>
+    <string name="due_tomorrow">Domani: %1$s</string>
+    <plurals name="due_in_days">
+        <item quantity="one">Tra %1$d giorno: %2$s</item>
+        <item quantity="many">Tra %1$d di giorni: %2$s</item>
+        <item quantity="other">Tra %1$d giorni: %2$s</item>
+    </plurals>
+    <string name="turns_today">%1$s compie %3$s oggi</string>
+    <string name="turns_tomorrow">%1$s compie %3$s domani</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s compie %4$s tra %1$d giorno</item>
+        <item quantity="many">%2$s compie %4$s tra %1$d di giorni</item>
+        <item quantity="other">%2$s compie %4$s tra %1$d giorni</item>
+    </plurals>
+    <string name="birthday_today">%1$s compie gli anni oggi</string>
+    <string name="birthday_tomorrow">%1$s compie gli anni domani</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">%2$s compie gli anni tra %1$d giorno</item>
+        <item quantity="many">%2$s compie gli anni tra %1$d di giorni</item>
+        <item quantity="other">%2$s compie gli anni tra %1$d giorni</item>
+    </plurals>
+    <string name="years_today">%1$s: %2$s oggi</string>
+    <string name="years_tomorrow">%1$s: %2$s domani</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: %3$s tra %1$d giorno</item>
+        <item quantity="many">%2$s: %3$s tra %1$d di giorni</item>
+        <item quantity="other">%2$s: %3$s tra %1$d giorni</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Blu</string>
+    <string name="color_teal">Turchese</string>
+    <string name="color_green">Verde</string>
+    <string name="color_olive">Oliva</string>
+    <string name="color_amber">Ambra</string>
+    <string name="color_orange">Arancione</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_pink">Rosa</string>
+    <string name="color_purple">Viola</string>
+    <string name="color_gray">Grigio</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Stella</string>
+    <string name="symbol_favorite">Cuore</string>
+    <string name="symbol_cake">Torta</string>
+    <string name="symbol_celebration">Festa</string>
+    <string name="symbol_redeem">Regalo</string>
+    <string name="symbol_flight">Aereo</string>
+    <string name="symbol_beach_access">Spiaggia</string>
+    <string name="symbol_luggage">Valigia</string>
+    <string name="symbol_directions_car">Auto</string>
+    <string name="symbol_train">Treno</string>
+    <string name="symbol_home">Casa</string>
+    <string name="symbol_key">Chiave</string>
+    <string name="symbol_work">Lavoro</string>
+    <string name="symbol_school">Scuola</string>
+    <string name="symbol_menu_book">Libro</string>
+    <string name="symbol_music_note">Musica</string>
+    <string name="symbol_theater_comedy">Teatro</string>
+    <string name="symbol_sports_soccer">Calcio</string>
+    <string name="symbol_fitness_center">Allenamento</string>
+    <string name="symbol_directions_run">Corsa</string>
+    <string name="symbol_smoke_free">Niente fumo</string>
+    <string name="symbol_local_bar">Drink</string>
+    <string name="symbol_medical_services">Salute</string>
+    <string name="symbol_child_care">Bebè</string>
+    <string name="symbol_pets">Animale</string>
+    <string name="symbol_park">Natura</string>
+    <string name="symbol_sunny">Sole</string>
+    <string name="symbol_ac_unit">Neve</string>
+    <string name="symbol_church">Chiesa</string>
+    <string name="symbol_flag">Bandiera</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Promemoria</string>
+    <string name="reminder_hidden">Promemoria di un evento</string>
+
+    <!-- List -->
+    <string name="pinned">Fissati</string>
+    <string name="this_week">Questa settimana</string>
+    <string name="later">Più avanti</string>
+    <string name="days_since">Giorni trascorsi</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">%d altro compleanno</item>
+        <item quantity="many">%d di altri compleanni</item>
+        <item quantity="other">%d altri compleanni</item>
+    </plurals>
+    <string name="add_event">Aggiungi evento</string>
+    <string name="no_events">Ancora nessun evento. Aggiungi il primo giorno importante per te.</string>
+    <string name="nothing_ahead">Al momento non c\'è nulla in arrivo.</string>
+    <string name="archive">Archivio</string>
+    <string name="settings">Impostazioni</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="back">Indietro</string>
+    <string name="since_date">da %1$s</string>
+    <string name="turns">compie %2$s</string>
+
+    <!-- Undo -->
+    <string name="undo">Annulla</string>
+    <string name="event_deleted">Evento “%1$s” eliminato</string>
+    <string name="carried_on">“%1$s” ora conta i giorni trascorsi</string>
+
+    <string name="event_hidden">Evento “%1$s” nascosto</string>
+    <string name="birthday_kept">“%1$s” non dipende più dai contatti</string>
+
+    <!-- Event and archive -->
+    <string name="hide">Nascondi</string>
+    <string name="open_contact">Apri contatto</string>
+    <string name="contact_lost">Non è più tra i tuoi contatti</string>
+    <string name="keep_birthday">Conserva senza il contatto</string>
+    <string name="pin">Fissa in alto</string>
+    <string name="unpin">Non fissare più</string>
+    <string name="edit">Modifica</string>
+    <string name="delete">Elimina</string>
+    <string name="note">Nota</string>
+    <string name="on_the_day">Il giorno stesso</string>
+    <plurals name="days_before">
+        <item quantity="one">%d giorno prima</item>
+        <item quantity="many">%d di giorni prima</item>
+        <item quantity="other">%d giorni prima</item>
+    </plurals>
+    <string name="expired_on">Terminato: %1$s</string>
+    <string name="carry_on">Continua come giorni trascorsi</string>
+    <string name="archive_empty">I countdown finiscono qui il giorno dopo la loro data, i compleanni quando il contatto viene eliminato.</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Evento</string>
+    <string name="widget_description">Mostra un singolo evento.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Vacanza</string>
+    <string name="widget_example_unit">giorni</string>
+    <string name="widget_example_date">sab 13/2/2027</string>
+    <string name="choose_event">Scegli un evento</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">Nome e data provengono dai tuoi contatti.</string>
+    <string name="new_event">Nuovo evento</string>
+    <string name="edit_event">Modifica evento</string>
+    <string name="save">Salva</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="countdown">Countdown</string>
+    <string name="birthday">Compleanno</string>
+    <string name="anniversary">Anniversario</string>
+    <string name="name">Nome</string>
+    <string name="date">Data</string>
+    <string name="choose_date">Scegli una data</string>
+    <string name="day">Giorno</string>
+    <string name="month">Mese</string>
+    <string name="year_optional">Anno (facoltativo)</string>
+    <string name="unit">Conta in</string>
+    <string name="unit_days">Giorni</string>
+    <string name="unit_weeks">Settimane</string>
+    <string name="unit_months">Mesi</string>
+    <string name="unit_years">Anni</string>
+    <string name="count_first_day">Conta il primo giorno</string>
+    <string name="count_first_day_hint">Il primo giorno è il giorno 1.</string>
+    <string name="carry_on_later">Poi continua come giorni trascorsi</string>
+    <string name="carry_on_later_hint">Altrimenti il giorno dopo passa nell\'archivio.</string>
+    <string name="color">Colore</string>
+    <string name="symbol">Simbolo</string>
+    <string name="name_missing">Inserisci un nome.</string>
+    <string name="date_missing">Scegli una data.</string>
+    <string name="day_and_month_missing">Inserisci giorno e mese.</string>
+    <string name="date_impossible">Questa data non esiste.</string>
+    <string name="date_is_past">Questo giorno è già passato. Vuoi aggiungerlo come giorni trascorsi?</string>
+    <string name="as_days_since">Come giorni trascorsi</string>
+    <string name="date_is_future">Questo giorno deve ancora arrivare. Vuoi aggiungerlo come countdown?</string>
+    <string name="as_countdown">Come countdown</string>
+    <string name="discard_question">Eliminare le modifiche?</string>
+    <string name="discard">Elimina</string>
+    <string name="keep_editing">Continua a modificare</string>
+    <string name="notifications_off">Le notifiche sono disattivate. Non riceverai i promemoria.</string>
+    <string name="turn_on">Attiva</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">Ti diamo il benvenuto in cleardays</string>
+    <string name="welcome_text">Countdown, giorni trascorsi, compleanni e anniversari in un unico elenco. Senza pubblicità e senza account.</string>
+    <string name="notifications">Notifiche</string>
+    <string name="notifications_why">Per permettere a cleardays di ricordarti i tuoi giorni.</string>
+    <string name="contacts">Contatti</string>
+    <string name="contacts_why">Per mostrare qui i compleanni dei tuoi contatti. cleardays si limita a leggerli.</string>
+    <string name="birthday_reminders_why">Disattiva questa opzione se te li ricorda già un\'altra app.</string>
+    <string name="allow">Consenti</string>
+    <string name="allowed">Consentito</string>
+    <string name="done">Fine</string>
+    <string name="skip">Salta</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Orario dei promemoria</string>
+    <string name="birthday_reminders">Ricordami i compleanni</string>
+    <string name="birthday_reminders_hint">Se disattivi l\'opzione, non riceverai promemoria per nessun compleanno. Le scelte fatte per ciascuno restano salvate.</string>
+    <string name="contact_birthdays">Compleanni dai contatti</string>
+    <string name="contact_birthdays_hint">Nome e data seguono il contatto.</string>
+    <string name="contacts_off">cleardays non può leggere i tuoi contatti. I compleanni restano com\'erano.</string>
+    <string name="hidden_birthdays">Compleanni nascosti</string>
+    <string name="show">Mostra</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">%d contatto non ha un nome o ha una data illeggibile.</item>
+        <item quantity="many">%d di contatti non hanno un nome o hanno una data illeggibile.</item>
+        <item quantity="other">%d contatti non hanno un nome o hanno una data illeggibile.</item>
+    </plurals>
+    <string name="backup">Backup</string>
+    <string name="backup_hint">Cloud, file, backup di Google</string>
+
+    <!-- Backup -->
+    <string name="cloud">Cloud</string>
+    <string name="cloud_hint">Una volta connesso il cloud, cleardays esegue il backup da solo dopo una modifica, al massimo una volta al giorno. Vengono conservati gli ultimi tre backup. Non sono criptati.</string>
+    <string name="connect">Connetti</string>
+    <string name="connect_failed">Non ha funzionato. Controlla la connessione e riprova.</string>
+    <string name="last_backup">Ultimo backup: %1$s</string>
+    <string name="no_backup_yet">Ancora nessun backup</string>
+    <string name="back_up_now">Esegui backup ora</string>
+    <string name="back_up_now_hint">Altrimenti parte da solo dopo le modifiche</string>
+    <string name="restore">Ripristina</string>
+    <string name="restore_hint">Scegli un backup dal cloud</string>
+    <string name="disconnect">Disconnetti</string>
+    <string name="disconnect_question">Disconnettere %1$s?</string>
+    <string name="disconnect_text">cleardays non salverà più backup lì. Quelli già presenti restano.</string>
+    <string name="cloud_unavailable">Al momento il cloud non è raggiungibile.</string>
+    <string name="cloud_signed_out">cleardays non ha più accesso. Disconnetti il cloud e connettilo di nuovo.</string>
+    <string name="cloud_full">Nel tuo cloud non c\'è più spazio.</string>
+    <string name="choose_copy">Quale backup?</string>
+    <string name="no_copies">Lì non ci sono ancora backup</string>
+    <string name="this_phone">Da questo dispositivo</string>
+    <string name="other_phone">Da un altro dispositivo</string>
+    <string name="file">File</string>
+    <string name="save_file">Salva file di backup</string>
+    <string name="save_file_hint">Tutti gli eventi e le impostazioni dei promemoria</string>
+    <string name="read_file">Importa file di backup</string>
+    <string name="read_file_hint">Aggiungi o sostituisci</string>
+    <string name="file_saved">File di backup salvato</string>
+    <string name="file_not_saved">Impossibile salvare il file.</string>
+    <string name="file_not_read">Impossibile leggere il file.</string>
+    <string name="no_file_app">Qui non c\'è nessuna app per scegliere i file.</string>
+    <string name="not_a_backup">Questo non è un backup di cleardays oppure è danneggiato.</string>
+    <string name="backup_too_new">Questo backup proviene da una versione più recente. Aggiorna prima cleardays.</string>
+    <string name="imported">Importazione completata</string>
+    <plurals name="import_question">
+        <item quantity="one">Importare %d evento?</item>
+        <item quantity="many">Importare %d di eventi?</item>
+        <item quantity="other">Importare %d eventi?</item>
+    </plurals>
+    <string name="import_text">“Aggiungi” salta gli eventi che hai già. “Sostituisci tutto” elimina prima i tuoi eventi.</string>
+    <string name="add_events">Aggiungi</string>
+    <string name="replace_all">Sostituisci tutto</string>
+    <string name="replace_question">Sostituire tutti gli eventi?</string>
+    <string name="replace_text">Tutto ciò che non è nel backup verrà eliminato, archivio compreso. L\'operazione non può essere annullata.</string>
+    <string name="google_backup_heading">Backup di Google</string>
+    <string name="google_backup">Esegui il backup con Android</string>
+    <string name="google_backup_hint">Android salva i tuoi eventi nel tuo Account Google e li ripristina su un nuovo dispositivo. Il backup deve essere attivo anche nelle impostazioni di Android.</string>
+</resources>

@@ -147,13 +147,16 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun aboutNamesVersionLicenseAndBackup() {
-        open()
-        compose.onNodeWithText(fixture.text(R.string.about)).performScrollTo().performClick()
+    fun theMenuOpensTheInfoPage() {
+        compose.setContent { ClearDaysTheme { AppNavigation(null, {}, fixture) } }
+        compose.waitFor(fixture.text(R.string.app_name))
+        compose.onNodeWithContentDescription(fixture.text(R.string.more_options)).performClick()
+        compose.onNodeWithText(fixture.text(R.string.info_page_title)).performClick()
         val installed = fixture.context.run { packageManager.getPackageInfo(packageName, 0).versionName!! }
-        compose.waitFor(fixture.text(R.string.version, installed))
-        compose.onNodeWithText(fixture.text(R.string.license_text)).assertExists()
-        assertEquals(true, "Google" in fixture.text(R.string.privacy_text))
-        compose.onNode(hasText(fixture.text(R.string.privacy_text))).assertExists()
+        compose.waitFor(fixture.text(R.string.info_page_version, installed))
+        compose.onNodeWithText(fixture.text(R.string.info_page_libraries)).performScrollTo().performClick()
+        compose.waitFor(fixture.text(R.string.info_page_license_texts))
+        compose.onNodeWithContentDescription(fixture.text(R.string.info_page_back)).performClick()
+        compose.waitFor(fixture.text(R.string.info_page_version, installed))
     }
 }

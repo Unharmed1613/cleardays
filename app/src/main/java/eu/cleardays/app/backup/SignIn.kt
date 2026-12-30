@@ -26,7 +26,12 @@ data class CloudKeys(
 }
 
 /** docs/cloud-setup.md says how to get these. */
-val CLOUD_KEYS = CloudKeys()
+val CLOUD_KEYS = CloudKeys(
+    koofrId = "32VMWBOPKPX6PREEEOVMEI3SALHH45E7",
+    koofrSecret = "HPOGMMTXTAABCTE7POGUXVM76YKRXROHAJPW2MFYCFHX5EIHGFWMEN5PUJ65OLQV",
+    dropboxKey = "9jd7j0l9j08eph5",
+    googleDrive = true,
+)
 
 /** A sign-in that is under way in the browser. [state] proves that an answer belongs to it. */
 data class PendingSignIn(val service: CloudService, val state: String, val verifier: String)

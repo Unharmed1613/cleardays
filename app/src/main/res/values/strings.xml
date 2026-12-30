@@ -3,6 +3,8 @@
     <string name="app_name" translatable="false">cleardays</string>
 
     <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
     <string name="today">Today</string>
     <plurals name="years">
         <item quantity="one">%d year</item>
@@ -220,13 +222,6 @@
     </plurals>
     <string name="backup">Backup</string>
     <string name="backup_hint">Cloud, file, Google backup</string>
-    <string name="about">About cleardays</string>
-    <string name="version">Version %1$s</string>
-    <string name="license">License</string>
-    <string name="license_text">The source code is public so that anyone can read and review it. It is not open source: any other use requires written permission. © 2026 Timo Genzen</string>
-    <string name="symbols_license">Symbols: Material Symbols by Google, Apache License 2.0</string>
-    <string name="privacy">Privacy</string>
-    <string name="privacy_text">cleardays has no ads, no tracking and no account. Your events stay on this device unless you choose otherwise under Backup: if you connect Koofr, Google Drive or Dropbox, cleardays saves them there, and only for that it uses the internet. If you turn on Google backup, Android saves them in your Google account. cleardays reads birthdays from your contacts only if you allow it, and changes nothing there. A backup includes them.</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

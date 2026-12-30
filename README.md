@@ -13,12 +13,12 @@ Version 1.2 has:
 - Pinning events to the top of the list
 - Backup and restore as a file, with your own Koofr, Google Drive or Dropbox, or with Android's Google backup
 - An archive for countdowns that are over
-- English and German, light and dark
+- 17 languages, light and dark
 
 Planned:
 
 - Events from your calendar
-- More languages, your own photo, categories
+- Your own photo, categories
 
 Status: version 1.2 is built, not published yet.
 

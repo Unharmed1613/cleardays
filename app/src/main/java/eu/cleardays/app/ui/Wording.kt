@@ -1,5 +1,6 @@
 package eu.cleardays.app.ui
 
+import android.annotation.SuppressLint
 import android.content.res.Resources
 import android.text.format.DateFormat
 import androidx.annotation.PluralsRes
@@ -28,12 +29,18 @@ fun spanParts(res: Resources, span: Span): List<String> = listOf(
     R.plurals.days to span.days,
 ).filter { (_, count) -> count != 0 }.map { (text, count) -> res.getQuantityString(text, count, count) }
 
+/** As the language separates them. */
+fun joinParts(res: Resources, parts: List<String>): String = parts.joinToString(res.getString(R.string.between_parts))
+
 fun spanText(res: Resources, span: Span): String =
-    if (span.isZero) res.getString(R.string.today) else spanParts(res, span).joinToString(", ")
+    if (span.isZero) res.getString(R.string.today) else joinParts(res, spanParts(res, span))
 
 /** With the weekday, and with the year when it is not this one. */
 fun dateText(res: Resources, date: LocalDate, today: LocalDate, alwaysYear: Boolean): String =
     date.inWords(res, if (alwaysYear || date.year != today.year) "EEEdMy" else "EEEdM")
+
+/** Also handed to the texts about ages: some languages need "1 an" but "2 ans", others only take the number. */
+private fun yearsCount(res: Resources, years: Int): String = res.getQuantityString(R.plurals.years, years, years)
 
 fun reminderText(res: Resources, due: DueReminder, today: LocalDate): String {
     val event = due.event
@@ -49,22 +56,26 @@ fun reminderText(res: Resources, due: DueReminder, today: LocalDate): String {
 
     return when {
         event.type == EventType.BIRTHDAY && years != null ->
-            text(R.string.turns_today, R.string.turns_tomorrow, R.plurals.turns_in_days, years)
+            text(R.string.turns_today, R.string.turns_tomorrow, R.plurals.turns_in_days, years, yearsCount(res, years))
         event.type == EventType.BIRTHDAY ->
             text(R.string.birthday_today, R.string.birthday_tomorrow, R.plurals.birthday_in_days)
         years != null -> text(
             R.string.years_today, R.string.years_tomorrow, R.plurals.years_in_days,
-            res.getQuantityString(R.plurals.years, years, years),
+            yearsCount(res, years),
         )
         else -> text(R.string.due_today, R.string.due_tomorrow, R.plurals.due_in_days)
     }
 }
 
-/** What the birthday or anniversary on [date] is: "turns 60" or "8 years"; null when there is nothing to say. */
+/**
+ * What the birthday or anniversary on [date] is: "turns 60" or "8 years"; null when there is nothing to say.
+ * Each language takes the number or the counted years, whichever it needs.
+ */
+@SuppressLint("StringFormatMatches")
 fun yearsText(res: Resources, event: Event, date: LocalDate): String? {
     val years = event.yearsAt(date) ?: return null
-    return if (event.type == EventType.BIRTHDAY) res.getString(R.string.turns, years)
-    else res.getQuantityString(R.plurals.years, years, years)
+    return if (event.type == EventType.BIRTHDAY) res.getString(R.string.turns, years, yearsCount(res, years))
+    else yearsCount(res, years)
 }
 
 /** The date an event counts to or from, with the weekday. */

@@ -41,6 +41,8 @@ import androidx.navigation.navArgument
 import eu.cleardays.app.R
 import eu.cleardays.app.Services
 import eu.cleardays.app.data.Today
+import eu.cleardays.app.info.InfoScreen
+import eu.cleardays.app.info.ThisApp
 import eu.cleardays.app.ui.archive.ArchiveScreen
 import eu.cleardays.app.ui.archive.ArchiveViewModel
 import eu.cleardays.app.ui.backup.BackupScreen
@@ -51,7 +53,6 @@ import eu.cleardays.app.ui.edit.EditScreen
 import eu.cleardays.app.ui.edit.EditViewModel
 import eu.cleardays.app.ui.list.ListScreen
 import eu.cleardays.app.ui.list.ListViewModel
-import eu.cleardays.app.ui.settings.AboutScreen
 import eu.cleardays.app.ui.settings.HiddenBirthdaysScreen
 import eu.cleardays.app.ui.settings.HiddenBirthdaysViewModel
 import eu.cleardays.app.ui.settings.SettingsScreen
@@ -65,7 +66,7 @@ private const val DETAIL = "detail"
 private const val ARCHIVE = "archive"
 private const val SETTINGS = "settings"
 private const val BACKUP = "backup"
-private const val ABOUT = "about"
+private const val INFO = "info"
 private const val HIDDEN = "hidden"
 private const val WELCOME = "welcome"
 private const val EDIT = "edit"
@@ -117,6 +118,7 @@ fun AppNavigation(
                     onOpen = { nav.open(entry, "$DETAIL/$it") },
                     onArchive = { nav.open(entry, ARCHIVE) },
                     onSettings = { nav.open(entry, SETTINGS) },
+                    onInfo = { nav.open(entry, INFO) },
                 )
             }
             composable("$DETAIL/{$ID}", listOf(navArgument(ID) { type = NavType.LongType })) { entry ->
@@ -153,7 +155,6 @@ fun AppNavigation(
                     onBack = { nav.close(entry) },
                     onHidden = { nav.open(entry, HIDDEN) },
                     onBackup = { nav.open(entry, BACKUP) },
-                    onAbout = { nav.open(entry, ABOUT) },
                 )
             }
             composable(BACKUP) { entry ->
@@ -164,7 +165,7 @@ fun AppNavigation(
                 val today by services.today.day.collectAsStateWithLifecycle()
                 BackupScreen(model, today, onBack = { nav.close(entry) })
             }
-            composable(ABOUT) { entry -> AboutScreen(onBack = { nav.close(entry) }) }
+            composable(INFO) { entry -> InfoScreen(ThisApp, onBack = { nav.close(entry) }) }
             composable(HIDDEN) { entry ->
                 val model = viewModel { HiddenBirthdaysViewModel(services.repository, services.contacts) }
                 HiddenBirthdaysScreen(model, onBack = { nav.close(entry) })

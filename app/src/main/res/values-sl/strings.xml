@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">,\u0020</string>
+    <string name="today">Danes</string>
+    <plurals name="years">
+        <item quantity="one">%d leto</item>
+        <item quantity="two">%d leti</item>
+        <item quantity="few">%d leta</item>
+        <item quantity="other">%d let</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d mesec</item>
+        <item quantity="two">%d meseca</item>
+        <item quantity="few">%d meseci</item>
+        <item quantity="other">%d mesecev</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d teden</item>
+        <item quantity="two">%d tedna</item>
+        <item quantity="few">%d tedni</item>
+        <item quantity="other">%d tednov</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d dan</item>
+        <item quantity="two">%d dneva</item>
+        <item quantity="few">%d dnevi</item>
+        <item quantity="other">%d dni</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">Danes: %1$s</string>
+    <string name="due_tomorrow">Jutri: %1$s</string>
+    <plurals name="due_in_days">
+        <item quantity="one">Čez %1$d dan: %2$s</item>
+        <item quantity="two">Čez %1$d dneva: %2$s</item>
+        <item quantity="few">Čez %1$d dni: %2$s</item>
+        <item quantity="other">Čez %1$d dni: %2$s</item>
+    </plurals>
+    <string name="turns_today">%1$s danes praznuje %2$d. rojstni dan</string>
+    <string name="turns_tomorrow">%1$s jutri praznuje %2$d. rojstni dan</string>
+    <plurals name="turns_in_days">
+        <item quantity="one">%2$s čez %1$d dan praznuje %3$d. rojstni dan</item>
+        <item quantity="two">%2$s čez %1$d dneva praznuje %3$d. rojstni dan</item>
+        <item quantity="few">%2$s čez %1$d dni praznuje %3$d. rojstni dan</item>
+        <item quantity="other">%2$s čez %1$d dni praznuje %3$d. rojstni dan</item>
+    </plurals>
+    <string name="birthday_today">%1$s ima danes rojstni dan</string>
+    <string name="birthday_tomorrow">%1$s ima jutri rojstni dan</string>
+    <plurals name="birthday_in_days">
+        <item quantity="one">%2$s ima čez %1$d dan rojstni dan</item>
+        <item quantity="two">%2$s ima čez %1$d dneva rojstni dan</item>
+        <item quantity="few">%2$s ima čez %1$d dni rojstni dan</item>
+        <item quantity="other">%2$s ima čez %1$d dni rojstni dan</item>
+    </plurals>
+    <string name="years_today">%1$s: danes %2$s</string>
+    <string name="years_tomorrow">%1$s: jutri %2$s</string>
+    <plurals name="years_in_days">
+        <item quantity="one">%2$s: čez %1$d dan %3$s</item>
+        <item quantity="two">%2$s: čez %1$d dneva %3$s</item>
+        <item quantity="few">%2$s: čez %1$d dni %3$s</item>
+        <item quantity="other">%2$s: čez %1$d dni %3$s</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">Modra</string>
+    <string name="color_teal">Modrozelena</string>
+    <string name="color_green">Zelena</string>
+    <string name="color_olive">Olivna</string>
+    <string name="color_amber">Jantarna</string>
+    <string name="color_orange">Oranžna</string>
+    <string name="color_red">Rdeča</string>
+    <string name="color_pink">Roza</string>
+    <string name="color_purple">Vijolična</string>
+    <string name="color_gray">Siva</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">Zvezda</string>
+    <string name="symbol_favorite">Srce</string>
+    <string name="symbol_cake">Torta</string>
+    <string name="symbol_celebration">Zabava</string>
+    <string name="symbol_redeem">Darilo</string>
+    <string name="symbol_flight">Letalo</string>
+    <string name="symbol_beach_access">Plaža</string>
+    <string name="symbol_luggage">Kovček</string>
+    <string name="symbol_directions_car">Avto</string>
+    <string name="symbol_train">Vlak</string>
+    <string name="symbol_home">Dom</string>
+    <string name="symbol_key">Ključ</string>
+    <string name="symbol_work">Služba</string>
+    <string name="symbol_school">Šola</string>
+    <string name="symbol_menu_book">Knjiga</string>
+    <string name="symbol_music_note">Glasba</string>
+    <string name="symbol_theater_comedy">Gledališče</string>
+    <string name="symbol_sports_soccer">Nogomet</string>
+    <string name="symbol_fitness_center">Vadba</string>
+    <string name="symbol_directions_run">Tek</string>
+    <string name="symbol_smoke_free">Brez kajenja</string>
+    <string name="symbol_local_bar">Pijača</string>
+    <string name="symbol_medical_services">Zdravje</string>
+    <string name="symbol_child_care">Dojenček</string>
+    <string name="symbol_pets">Hišni ljubljenček</string>
+    <string name="symbol_park">Narava</string>
+    <string name="symbol_sunny">Sonce</string>
+    <string name="symbol_ac_unit">Sneg</string>
+    <string name="symbol_church">Cerkev</string>
+    <string name="symbol_flag">Zastava</string>
+
+    <!-- Notifications -->
+    <string name="reminders">Opomniki</string>
+    <string name="reminder_hidden">Opomnik za dogodek</string>
+
+    <!-- List -->
+    <string name="pinned">Pripeto</string>
+    <string name="this_week">Ta teden</string>
+    <string name="later">Pozneje</string>
+    <string name="days_since">Štetje naprej</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="one">Še %d rojstni dan</item>
+        <item quantity="two">Še %d rojstna dneva</item>
+        <item quantity="few">Še %d rojstni dnevi</item>
+        <item quantity="other">Še %d rojstnih dni</item>
+    </plurals>
+    <string name="add_event">Dodaj dogodek</string>
+    <string name="no_events">Dogodkov še ni. Dodaj prvi dan, ki ti je pomemben.</string>
+    <string name="nothing_ahead">Trenutno ni prihajajočih dogodkov.</string>
+    <string name="archive">Arhiv</string>
+    <string name="settings">Nastavitve</string>
+    <string name="more_options">Več možnosti</string>
+    <string name="back">Nazaj</string>
+    <string name="since_date">od %1$s</string>
+    <string name="turns">%1$d. rojstni dan</string>
+
+    <!-- Undo -->
+    <string name="undo">Razveljavi</string>
+    <string name="event_deleted">Izbrisano: »%1$s«</string>
+    <string name="carried_on">»%1$s« je zdaj štetje naprej</string>
+
+    <string name="event_hidden">Skrito: »%1$s«</string>
+    <string name="birthday_kept">»%1$s« ostane tudi brez stika</string>
+
+    <!-- Event and archive -->
+    <string name="hide">Skrij</string>
+    <string name="open_contact">Odpri stik</string>
+    <string name="contact_lost">Ni več med stiki</string>
+    <string name="keep_birthday">Obdrži brez stika</string>
+    <string name="pin">Pripni na vrh</string>
+    <string name="unpin">Odpni</string>
+    <string name="edit">Uredi</string>
+    <string name="delete">Izbriši</string>
+    <string name="note">Opomba</string>
+    <string name="on_the_day">Na ta dan</string>
+    <plurals name="days_before">
+        <item quantity="one">%d dan prej</item>
+        <item quantity="two">%d dneva prej</item>
+        <item quantity="few">%d dni prej</item>
+        <item quantity="other">%d dni prej</item>
+    </plurals>
+    <string name="expired_on">Poteklo: %1$s</string>
+    <string name="carry_on">Nadaljuj kot štetje naprej</string>
+    <string name="archive_empty">Odštevanja se sem premaknejo dan po svojem datumu, rojstni dnevi pa, ko je njihov stik izbrisan.</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Dogodek</string>
+    <string name="widget_description">Prikazuje en dogodek.</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">Dopust</string>
+    <string name="widget_example_unit">dni</string>
+    <string name="widget_example_date">sob., 13. 2. 2027</string>
+    <string name="choose_event">Izberi dogodek</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">Ime in datum sta iz stikov.</string>
+    <string name="new_event">Nov dogodek</string>
+    <string name="edit_event">Uredi dogodek</string>
+    <string name="save">Shrani</string>
+    <string name="ok">V redu</string>
+    <string name="cancel">Prekliči</string>
+    <string name="countdown">Odštevanje</string>
+    <string name="birthday">Rojstni dan</string>
+    <string name="anniversary">Obletnica</string>
+    <string name="name">Ime</string>
+    <string name="date">Datum</string>
+    <string name="choose_date">Izberi datum</string>
+    <string name="day">Dan</string>
+    <string name="month">Mesec</string>
+    <string name="year_optional">Leto (neobvezno)</string>
+    <string name="unit">Enota štetja</string>
+    <string name="unit_days">Dnevi</string>
+    <string name="unit_weeks">Tedni</string>
+    <string name="unit_months">Meseci</string>
+    <string name="unit_years">Leta</string>
+    <string name="count_first_day">Štej tudi prvi dan</string>
+    <string name="count_first_day_hint">Začetni dan je 1. dan.</string>
+    <string name="carry_on_later">Nato nadaljuj kot štetje naprej</string>
+    <string name="carry_on_later_hint">Sicer se dan pozneje premakne v arhiv.</string>
+    <string name="color">Barva</string>
+    <string name="symbol">Simbol</string>
+    <string name="name_missing">Vnesi ime.</string>
+    <string name="date_missing">Izberi datum.</string>
+    <string name="day_and_month_missing">Vnesi dan in mesec.</string>
+    <string name="date_impossible">Ta datum ne obstaja.</string>
+    <string name="date_is_past">Ta dan je že mimo. Želiš dogodek dodati kot štetje naprej?</string>
+    <string name="as_days_since">Kot štetje naprej</string>
+    <string name="date_is_future">Ta dan šele pride. Želiš dogodek dodati kot odštevanje?</string>
+    <string name="as_countdown">Kot odštevanje</string>
+    <string name="discard_question">Želiš zavreči spremembe?</string>
+    <string name="discard">Zavrzi</string>
+    <string name="keep_editing">Urejaj naprej</string>
+    <string name="notifications_off">Obvestila so izklopljena. Opomniki ne bodo prispeli.</string>
+    <string name="turn_on">Vklopi</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">cleardays te pozdravlja</string>
+    <string name="welcome_text">Odštevanja, štetja naprej, rojstni dnevi in obletnice na enem seznamu. Brez oglasov in brez računa.</string>
+    <string name="notifications">Obvestila</string>
+    <string name="notifications_why">Da te cleardays lahko opomni na tvoje dneve.</string>
+    <string name="contacts">Stiki</string>
+    <string name="contacts_why">Da se tukaj prikažejo rojstni dnevi iz tvojih stikov. cleardays jih samo bere.</string>
+    <string name="birthday_reminders_why">Izklopi, če te nanje že opominja druga aplikacija.</string>
+    <string name="allow">Dovoli</string>
+    <string name="allowed">Dovoljeno</string>
+    <string name="done">Končano</string>
+    <string name="skip">Preskoči</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">Ura opomnikov</string>
+    <string name="birthday_reminders">Opomniki za rojstne dneve</string>
+    <string name="birthday_reminders_hint">Ko je izklopljeno, opomnikov za rojstne dneve ni. Izbira pri posameznem rojstnem dnevu se ohrani.</string>
+    <string name="contact_birthdays">Rojstni dnevi iz stikov</string>
+    <string name="contact_birthdays_hint">Ime in datum se posodabljata s stikom.</string>
+    <string name="contacts_off">cleardays nima dostopa do stikov. Rojstni dnevi ostanejo, kakršni so bili.</string>
+    <string name="hidden_birthdays">Skriti rojstni dnevi</string>
+    <string name="show">Prikaži</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="one">%d stik nima imena ali pa njegovega datuma ni mogoče prebrati.</item>
+        <item quantity="two">%d stika nimata imena ali pa njunega datuma ni mogoče prebrati.</item>
+        <item quantity="few">%d stiki nimajo imena ali pa njihovega datuma ni mogoče prebrati.</item>
+        <item quantity="other">%d stikov nima imena ali pa njihovega datuma ni mogoče prebrati.</item>
+    </plurals>
+    <string name="backup">Varnostna kopija</string>
+    <string name="backup_hint">Oblak, datoteka, Google</string>
+
+    <!-- Backup -->
+    <string name="cloud">Oblak</string>
+    <string name="cloud_hint">Ko je povezava vzpostavljena, cleardays po spremembah samodejno ustvari kopijo, največ enkrat na dan. Ohranijo se zadnje tri kopije. Niso šifrirane.</string>
+    <string name="connect">Poveži</string>
+    <string name="connect_failed">Ni uspelo. Preveri povezavo in poskusi znova.</string>
+    <string name="last_backup">Zadnja kopija: %1$s</string>
+    <string name="no_backup_yet">Kopije še ni</string>
+    <string name="back_up_now">Ustvari kopijo zdaj</string>
+    <string name="back_up_now_hint">Sicer samodejno po spremembah</string>
+    <string name="restore">Obnovi</string>
+    <string name="restore_hint">Izberi kopijo iz oblaka</string>
+    <string name="disconnect">Prekini povezavo</string>
+    <string name="disconnect_question">Želiš prekiniti povezavo s storitvijo %1$s?</string>
+    <string name="disconnect_text">cleardays tja ne bo več shranjeval kopij. Obstoječe kopije ostanejo.</string>
+    <string name="cloud_unavailable">Oblak trenutno ni dosegljiv.</string>
+    <string name="cloud_signed_out">cleardays nima več dostopa. Prekini povezavo in jo vzpostavi znova.</string>
+    <string name="cloud_full">V tvojem oblaku ni več prostora.</string>
+    <string name="choose_copy">Katera kopija?</string>
+    <string name="no_copies">Tam še ni nobene kopije</string>
+    <string name="this_phone">Iz te naprave</string>
+    <string name="other_phone">Iz druge naprave</string>
+    <string name="file">Datoteka</string>
+    <string name="save_file">Shrani varnostno kopijo</string>
+    <string name="save_file_hint">Vsi dogodki in nastavitve opomnikov</string>
+    <string name="read_file">Uvozi varnostno kopijo</string>
+    <string name="read_file_hint">Dodaj ali zamenjaj</string>
+    <string name="file_saved">Varnostna kopija je shranjena</string>
+    <string name="file_not_saved">Datoteke ni bilo mogoče shraniti.</string>
+    <string name="file_not_read">Datoteke ni bilo mogoče prebrati.</string>
+    <string name="no_file_app">V tej napravi ni aplikacije za izbiranje datotek.</string>
+    <string name="not_a_backup">To ni varnostna kopija aplikacije cleardays ali pa je poškodovana.</string>
+    <string name="backup_too_new">Ta kopija je iz novejše različice. Najprej posodobi cleardays.</string>
+    <string name="imported">Uvoženo</string>
+    <plurals name="import_question">
+        <item quantity="one">Želiš uvoziti %d dogodek?</item>
+        <item quantity="two">Želiš uvoziti %d dogodka?</item>
+        <item quantity="few">Želiš uvoziti %d dogodke?</item>
+        <item quantity="other">Želiš uvoziti %d dogodkov?</item>
+    </plurals>
+    <string name="import_text">»Dodaj« preskoči dogodke, ki jih že imaš. »Zamenjaj vse« najprej izbriše tvoje dogodke.</string>
+    <string name="add_events">Dodaj</string>
+    <string name="replace_all">Zamenjaj vse</string>
+    <string name="replace_question">Želiš zamenjati vse dogodke?</string>
+    <string name="replace_text">Vse, česar ni v varnostni kopiji, bo izbrisano, tudi arhiv. Tega ni mogoče razveljaviti.</string>
+    <string name="google_backup_heading">Varnostna kopija Google</string>
+    <string name="google_backup">Varnostno kopiraj z Androidom</string>
+    <string name="google_backup_hint">Android shrani tvoje dogodke v tvoj račun Google in jih obnovi v novi napravi. Varnostno kopiranje mora biti vklopljeno tudi v nastavitvah Androida.</string>
+</resources>

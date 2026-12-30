@@ -12,6 +12,7 @@ import eu.cleardays.app.ui.eventColor
 import eu.cleardays.app.ui.eventDateText
 import eu.cleardays.app.ui.eventSymbol
 import eu.cleardays.app.ui.archivedText
+import eu.cleardays.app.ui.joinParts
 import eu.cleardays.app.ui.numberAndUnit
 import eu.cleardays.app.ui.spanParts
 import eu.cleardays.app.ui.spanText
@@ -57,7 +58,7 @@ fun widgetContent(res: Resources, event: Event?, today: LocalDate): WidgetConten
         name = event.name,
         number = number,
         unit = unit,
-        rest = parts.drop(1).joinToString(", "),
+        rest = joinParts(res, parts.drop(1)),
         count = count,
         date = date,
         color = eventColor(event.colorKey),

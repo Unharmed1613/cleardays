@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Counts -->
+    <!-- Between the parts of a count: 3 months, 5 days -->
+    <string name="between_parts">\u0020</string>
+    <string name="today">今天</string>
+    <plurals name="years">
+        <item quantity="other">%d 年</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="other">%d 個月</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d 週</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+
+    <!-- Reminders: event, then age or years -->
+    <string name="due_today">%1$s 就在今天</string>
+    <string name="due_tomorrow">%1$s 就在明天</string>
+    <plurals name="due_in_days">
+        <item quantity="other">%2$s 還有 %1$d 天</item>
+    </plurals>
+    <string name="turns_today">%1$s 今天滿 %2$d 歲</string>
+    <string name="turns_tomorrow">%1$s 明天滿 %2$d 歲</string>
+    <plurals name="turns_in_days">
+        <item quantity="other">%2$s 再過 %1$d 天滿 %3$d 歲</item>
+    </plurals>
+    <string name="birthday_today">今天是 %1$s 的生日</string>
+    <string name="birthday_tomorrow">明天是 %1$s 的生日</string>
+    <plurals name="birthday_in_days">
+        <item quantity="other">再過 %1$d 天就是 %2$s 的生日</item>
+    </plurals>
+    <string name="years_today">%1$s：今天滿 %2$s</string>
+    <string name="years_tomorrow">%1$s：明天滿 %2$s</string>
+    <plurals name="years_in_days">
+        <item quantity="other">%2$s：再過 %1$d 天滿 %3$s</item>
+    </plurals>
+
+    <!-- Colors -->
+    <string name="color_blue">藍色</string>
+    <string name="color_teal">藍綠色</string>
+    <string name="color_green">綠色</string>
+    <string name="color_olive">橄欖色</string>
+    <string name="color_amber">琥珀色</string>
+    <string name="color_orange">橘色</string>
+    <string name="color_red">紅色</string>
+    <string name="color_pink">粉紅色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_gray">灰色</string>
+
+    <!-- Symbols -->
+    <string name="symbol_star">星星</string>
+    <string name="symbol_favorite">愛心</string>
+    <string name="symbol_cake">蛋糕</string>
+    <string name="symbol_celebration">派對</string>
+    <string name="symbol_redeem">禮物</string>
+    <string name="symbol_flight">飛機</string>
+    <string name="symbol_beach_access">海灘</string>
+    <string name="symbol_luggage">行李箱</string>
+    <string name="symbol_directions_car">汽車</string>
+    <string name="symbol_train">火車</string>
+    <string name="symbol_home">住家</string>
+    <string name="symbol_key">鑰匙</string>
+    <string name="symbol_work">工作</string>
+    <string name="symbol_school">學校</string>
+    <string name="symbol_menu_book">書本</string>
+    <string name="symbol_music_note">音樂</string>
+    <string name="symbol_theater_comedy">戲劇</string>
+    <string name="symbol_sports_soccer">足球</string>
+    <string name="symbol_fitness_center">健身</string>
+    <string name="symbol_directions_run">跑步</string>
+    <string name="symbol_smoke_free">戒菸</string>
+    <string name="symbol_local_bar">飲料</string>
+    <string name="symbol_medical_services">醫療</string>
+    <string name="symbol_child_care">寶寶</string>
+    <string name="symbol_pets">寵物</string>
+    <string name="symbol_park">大自然</string>
+    <string name="symbol_sunny">太陽</string>
+    <string name="symbol_ac_unit">雪</string>
+    <string name="symbol_church">教堂</string>
+    <string name="symbol_flag">旗子</string>
+
+    <!-- Notifications -->
+    <string name="reminders">提醒</string>
+    <string name="reminder_hidden">你有一則事件提醒</string>
+
+    <!-- List -->
+    <string name="pinned">已置頂</string>
+    <string name="this_week">本週</string>
+    <string name="later">之後</string>
+    <string name="days_since">累計天數</string>
+    <!-- Birthdays from contacts that are still far away, behind one row -->
+    <plurals name="more_birthdays">
+        <item quantity="other">還有 %d 個生日</item>
+    </plurals>
+    <string name="add_event">新增事件</string>
+    <string name="no_events">還沒有任何事件。新增第一個對你重要的日子吧。</string>
+    <string name="nothing_ahead">目前沒有即將到來的日子。</string>
+    <string name="archive">封存</string>
+    <string name="settings">設定</string>
+    <string name="more_options">更多選項</string>
+    <string name="back">返回</string>
+    <string name="since_date">從 %1$s 起</string>
+    <string name="turns">滿 %1$d 歲</string>
+
+    <!-- Undo -->
+    <string name="undo">復原</string>
+    <string name="event_deleted">已刪除「%1$s」</string>
+    <string name="carried_on">「%1$s」已改為累計天數</string>
+
+    <string name="event_hidden">已隱藏「%1$s」</string>
+    <string name="birthday_kept">已單獨保留「%1$s」，不再與聯絡人連動</string>
+
+    <!-- Event and archive -->
+    <string name="hide">隱藏</string>
+    <string name="open_contact">開啟聯絡人</string>
+    <string name="contact_lost">已不在聯絡人中</string>
+    <string name="keep_birthday">單獨保留這個生日</string>
+    <string name="pin">置頂</string>
+    <string name="unpin">取消置頂</string>
+    <string name="edit">編輯</string>
+    <string name="delete">刪除</string>
+    <string name="note">備註</string>
+    <string name="on_the_day">當天</string>
+    <plurals name="days_before">
+        <item quantity="other">提前 %d 天</item>
+    </plurals>
+    <string name="expired_on">已於 %1$s 到期</string>
+    <string name="carry_on">改為累計天數</string>
+    <string name="archive_empty">倒數會在到期隔天移到這裡，生日則會在聯絡人刪除後移到這裡。</string>
+
+    <!-- Widget -->
+    <string name="widget_name">事件</string>
+    <string name="widget_description">顯示單一事件。</string>
+    <!-- An example in the list of widgets: 53 days until a vacation -->
+    <string name="widget_example_name">度假</string>
+    <string name="widget_example_unit">天</string>
+    <string name="widget_example_date">2027/2/13（週六）</string>
+    <string name="choose_event">選擇事件</string>
+
+    <!-- Add and edit -->
+    <string name="from_contacts">姓名和日期來自聯絡人。</string>
+    <string name="new_event">新事件</string>
+    <string name="edit_event">編輯事件</string>
+    <string name="save">儲存</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
+    <string name="countdown">倒數</string>
+    <string name="birthday">生日</string>
+    <string name="anniversary">紀念日</string>
+    <string name="name">名稱</string>
+    <string name="date">日期</string>
+    <string name="choose_date">選擇日期</string>
+    <string name="day">日</string>
+    <string name="month">月</string>
+    <string name="year_optional">年（選填）</string>
+    <string name="unit">計算單位</string>
+    <string name="unit_days">天</string>
+    <string name="unit_weeks">週</string>
+    <string name="unit_months">月</string>
+    <string name="unit_years">年</string>
+    <string name="count_first_day">計入起始日</string>
+    <string name="count_first_day_hint">起始日算第 1 天。</string>
+    <string name="carry_on_later">到期後改為累計天數</string>
+    <string name="carry_on_later_hint">否則會在隔天移到封存。</string>
+    <string name="color">顏色</string>
+    <string name="symbol">圖示</string>
+    <string name="name_missing">請輸入名稱。</string>
+    <string name="date_missing">請選擇日期。</string>
+    <string name="day_and_month_missing">請輸入月和日。</string>
+    <string name="date_impossible">沒有這個日期。</string>
+    <string name="date_is_past">這一天已經過了。要新增為累計天數嗎？</string>
+    <string name="as_days_since">新增為累計天數</string>
+    <string name="date_is_future">這一天還沒到。要新增為倒數嗎？</string>
+    <string name="as_countdown">新增為倒數</string>
+    <string name="discard_question">要捨棄變更嗎？</string>
+    <string name="discard">捨棄</string>
+    <string name="keep_editing">繼續編輯</string>
+    <string name="notifications_off">通知已關閉，你將收不到提醒。</string>
+    <string name="turn_on">開啟</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">歡迎使用 cleardays</string>
+    <string name="welcome_text">倒數、累計天數、生日和紀念日，全都在同一份清單裡。沒有廣告，也不需要帳戶。</string>
+    <string name="notifications">通知</string>
+    <string name="notifications_why">讓 cleardays 提醒你重要的日子。</string>
+    <string name="contacts">聯絡人</string>
+    <string name="contacts_why">在這裡顯示聯絡人的生日。cleardays 只會讀取，不會更動。</string>
+    <string name="birthday_reminders_why">如果已經有其他應用程式會提醒你，可以關閉這項功能。</string>
+    <string name="allow">允許</string>
+    <string name="allowed">已允許</string>
+    <string name="done">完成</string>
+    <string name="skip">略過</string>
+
+    <!-- Settings -->
+    <string name="reminder_time">提醒時間</string>
+    <string name="birthday_reminders">生日提醒</string>
+    <string name="birthday_reminders_hint">關閉後，所有生日都不會提醒。你為每個生日選擇的設定會保留下來。</string>
+    <string name="contact_birthdays">聯絡人的生日</string>
+    <string name="contact_birthdays_hint">姓名和日期會隨聯絡人更新。</string>
+    <string name="contacts_off">cleardays 無法讀取聯絡人。生日會維持原樣，不再更新。</string>
+    <string name="hidden_birthdays">已隱藏的生日</string>
+    <string name="show">顯示</string>
+    <plurals name="unreadable_birthdays">
+        <item quantity="other">有 %d 位聯絡人沒有姓名，或日期無法讀取。</item>
+    </plurals>
+    <string name="backup">備份</string>
+    <string name="backup_hint">雲端、檔案、Google 備份</string>
+
+    <!-- Backup -->
+    <string name="cloud">雲端</string>
+    <string name="cloud_hint">連結後，cleardays 會在有變更時自動備份，一天最多一次，並保留最近三份備份。備份不會加密。</string>
+    <string name="connect">連結</string>
+    <string name="connect_failed">連結失敗。請檢查網路連線，然後再試一次。</string>
+    <string name="last_backup">上次備份：%1$s</string>
+    <string name="no_backup_yet">尚無備份</string>
+    <string name="back_up_now">立即備份</string>
+    <string name="back_up_now_hint">有變更時也會自動備份</string>
+    <string name="restore">還原</string>
+    <string name="restore_hint">從雲端選擇備份</string>
+    <string name="disconnect">中斷連結</string>
+    <string name="disconnect_question">要中斷與 %1$s 的連結嗎？</string>
+    <string name="disconnect_text">cleardays 不會再備份到那裡，已有的備份會保留。</string>
+    <string name="cloud_unavailable">目前無法連上雲端。</string>
+    <string name="cloud_signed_out">cleardays 已無法存取雲端。請先中斷連結，再重新連結。</string>
+    <string name="cloud_full">你的雲端空間已滿。</string>
+    <string name="choose_copy">要選哪一份備份？</string>
+    <string name="no_copies">雲端還沒有備份</string>
+    <string name="this_phone">來自這部裝置</string>
+    <string name="other_phone">來自其他裝置</string>
+    <string name="file">檔案</string>
+    <string name="save_file">儲存備份檔</string>
+    <string name="save_file_hint">所有事件和提醒設定</string>
+    <string name="read_file">匯入備份檔</string>
+    <string name="read_file_hint">新增或取代</string>
+    <string name="file_saved">已儲存備份檔</string>
+    <string name="file_not_saved">無法儲存檔案。</string>
+    <string name="file_not_read">無法讀取檔案。</string>
+    <string name="no_file_app">這部裝置上沒有可以選擇檔案的應用程式。</string>
+    <string name="not_a_backup">這不是 cleardays 的備份，或是檔案已損毀。</string>
+    <string name="backup_too_new">這份備份來自較新的版本。請先更新 cleardays。</string>
+    <string name="imported">已匯入</string>
+    <plurals name="import_question">
+        <item quantity="other">要匯入 %d 個事件嗎？</item>
+    </plurals>
+    <string name="import_text">「新增」會略過你已有的事件。「全部取代」會先刪除你現有的事件。</string>
+    <string name="add_events">新增</string>
+    <string name="replace_all">全部取代</string>
+    <string name="replace_question">要取代所有事件嗎？</string>
+    <string name="replace_text">備份裡沒有的內容都會刪除，包括封存的事件。這個動作無法復原。</string>
+    <string name="google_backup_heading">Google 備份</string>
+    <string name="google_backup">使用 Android 備份</string>
+    <string name="google_backup_hint">Android 會將你的事件儲存到你的 Google 帳戶，並在新裝置上還原。你也必須在 Android 設定中開啟備份功能。</string>
+</resources>

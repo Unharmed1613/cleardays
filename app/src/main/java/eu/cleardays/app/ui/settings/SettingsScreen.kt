@@ -39,7 +39,6 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onHidden: () -> Unit,
     onBackup: () -> Unit,
-    onAbout: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf(false) }
@@ -91,7 +90,6 @@ fun SettingsScreen(
                 }
             }
             LinkRow(stringResource(R.string.backup), stringResource(R.string.backup_hint), onClick = onBackup)
-            LinkRow(label = stringResource(R.string.about), onClick = onAbout)
         }
         if (picking) {
             ClockDialog(
