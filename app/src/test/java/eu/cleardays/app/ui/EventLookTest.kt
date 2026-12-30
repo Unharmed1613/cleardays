@@ -33,10 +33,10 @@ class EventLookTest {
     @Test
     fun everyColorStandsOutInItsTheme() {
         for (color in EventColor.entries) {
-            for (ground in listOf(LightColors.page, LightColors.raised)) {
+            for (ground in listOf(LightColors.page, LightColors.card, LightColors.raised)) {
                 assertTrue("$color light", contrast(color.light, ground) >= 3)
             }
-            for (ground in listOf(DarkColors.page, DarkColors.raised)) {
+            for (ground in listOf(DarkColors.page, DarkColors.card, DarkColors.raised)) {
                 assertTrue("$color dark", contrast(color.dark, ground) >= 3)
             }
         }
