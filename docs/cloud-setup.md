@@ -8,14 +8,14 @@ The debug build has a package name of its own, so it needs its own addresses.
 
 1. app.koofr.net > Preferences > Developer > OAuth applications: new application, name `cleardays`.
 2. Redirect URIs: `eu.cleardays.app://oauth/koofr` and `eu.cleardays.app.debug://oauth/koofr`
-3. Scopes: `user.read mounts.read files.read files.edit`
+3. Scopes: `mounts.read files.read files.edit`
 4. Client ID to `koofrId`, client secret to `koofrSecret`.
 5. Ask Koofr to approve the application for public use, as for clearnotes.
 
 ## Dropbox
 
 1. dropbox.com/developers/apps > Create app: Scoped access, **App folder**, name `cleardays`.
-2. Permissions: `account_info.read`, `files.metadata.read`, `files.content.read`, `files.content.write`. Submit.
+2. Permissions (`account_info.read` is always there, the app does not use it): `files.metadata.read`, `files.content.read`, `files.content.write`. Submit.
 3. Settings > Redirect URIs: `eu.cleardays.app://oauth/dropbox` and `eu.cleardays.app.debug://oauth/dropbox`
 4. App key to `dropboxKey`. The app secret is not needed.
 5. Before the release: apply for production. In development, Dropbox limits how many people can connect.

@@ -48,8 +48,6 @@ class BackupScreenTest {
         compose.setContent { ClearDaysTheme { AppNavigation(null, {}, fixture) } }
         compose.waitFor(fixture.text(R.string.app_name))
         compose.onNodeWithContentDescription(fixture.text(R.string.more_options)).performClick()
-        compose.onNodeWithText(fixture.text(R.string.settings)).performClick()
-        compose.waitFor(fixture.text(R.string.backup_hint))
         compose.onNodeWithText(fixture.text(R.string.backup)).performClick()
         compose.waitFor(fixture.text(R.string.save_file))
     }
@@ -84,17 +82,18 @@ class BackupScreenTest {
     }
 
     @Test
-    fun connectedItShowsTheAccountAndDisconnects() {
+    fun connectedItShowsTheServiceAndDisconnects() {
         fixture.add(EventType.COUNTDOWN, "Heiligabend", EventDate(24, 12, 2026))
         fixture.service = eu.cleardays.app.backup.Http {
-            HttpReply(200, """{"access_token":"a","refresh_token":"r","email":"a@example.com","entries":[]}""".toByteArray())
+            HttpReply(200, """{"access_token":"a","refresh_token":"r","entries":[]}""".toByteArray())
         }
         runBlocking {
             val url = fixture.cloud.begin(CloudService.DROPBOX)!!
             fixture.cloud.finish(Uri.parse(url).getQueryParameter("state"), "code")
         }
         open()
-        compose.waitFor("a@example.com")
+        compose.waitFor(fixture.text(R.string.disconnect))
+        compose.onNodeWithText("Dropbox").assertExists()
         compose.onNodeWithText(fixture.text(R.string.disconnect)).performScrollTo().performClick()
         compose.waitFor(fixture.text(R.string.disconnect_text))
         compose.onAllNodes(hasText(fixture.text(R.string.disconnect)))[1].performClick()

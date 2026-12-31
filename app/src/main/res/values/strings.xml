@@ -221,7 +221,6 @@
         <item quantity="other">%d contacts have no name or a date that cannot be read.</item>
     </plurals>
     <string name="backup">Backup</string>
-    <string name="backup_hint">Cloud, file, Google backup</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

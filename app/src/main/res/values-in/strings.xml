@@ -208,7 +208,6 @@
         <item quantity="other">%d kontak tidak memiliki nama atau tanggalnya tidak dapat dibaca.</item>
     </plurals>
     <string name="backup">Cadangan</string>
-    <string name="backup_hint">Cloud, file, cadangan Google</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

@@ -27,6 +27,7 @@ import org.json.JSONObject
 
 data class CloudConnection(
     val service: CloudService,
+    /** The e-mail address at Google. Empty for the others, as cleardays does not ask them for it. */
     val account: String,
     val lastBackup: Instant?,
     /** Why the last backup did not work. */
@@ -124,16 +125,19 @@ class CloudBackup(
     }
 
     /** The browser's answer. One that was not asked for is ignored; each is good only once. */
-    suspend fun finish(state: String?, code: String?) {
-        connecting { answered(state, code) }
+    suspend fun finish(state: String?, code: String?, error: String? = null) {
+        connecting { answered(state, code, error) }
     }
 
-    private fun answered(state: String?, code: String?) {
+    private fun answered(state: String?, code: String?, error: String?) {
         val pending = stored.value.pending
         if (pending == null || pending.state != state) return
         change { it.copy(pending = null) }
-        // Without a code the user has said no.
-        if (code.isNullOrEmpty()) return
+        if (code.isNullOrEmpty()) {
+            // The user has said no, or the service does not take the app.
+            if (error == null || error == "access_denied") return
+            throw CloudException(CloudProblem.UNAVAILABLE, "sign-in refused")
+        }
         val granted = signIn.finish(pending, code)
         connect(pending.service, granted.accessToken, granted.lifeSeconds, granted.refreshToken)
     }
@@ -172,8 +176,8 @@ class CloudBackup(
     }
 
     private fun connect(service: CloudService, token: String, lifeSeconds: Long, refreshToken: String?) {
-        // The account by which the user recognises it. Google also needs it for every further token.
-        val account = store(service, CloudClient(http, FixedToken(token))).account()
+        // Google needs the account for every further token. The others would want one more permission for it.
+        val account = if (service == CloudService.GOOGLE_DRIVE) DriveStore(CloudClient(http, FixedToken(token))).account() else ""
         if (service == CloudService.GOOGLE_DRIVE && account.isEmpty()) throw CloudException(CloudProblem.UNAVAILABLE, "no account")
         val link = Link(UUID.randomUUID().toString(), service, account, refreshToken)
         change { it.copy(link = link, changes = it.changes + 1) }

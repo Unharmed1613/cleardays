@@ -241,7 +241,6 @@
         <item quantity="other">%d контакта без имени или с датой, которую не удалось прочитать.</item>
     </plurals>
     <string name="backup">Резервное копирование</string>
-    <string name="backup_hint">Облако, файл, копия Google</string>
 
     <!-- Backup -->
     <string name="cloud">Облако</string>

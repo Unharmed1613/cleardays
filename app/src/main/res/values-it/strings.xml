@@ -230,7 +230,6 @@
         <item quantity="other">%d contatti non hanno un nome o hanno una data illeggibile.</item>
     </plurals>
     <string name="backup">Backup</string>
-    <string name="backup_hint">Cloud, file, backup di Google</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

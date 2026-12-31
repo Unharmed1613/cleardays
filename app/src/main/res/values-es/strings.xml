@@ -230,7 +230,6 @@
         <item quantity="other">%d contactos no tienen nombre o su fecha no se puede leer.</item>
     </plurals>
     <string name="backup">Copia de seguridad</string>
-    <string name="backup_hint">Nube, archivo, copia de Google</string>
 
     <!-- Backup -->
     <string name="cloud">Nube</string>

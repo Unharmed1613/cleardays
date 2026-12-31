@@ -208,7 +208,6 @@
         <item quantity="other">有 %d 位聯絡人沒有姓名，或日期無法讀取。</item>
     </plurals>
     <string name="backup">備份</string>
-    <string name="backup_hint">雲端、檔案、Google 備份</string>
 
     <!-- Backup -->
     <string name="cloud">雲端</string>

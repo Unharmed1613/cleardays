@@ -46,7 +46,7 @@ class BrowserSignIn(private val http: Http, private val keys: CloudKeys, private
         CloudService.KOOFR -> "https://app.koofr.net/oauth2/auth?" + query(
             "client_id" to keys.koofrId,
             "response_type" to "code",
-            "scope" to "user.read mounts.read files.read files.edit",
+            "scope" to "mounts.read files.read files.edit",
             "redirect_uri" to redirect(pending.service),
             "state" to pending.state,
         )
@@ -79,7 +79,9 @@ class BrowserSignIn(private val http: Http, private val keys: CloudKeys, private
     /** Blocks. Ends the access at Dropbox; Koofr has no such call. */
     fun revoke(service: CloudService, accessToken: String) {
         if (service != CloudService.DROPBOX) return
-        http.reply(HttpRequest("POST", "https://api.dropboxapi.com/2/auth/token/revoke", mapOf("Authorization" to "Bearer $accessToken")))
+        val headers = mapOf("Authorization" to "Bearer $accessToken", "Content-Type" to "application/json")
+        // Without a body, Android would call it a form, which Dropbox does not take.
+        http.reply(HttpRequest("POST", "https://api.dropboxapi.com/2/auth/token/revoke", headers, "null".toByteArray()))
     }
 
     private fun redirect(service: CloudService) = "$scheme://oauth/${service.name.lowercase()}"

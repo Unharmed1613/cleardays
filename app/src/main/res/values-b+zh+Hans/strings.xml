@@ -208,7 +208,6 @@
         <item quantity="other">%d 位联系人没有姓名，或日期无法读取。</item>
     </plurals>
     <string name="backup">备份</string>
-    <string name="backup_hint">云端、文件、Google 备份</string>
 
     <!-- Backup -->
     <string name="cloud">云端</string>

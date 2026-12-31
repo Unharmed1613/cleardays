@@ -117,6 +117,7 @@ fun AppNavigation(
                     onAdd = { nav.open(entry, EDIT) },
                     onOpen = { nav.open(entry, "$DETAIL/$it") },
                     onArchive = { nav.open(entry, ARCHIVE) },
+                    onBackup = { nav.open(entry, BACKUP) },
                     onSettings = { nav.open(entry, SETTINGS) },
                     onInfo = { nav.open(entry, INFO) },
                 )
@@ -154,7 +155,6 @@ fun AppNavigation(
                     contactsAllowed = { services.contactsAllowed },
                     onBack = { nav.close(entry) },
                     onHidden = { nav.open(entry, HIDDEN) },
-                    onBackup = { nav.open(entry, BACKUP) },
                 )
             }
             composable(BACKUP) { entry ->

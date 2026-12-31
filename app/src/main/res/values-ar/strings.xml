@@ -263,7 +263,6 @@
         <item quantity="other">%d جهة اتصال بلا اسم أو بتاريخ تتعذّر قراءته.</item>
     </plurals>
     <string name="backup">النسخ الاحتياطي</string>
-    <string name="backup_hint">السحابة، ملف، النسخ الاحتياطي من Google</string>
 
     <!-- Backup -->
     <string name="cloud">السحابة</string>

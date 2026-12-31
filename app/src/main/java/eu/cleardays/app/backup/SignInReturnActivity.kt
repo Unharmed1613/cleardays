@@ -15,7 +15,9 @@ class SignInReturnActivity : Activity() {
         val answer = intent.data
         // Any app can open this one, also with an address that has no such parts.
         if (answer != null && answer.isHierarchical) {
-            app.scope.launch { app.cloud.finish(answer.getQueryParameter("state"), answer.getQueryParameter("code")) }
+            app.scope.launch {
+                app.cloud.finish(answer.getQueryParameter("state"), answer.getQueryParameter("code"), answer.getQueryParameter("error"))
+            }
         }
         // To the screen from which the user went to the browser.
         startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))

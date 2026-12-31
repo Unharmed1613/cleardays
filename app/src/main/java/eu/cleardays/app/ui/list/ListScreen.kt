@@ -65,13 +65,14 @@ fun ListScreen(
     onAdd: () -> Unit,
     onOpen: (Long) -> Unit,
     onArchive: () -> Unit,
+    onBackup: () -> Unit,
     onSettings: () -> Unit,
     onInfo: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val sections = state?.let { sectionsOf(it) }
     Scaffold(
-        topBar = { Header(onArchive, onSettings, onInfo) },
+        topBar = { Header(onArchive, onBackup, onSettings, onInfo) },
         floatingActionButton = {
             // Without events the page has a button of its own.
             if (!sections.isNullOrEmpty()) {
@@ -159,7 +160,7 @@ private val Section.title: Int
     }
 
 @Composable
-private fun Header(onArchive: () -> Unit, onSettings: () -> Unit, onInfo: () -> Unit) {
+private fun Header(onArchive: () -> Unit, onBackup: () -> Unit, onSettings: () -> Unit, onInfo: () -> Unit) {
     // Opaque, because the list scrolls on behind it.
     Row(
         modifier = Modifier
@@ -180,6 +181,7 @@ private fun Header(onArchive: () -> Unit, onSettings: () -> Unit, onInfo: () -> 
         MoreMenu(
             listOf(
                 stringResource(R.string.archive) to onArchive,
+                stringResource(R.string.backup) to onBackup,
                 stringResource(R.string.settings) to onSettings,
                 stringResource(R.string.info_page_title) to onInfo,
             ),

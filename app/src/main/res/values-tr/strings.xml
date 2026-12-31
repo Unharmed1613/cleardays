@@ -219,7 +219,6 @@
         <item quantity="other">%d kişinin adı yok veya tarihi okunamıyor.</item>
     </plurals>
     <string name="backup">Yedekleme</string>
-    <string name="backup_hint">Bulut, dosya, Google yedeklemesi</string>
 
     <!-- Backup -->
     <string name="cloud">Bulut</string>

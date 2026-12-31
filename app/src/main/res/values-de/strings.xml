@@ -219,7 +219,6 @@
         <item quantity="other">Bei %d Kontakten fehlt der Name oder das Datum ist nicht lesbar.</item>
     </plurals>
     <string name="backup">Sicherung</string>
-    <string name="backup_hint">Cloud, Datei, Google-Backup</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

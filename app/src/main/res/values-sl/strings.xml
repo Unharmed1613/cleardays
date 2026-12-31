@@ -241,7 +241,6 @@
         <item quantity="other">%d stikov nima imena ali pa njihovega datuma ni mogoče prebrati.</item>
     </plurals>
     <string name="backup">Varnostna kopija</string>
-    <string name="backup_hint">Oblak, datoteka, Google</string>
 
     <!-- Backup -->
     <string name="cloud">Oblak</string>

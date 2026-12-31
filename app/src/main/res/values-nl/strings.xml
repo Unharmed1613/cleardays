@@ -219,7 +219,6 @@
         <item quantity="other">%d contacten hebben geen naam of een onleesbare datum.</item>
     </plurals>
     <string name="backup">Back-up</string>
-    <string name="backup_hint">Cloud, bestand, Google-back-up</string>
 
     <!-- Backup -->
     <string name="cloud">Cloud</string>

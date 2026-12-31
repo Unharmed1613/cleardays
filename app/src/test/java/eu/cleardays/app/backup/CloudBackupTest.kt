@@ -41,10 +41,13 @@ private class FakeCloud : Http {
             return reply(200, json)
         }
         if (request.headers["Authorization"] != "Bearer $token") return reply(401)
+        // Android calls a POST without a type a form, which Dropbox does not take.
+        if ("dropboxapi.com" in url && request.headers["Content-Type"] == null) return reply(400)
         val arg = request.headers["Dropbox-API-Arg"]?.let(::JSONObject)
         return when {
             path.endsWith("token/revoke") -> reply(200)
-            path.endsWith("get_current_account") || path.endsWith("v2.1/user") -> reply(200, JSONObject().put("email", "a@example.com"))
+            // cleardays is not allowed to ask who the user is.
+            path.endsWith("get_current_account") || path.endsWith("v2.1/user") -> reply(403)
             path.endsWith("v3/about") -> reply(200, JSONObject().put("user", JSONObject().put("emailAddress", "a@example.com")))
             // Dropbox
             path.endsWith("files/list_folder") -> reply(
@@ -154,7 +157,7 @@ class CloudBackupTest {
             val cloud = cloud(FakeSecrets())
             cloud.connect(service)
             assertEquals(service.name, service, cloud.connection?.service)
-            assertEquals("a@example.com", cloud.connection?.account)
+            assertEquals(if (service == CloudService.GOOGLE_DRIVE) "a@example.com" else "", cloud.connection?.account)
             assertEquals(now.toInstant(), cloud.connection?.lastBackup)
             val copy = cloud.copies().single()
             assertTrue(copy.fromThisPhone)
@@ -312,6 +315,23 @@ class CloudBackupTest {
         cloud.finish(state, "code")
         assertNull(cloud.connection)
         assertEquals(0, http.requests.size)
+    }
+
+    @Test
+    fun koofrIsAskedOnlyForWhatTheAppIsRegisteredFor() = runBlocking {
+        val url = cloud().begin(CloudService.KOOFR)!!
+        assertEquals("mounts.read%20files.read%20files.edit", Regex("scope=([^&]+)").find(url)!!.groupValues[1])
+    }
+
+    @Test
+    fun aServiceThatRefusesTheAppIsSaidButAUserWhoDeclinesIsNot() = runBlocking {
+        for ((error, said) in listOf("invalid_scope" to true, "access_denied" to false)) {
+            val cloud = cloud(FakeSecrets())
+            val state = Regex("state=([^&]+)").find(cloud.begin(CloudService.KOOFR)!!)!!.groupValues[1]
+            cloud.finish(state, null, error)
+            assertNull(cloud.connection)
+            assertEquals(error, said, cloud.state.first().connectFailed)
+        }
     }
 
     @Test

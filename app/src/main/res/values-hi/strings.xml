@@ -219,7 +219,6 @@
         <item quantity="other">%d संपर्कों में नाम नहीं है या तारीख पढ़ी नहीं जा सकती।</item>
     </plurals>
     <string name="backup">बैकअप</string>
-    <string name="backup_hint">क्लाउड, फ़ाइल, Google बैकअप</string>
 
     <!-- Backup -->
     <string name="cloud">क्लाउड</string>

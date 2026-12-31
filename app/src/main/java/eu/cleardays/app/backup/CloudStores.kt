@@ -26,8 +26,6 @@ data class CloudFile(val id: String, val name: String)
 
 /** Where one service keeps the backups. All calls block and throw [CloudException]. */
 interface CloudStore {
-    /** The e-mail address of the account; empty when the service names none. */
-    fun account(): String
     fun list(): List<CloudFile>
     fun upload(name: String, bytes: ByteArray)
     fun download(file: CloudFile): ByteArray
@@ -88,8 +86,6 @@ private const val ZIP = "application/zip"
 
 /** Files in the folder that Dropbox gives the app. */
 class DropboxStore(private val client: CloudClient) : CloudStore {
-    override fun account(): String = client.call("POST", "$API/users/get_current_account").json.optString("email")
-
     override fun list(): List<CloudFile> {
         val files = mutableListOf<CloudFile>()
         var page = client.call("POST", "$API/files/list_folder", JSON, JSONObject().put("path", "").bytes()).json
@@ -113,7 +109,9 @@ class DropboxStore(private val client: CloudClient) : CloudStore {
 
     override fun download(file: CloudFile): ByteArray {
         val what = JSONObject().put("path", file.id)
-        return client.call("POST", "$CONTENT/files/download", mapOf("Dropbox-API-Arg" to what.toString())).body
+        // Without a type, Android would call it a form, which Dropbox does not take.
+        val headers = mapOf("Dropbox-API-Arg" to what.toString(), "Content-Type" to "application/octet-stream")
+        return client.call("POST", "$CONTENT/files/download", headers).body
     }
 
     override fun delete(file: CloudFile) {
@@ -129,7 +127,8 @@ class DropboxStore(private val client: CloudClient) : CloudStore {
 
 /** Files in the part of Google Drive that only this app sees. */
 class DriveStore(private val client: CloudClient) : CloudStore {
-    override fun account(): String =
+    /** The e-mail address of the account; empty when Google names none. */
+    fun account(): String =
         client.call("GET", "$API/about?" + query("fields" to "user(emailAddress)")).json
             .optJSONObject("user")?.optString("emailAddress").orEmpty()
 
@@ -184,8 +183,6 @@ class KoofrStore(private val client: CloudClient) : CloudStore {
     }
     private val api get() = "$HOST/api/v2.1/mounts/$mount/files"
     private val content get() = "$HOST/content/api/v2.1/mounts/$mount/files"
-
-    override fun account(): String = client.call("GET", "$HOST/api/v2.1/user").json.optString("email")
 
     override fun list(): List<CloudFile> {
         val reply = client.call("GET", "$api/list?" + query("path" to FOLDER), expected = setOf(404))
